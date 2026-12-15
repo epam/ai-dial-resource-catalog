@@ -1,6 +1,6 @@
 # Two stages. `base` is everything the catalog tooling and an agent harness need and is what CI
 # builds. `dev` adds the interactive extras for a developer container.
-FROM python:3.14-slim AS base
+FROM python:3.15-slim AS base
 
 # SHA-256 values are of the linux_amd64 archives (gh_<ver>_checksums.txt, terraform_<ver>_SHA256SUMS);
 # update each together with its version.

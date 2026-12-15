@@ -12,7 +12,7 @@ General rules (code of conduct, licensing, review process) are in the [DIAL cont
 
 ## Setup
 
-The easiest way is the dev container in `.devcontainer/` (Docker, or `.devcontainer/podman/` for rootless Podman). It provides Python 3.14, the pinned [ai-dial-catalog-resolver](https://github.com/epam/ai-dial-catalog-resolver) and a disposable local DIAL Core. See [docs/development.md](docs/development.md).
+The easiest way is the dev container in `.devcontainer/` (Docker, or `.devcontainer/podman/` for rootless Podman). It provides Python 3.15, the pinned [ai-dial-catalog-resolver](https://github.com/epam/ai-dial-catalog-resolver) and a disposable local DIAL Core. See [docs/development.md](docs/development.md).
 
 Without it you need Python 3.14+ and the resolver on `PATH` (`pip install "git+https://github.com/epam/ai-dial-catalog-resolver.git@0.1.1"`; the version is `RESOLVER_REF` in `.devcontainer/Dockerfile`).
 
