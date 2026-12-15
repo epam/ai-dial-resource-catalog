@@ -10,6 +10,11 @@ on:
 permissions:
   contents: read
 
+env:
+  # The devcontainer CLI generates its Dockerfile under /tmp; buildx Bake refuses to read it outside the
+  # build context ("additional privileges requested: --allow=fs.read=..."). Disable that entitlement check.
+  BUILDX_BAKE_ENTITLEMENTS_FS: "0"
+
 jobs:
   validate:
     runs-on: ubuntu-latest
