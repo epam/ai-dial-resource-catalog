@@ -16,6 +16,11 @@ if [ -n "${GH_TOKEN:-}" ]; then
   gh auth setup-git
 fi
 
+# The image has no ssh client, so an SSH GitHub remote makes `git pull` fail. This
+# container-global rule reads such a remote as HTTPS without rewriting the checkout's own
+# `.git/config`, which the host shares.
+git config --global url.https://github.com/.insteadOf git@github.com:
+
 # Cache Terraform provider plugins in the persistent home volume so re-inits are fast.
 mkdir -p "$HOME/.terraform.d/plugin-cache"
 if [ ! -e "$HOME/.terraformrc" ]; then
