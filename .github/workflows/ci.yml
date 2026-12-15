@@ -10,6 +10,11 @@ on:
 permissions:
   contents: read
 
+env:
+  # The devcontainer CLI generates its Dockerfile under /tmp; with Bake enabled, buildx refuses to read
+  # it ("additional privileges requested: --allow=fs.read=...").
+  COMPOSE_BAKE: "false"
+
 jobs:
   validate:
     runs-on: ubuntu-latest
