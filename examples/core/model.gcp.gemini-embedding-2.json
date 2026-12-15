@@ -1,0 +1,39 @@
+{
+  "type": "embedding",
+  "displayName": "Gemini Embedding 2",
+  "author": "Google",
+  "provider": "gcp",
+  "updatedAt": 1761955200000,
+  "iconUrl": "Gemini.svg",
+  "description": "[Gemini Embedding 2](https://ai.google.dev/gemini-api/docs/models/gemini-embedding-2) model.\n\nSee the [DIAL doc](https://github.com/epam/ai-dial-adapter-vertexai/?tab=readme-ov-file#gemini-embedding-2) for the request format.",
+  "descriptionKeywords": [
+    "Embedding"
+  ],
+  "features": {
+    "system_prompt_supported": false,
+    "temperature_supported": false
+  },
+  "limits": {
+    "maxPromptTokens": 8192
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.0000002"
+  },
+  "baseUrl": "http://dial-model-provider/compat/vertexai",
+  "overrideName": "gemini-embedding-2",
+  "interfaces": {
+    "openaiEmbeddings": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [
+    {
+      "extraData": {
+        "region": "global"
+      }
+    }
+  ],
+  "defaultHeaders": {},
+  "interceptors": []
+}

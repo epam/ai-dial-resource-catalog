@@ -1,0 +1,35 @@
+{
+  "type": "embedding",
+  "displayName": "text-embedding-ada-002",
+  "displayVersion": "2",
+  "author": "OpenAI",
+  "provider": "azure",
+  "endOfService": "2028-02-09",
+  "updatedAt": 1630454400000,
+  "iconUrl": "gpt3.svg",
+  "description": "",
+  "descriptionKeywords": [
+    "Embedding"
+  ],
+  "features": {
+    "system_prompt_supported": true,
+    "temperature_supported": true
+  },
+  "limits": {
+    "maxPromptTokens": 8192
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.00000011"
+  },
+  "baseUrl": "http://dial-model-provider/compat/openai",
+  "overrideName": "text-embedding-ada-002",
+  "interfaces": {
+    "openaiEmbeddings": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

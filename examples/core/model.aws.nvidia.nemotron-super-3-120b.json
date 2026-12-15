@@ -1,0 +1,36 @@
+{
+  "type": "chat",
+  "displayName": "NVIDIA Nemotron 3 Super 120B",
+  "displayVersion": "v1",
+  "author": "NVIDIA",
+  "provider": "aws",
+  "iconUrl": "nvidia.svg",
+  "description": "NVIDIA Nemotron 3 Super is a 120B-parameter open hybrid MoE model that activates just 12B parameters for maximum compute efficiency and accuracy in complex multi-agent applications. It delivers up to 7x higher throughput for fast, cost-efficient inference on agentic workloads, while its long context window provides durable memory for long, multi-step tasks without losing focus. Fully open with weights, datasets, and recipes, the model is well suited for secure customization and deployment in advanced agent systems.",
+  "descriptionKeywords": [
+    "Text Generation"
+  ],
+  "features": {
+    "tools_supported": true
+  },
+  "defaults": {
+    "max_tokens": 32000
+  },
+  "limits": {
+    "maxTotalTokens": 256000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.00000015",
+    "completion": "0.00000065"
+  },
+  "baseUrl": "http://dial-model-provider/compat/bedrock",
+  "overrideName": "nvidia.nemotron-super-3-120b",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

@@ -1,0 +1,45 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.nvidia.nemotron-nano-9b-v2
+labels:
+  adapter: bedrock
+  capability: text
+  modality: text-image
+  status: eos
+metadata:
+  path: aws.nvidia.nemotron-nano-9b-v2
+spec:
+  type: chat
+  displayName: NVIDIA Nemotron Nano 9B v2
+  displayVersion: v1
+  author: NVIDIA
+  provider: aws
+  deprecationDate: "2026-09-30"
+  endOfService: "2027-03-30"
+  iconUrl: nvidia.svg
+  description: NVIDIA-Nemotron-Nano-9B-v2 is a 9B-parameter open model tailored for efficient reasoning, coding, and general chat on a single modern GPU. It’s part of NVIDIA’s Nemotron Nano family, optimized for high throughput and low memory usage in real-world applications. This model is ideal for deevlopers who want a cost-effective open model for reasoning, coding, and chat. The primary use-cases include RAG-based assistants, analytics and business intelligence copilots, and cost effective customer support bots.
+  descriptionKeywords:
+    - Text Generation
+  features:
+    tools_supported: true
+    system_prompt_supported: true
+    temperature_supported: false
+  defaults:
+    max_tokens: 32000
+  limits:
+    maxTotalTokens: 128000
+  pricing:
+    unit: token
+    prompt: "0.00000006"
+    completion: "0.00000023"
+
+  baseUrl: http://dial-model-provider/compat/bedrock # placeholder, set per environment
+  overrideName: nvidia.nemotron-nano-9b-v2
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

@@ -1,0 +1,16 @@
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: ToolSet
+name: adas-mcp
+metadata:
+  bucket: platform
+  path: adas-mcp
+labels:
+  adasMcpUrl: http://<svc>.<namespace>.svc.cluster.local # placeholder, set per environment
+spec:
+  displayName: adas-mcp
+  forwardAuthToken: false
+  forwardPerRequestKey: true
+  endpoint: "@{labels.adasMcpUrl}/mcp"
+  transport: HTTP
+  authSettings:
+    authentication_type: NONE

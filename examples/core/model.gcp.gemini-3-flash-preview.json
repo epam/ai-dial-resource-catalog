@@ -1,0 +1,45 @@
+{
+  "type": "chat",
+  "displayName": "Gemini 3 Flash Preview",
+  "author": "Google",
+  "provider": "gcp",
+  "iconUrl": "Gemini.svg",
+  "description": "Gemini 3 Flash combines Gemini 3 Pro's reasoning capabilities with the Flash line's levels on latency, efficiency, and cost. It not only enables everyday tasks with improved reasoning, but is designed to tackle the most complex agentic workflows.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Image Recognition"
+  ],
+  "inputAttachmentTypes": [
+    "*/*"
+  ],
+  "features": {
+    "tools_supported": true,
+    "auto_caching_supported": true
+  },
+  "limits": {
+    "maxPromptTokens": 1048576,
+    "maxCompletionTokens": 65536
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.0000005",
+    "completion": "0.000003",
+    "cacheRead": "0.00000005"
+  },
+  "baseUrl": "http://dial-model-provider/compat/vertexai",
+  "overrideName": "gemini-3-flash-preview",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [
+    {
+      "extraData": {
+        "region": "global"
+      }
+    }
+  ],
+  "defaultHeaders": {},
+  "interceptors": []
+}

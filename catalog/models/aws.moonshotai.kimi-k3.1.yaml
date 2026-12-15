@@ -1,0 +1,49 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.moonshotai.kimi-k3.1
+labels:
+  adapter: bedrock
+  capability: text
+  modality: text-image
+  status: ga
+  compatible_model_id: "moonshotai.kimi-k2.5"  # tracked: https://github.com/epam/ai-dial-adapter-bedrock/issues/552
+metadata:
+  path: aws.moonshotai.kimi-k3.1
+spec:
+  type: chat
+  displayName: Kimi K3.1 Pro - Highspeed
+  displayVersion: v1
+  author: Moonshot AI
+  provider: aws
+  iconUrl: kimi.svg
+  description: "Kimi K3.1 Pro - Highspeed is Moonshot AI's most capable open-weight model, combining native vision with a 1-million-token context window for long-running coding and knowledge workflows that sustain context across large repositories, documents, and images."
+  descriptionKeywords:
+    - Text Generation
+    - Reasoning
+    - Image Recognition
+    - Functions
+  features:
+    tools_supported: true
+  defaults:
+    max_tokens: 32000
+  limits:
+    maxTotalTokens: 1000000
+  pricing:
+    unit: token
+    prompt: "0.000004"
+    completion: "0.00002"
+    cacheRead: "0.0000002"
+    cacheWrite: "0.000005"
+
+  baseUrl: http://dial-model-provider/compat/bedrock # placeholder, set per environment
+  overrideName: global.moonshotai.kimi-k3.1
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams:
+    - extraData:
+        compatible_model_id: moonshotai.kimi-k2.5
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

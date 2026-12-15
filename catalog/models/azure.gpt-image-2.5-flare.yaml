@@ -1,0 +1,42 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: azure.gpt-image-2.5-flare
+labels:
+  adapter: openai
+  capability: image
+  modality: text-image
+  status: ga
+metadata:
+  path: azure.gpt-image-2.5-flare
+spec:
+  type: chat
+  displayName: GPT Image 2.5 Flare
+  displayVersion: "2026-09-08"
+  author: OpenAI
+  provider: azure
+  endOfService: "2027-09-09"
+  iconUrl: gpt3.svg
+  description: "GPT Image 2.5 Flare is OpenAI's fastest model for high-quality, everyday image generation and editing."
+  descriptionKeywords:
+    - Image Generation
+  inputAttachmentTypes:
+    - image/*
+  features:
+    system_prompt_supported: true
+    temperature_supported: true
+  pricing:
+    unit: token
+    prompt: "0.000005"
+    completion: "0.00003"
+    cacheRead: "0.00000125"
+
+  baseUrl: http://dial-model-provider/compat/openai # placeholder, set per environment
+  overrideName: gpt-image-2.5-flare
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

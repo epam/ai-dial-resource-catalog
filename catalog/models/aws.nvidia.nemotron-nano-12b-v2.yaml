@@ -1,0 +1,43 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.nvidia.nemotron-nano-12b-v2
+labels:
+  adapter: bedrock
+  capability: text
+  modality: text-image
+  status: eos
+metadata:
+  path: aws.nvidia.nemotron-nano-12b-v2
+spec:
+  type: chat
+  displayName: NVIDIA Nemotron Nano 12B v2 VL BF16
+  displayVersion: v1
+  author: NVIDIA
+  provider: aws
+  deprecationDate: "2026-09-30"
+  endOfService: "2027-03-30"
+  iconUrl: nvidia.svg
+  description: NVIDIA-Nemotron-Nano-12B-v2-VL-BF16 brings multimodal understanding to the Nemotron Nano line, combining a 12.6B LLM with a capable vision encoder. It can analyze multiple high-resolution images (and videos) alongside long text prompts, excelling at visual QA, document intelligence, and media summarization. This model is ideal for teams building multimodal RAG and document/image understanding systems. The primary use-cases include Visual QA, document and slide understanding, multimodal assistants, and enterprise workflows combining images/docs with long text prompts.
+  descriptionKeywords:
+    - Text Generation
+  features:
+    tools_supported: true
+  defaults:
+    max_tokens: 32000
+  limits:
+    maxTotalTokens: 128000
+  pricing:
+    unit: token
+    prompt: "0.0000002"
+    completion: "0.0000006"
+
+  baseUrl: http://dial-model-provider/compat/bedrock # placeholder, set per environment
+  overrideName: nvidia.nemotron-nano-12b-v2
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

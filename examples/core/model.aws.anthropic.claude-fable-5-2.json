@@ -1,0 +1,60 @@
+{
+  "type": "chat",
+  "displayName": "Claude Fable 5.2",
+  "displayVersion": "v1",
+  "author": "Anthropic",
+  "provider": "aws",
+  "updatedAt": 1780272000000,
+  "iconUrl": "anthropic.svg",
+  "description": "Claude Fable 5.2 is Anthropic's frontier model for technical work, setting a new bar in coding, finance, and the sciences. Fable 5.2 takes on ambiguous problems for days, questions and verifies its own work, and orchestrates subagents to optimize results in a loop.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Image Recognition",
+    "Functions"
+  ],
+  "inputAttachmentTypes": [
+    "image/*",
+    "text/plain",
+    "text/markdown",
+    "application/pdf"
+  ],
+  "features": {
+    "cache_supported": true,
+    "temperature_supported": false,
+    "tools_supported": true,
+    "auto_caching_supported": true
+  },
+  "defaults": {
+    "max_tokens": 32000
+  },
+  "limits": {
+    "maxPromptTokens": 1000000,
+    "maxCompletionTokens": 128000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.000008",
+    "completion": "0.00004",
+    "cacheRead": "0.0000002",
+    "cacheWrite": "0.00001"
+  },
+  "baseUrl": "http://dial-model-provider/compat/bedrock",
+  "overrideName": "global.anthropic.claude-fable-5-2",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    },
+    "anthropicMessages": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [
+    {
+      "extraData": {
+        "compatible_model_id": "anthropic.claude-fable-5"
+      }
+    }
+  ],
+  "defaultHeaders": {},
+  "interceptors": []
+}

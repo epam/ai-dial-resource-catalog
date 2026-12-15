@@ -1,0 +1,48 @@
+{
+  "type": "chat",
+  "displayName": "Gemini 2.5 Pro",
+  "displayVersion": "Stable",
+  "author": "Google",
+  "provider": "gcp",
+  "endOfService": "2026-10-20",
+  "updatedAt": 1735689600000,
+  "iconUrl": "Gemini.svg",
+  "description": "Gemini 2.5 Pro is the most advanced reasoning Gemini model, capable of solving complex problems.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Image Recognition"
+  ],
+  "inputAttachmentTypes": [
+    "*/*"
+  ],
+  "features": {
+    "tools_supported": true,
+    "auto_caching_supported": true
+  },
+  "limits": {
+    "maxTotalTokens": 1048576,
+    "maxCompletionTokens": 65536
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.00000125",
+    "completion": "0.00001",
+    "cacheRead": "0.000000125"
+  },
+  "baseUrl": "http://dial-model-provider/compat/vertexai",
+  "overrideName": "gemini-2.5-pro",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [
+    {
+      "extraData": {
+        "region": "global"
+      }
+    }
+  ],
+  "defaultHeaders": {},
+  "interceptors": []
+}

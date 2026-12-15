@@ -1,0 +1,33 @@
+{
+  "type": "embedding",
+  "displayName": "text-multilingual-embedding-002",
+  "displayVersion": "Stable",
+  "author": "Google",
+  "provider": "gcp",
+  "endOfService": "2027-04-01",
+  "iconUrl": "Gemini.svg",
+  "descriptionKeywords": [
+    "Embedding"
+  ],
+  "features": {
+    "system_prompt_supported": true,
+    "temperature_supported": true
+  },
+  "limits": {
+    "maxPromptTokens": 2048
+  },
+  "pricing": {
+    "unit": "char_without_whitespace",
+    "prompt": "0.000000025"
+  },
+  "baseUrl": "http://dial-model-provider/compat/vertexai",
+  "overrideName": "text-multilingual-embedding-002",
+  "interfaces": {
+    "openaiEmbeddings": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

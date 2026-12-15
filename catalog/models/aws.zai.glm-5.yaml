@@ -1,0 +1,41 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.zai.glm-5
+labels:
+  adapter: bedrock
+  capability: text
+  modality: text-image
+  status: ga
+metadata:
+  path: aws.zai.glm-5
+spec:
+  type: chat
+  displayName: GLM 5
+  displayVersion: v1
+  author: Z.ai
+  provider: aws
+  iconUrl: zai.svg
+  description: GLM 5 is a frontier-class, general-purpose large language model optimized for complex systems engineering and long-horizon agentic tasks. It builds on the GLM 4.5 agent-centric lineage and supports multi-step reasoning, advanced coding, strong math performance including AIME-style workloads, and tool-augmented workflows with long context support. The model is well suited for autonomous software engineering agents, data and systems troubleshooting, operations copilots, and high-end chat assistants that must break down complex tasks, call tools reliably, and reason over long sequences of instructions or documents.
+  descriptionKeywords:
+    - Text Generation
+  features:
+    tools_supported: true
+  defaults:
+    max_tokens: 32000
+  limits:
+    maxTotalTokens: 200000
+  pricing:
+    unit: token
+    prompt: "0.000001"
+    completion: "0.0000032"
+
+  baseUrl: http://dial-model-provider/compat/bedrock # placeholder, set per environment
+  overrideName: zai.glm-5
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

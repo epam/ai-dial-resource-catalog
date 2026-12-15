@@ -1,0 +1,50 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: azure.gpt-5-codex
+labels:
+  adapter: openai
+  capability: coding
+  modality: text-image
+  status: ga
+metadata:
+  path: azure.gpt-5-codex
+spec:
+  type: chat
+  displayName: GPT-5 Codex
+  displayVersion: "2025-09-15"
+  author: OpenAI
+  provider: azure
+  endOfService: "2027-03-17"
+  updatedAt: 1727654400000
+  iconUrl: gpt3.svg
+  description: "GPT-5-Codex is a version of GPT-5 optimized for agentic coding tasks in Codex or similar environments. It is available in the Responses API only, accepts text and image input, and supports structured outputs, functions, tools and parallel tool calling."
+  descriptionKeywords:
+    - Text Generation
+    - Image Recognition
+  features:
+    auto_caching_supported: true
+    temperature_supported: false
+    tools_supported: true
+  pricing:
+    unit: token
+    prompt: "0.00000125"
+    completion: "0.00001"
+    cacheRead: "0.000000125"
+  inputAttachmentTypes:
+    - image/*
+    - text/plain
+    - text/markdown
+    - application/pdf
+
+  baseUrl: http://dial-model-provider/compat/openai # placeholder, set per environment
+  overrideName: gpt-5-codex
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+    openaiResponses:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

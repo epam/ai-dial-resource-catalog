@@ -1,0 +1,43 @@
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: ToolSet
+name: entity-lookup-mcp
+metadata:
+  bucket: platform
+  path: entity-lookup-mcp
+# Custom OAuth: every label below is environment-specific and must be set by the consumer.
+# The OAuth client must belong to the same identity provider the users sign in to the chat with.
+# Also set spec.authSettings.client_secret in the consumer repo (never in the catalog).
+# The redirect URI is <chat origin>/auth/toolset-signin and must be registered at the identity provider.
+labels:
+  entityMcpUrl: http://dial-entity-mcp-app # placeholder, set per environment
+  oauthClientId: <client-id> # placeholder, set per environment
+  oauthAuthorizationEndpoint: https://<identity-provider>/authorize # placeholder, set per environment
+  oauthTokenEndpoint: https://<identity-provider>/token # placeholder, set per environment
+  oauthRedirectUri: https://<chat-origin>/auth/toolset-signin # placeholder, set per environment
+spec:
+  displayName: Entity Lookup MCP Server
+  description: Toolset for searching and displaying visual card with info for DIAL entities
+  descriptionKeywords:
+    - mcp
+    - dial
+    - entity
+    - card
+    - visual
+  forwardAuthToken: false
+  forwardPerRequestKey: false
+  maxRetryAttempts: 1
+  endpoint: "@{labels.entityMcpUrl}/mcp"
+  transport: HTTP
+  allowed_tools:
+    - find_entities
+    - show_entity_card
+  authSettings:
+    authentication_type: OAUTH
+    client_id: "@{labels.oauthClientId}"
+    authorization_endpoint: "@{labels.oauthAuthorizationEndpoint}"
+    token_endpoint: "@{labels.oauthTokenEndpoint}"
+    redirect_uri: "@{labels.oauthRedirectUri}"
+    scopes_supported:
+      - offline_access
+      - dial
+    dynamically_registered: false

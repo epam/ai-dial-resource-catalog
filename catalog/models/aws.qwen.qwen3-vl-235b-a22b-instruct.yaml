@@ -1,0 +1,46 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.qwen.qwen3-vl-235b-a22b-instruct
+labels:
+  adapter: bedrock
+  capability: text
+  modality: text-image
+  status: ga
+  compatible_model_id: "amazon.nova-pro-v1:0"  # tracked: https://github.com/epam/ai-dial-adapter-bedrock/issues/552
+metadata:
+  path: aws.qwen.qwen3-vl-235b-a22b-instruct
+spec:
+  type: chat
+  displayName: Qwen3 VL 235B A22B
+  displayVersion: v1
+  author: Qwen
+  provider: aws
+  description: "Qwen3 VL 235B A22B is Qwen's vision-language mixture-of-experts model that processes text and images for visual reasoning and document understanding."
+  descriptionKeywords:
+    - Text Generation
+    - Image Recognition
+    - Functions
+  features:
+    tools_supported: true
+  defaults:
+    max_tokens: 8000
+  limits:
+    maxTotalTokens: 256000
+    maxCompletionTokens: 8000
+  pricing:
+    unit: token
+    prompt: "0.00000053"
+    completion: "0.00000266"
+
+  baseUrl: http://dial-model-provider/compat/bedrock # placeholder, set per environment
+  overrideName: qwen.qwen3-vl-235b-a22b
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams:
+    - extraData:
+        compatible_model_id: amazon.nova-pro-v1:0
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

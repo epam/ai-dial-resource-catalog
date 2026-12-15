@@ -1,0 +1,50 @@
+{
+  "type": "chat",
+  "displayName": "Gemini 4 Carbon",
+  "author": "Google",
+  "provider": "gcp",
+  "updatedAt": 1772323200000,
+  "iconUrl": "Gemini.svg",
+  "description": "Gemini 4 Carbon is Google's frontier model that excels at deep work in complex, real-world tasks across domains including coding, finance, legal, cybersecurity, and science.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Image Recognition",
+    "Functions",
+    "Video Recognition",
+    "Audio Recognition"
+  ],
+  "inputAttachmentTypes": [
+    "*/*"
+  ],
+  "features": {
+    "tools_supported": true,
+    "auto_caching_supported": true
+  },
+  "limits": {
+    "maxTotalTokens": 1048576,
+    "maxCompletionTokens": 1048576
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.000004",
+    "completion": "0.00002",
+    "cacheRead": "0.0000002"
+  },
+  "baseUrl": "http://dial-model-provider/compat/vertexai",
+  "overrideName": "gemini-4-carbon",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [
+    {
+      "extraData": {
+        "region": "global",
+        "compatible_model_id": "gemini-3.8-flash"
+      }
+    }
+  ],
+  "defaultHeaders": {},
+  "interceptors": []
+}

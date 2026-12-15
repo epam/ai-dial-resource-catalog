@@ -1,0 +1,36 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.amazon.titan-embed-text-v1
+labels:
+  adapter: bedrock
+  capability: embedding
+  modality: text
+  status: ga
+metadata:
+  path: aws.amazon.titan-embed-text-v1
+spec:
+  type: embedding
+  displayName: Titan Embeddings G1 - Text
+  displayVersion: v1
+  author: Amazon
+  provider: aws
+  descriptionKeywords: []
+  features:
+    system_prompt_supported: true
+    temperature_supported: false
+  limits:
+    maxPromptTokens: 8192
+  pricing:
+    unit: token
+    prompt: "0.0000001"
+
+  baseUrl: http://dial-model-provider/compat/bedrock # placeholder, set per environment
+  overrideName: amazon.titan-embed-text-v1
+  interfaces:
+    openaiEmbeddings:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

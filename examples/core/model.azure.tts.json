@@ -1,0 +1,32 @@
+{
+  "type": "chat",
+  "displayName": "tts",
+  "displayVersion": "001",
+  "author": "OpenAI",
+  "provider": "azure",
+  "endOfService": "2027-01-20",
+  "iconUrl": "gpt3.svg",
+  "description": "TTS is a model that converts text to natural sounding speech. TTS is optimized for realtime or interactive scenarios. For offline scenarios, TTS-HD provides higher quality. The API supports six different voices.",
+  "descriptionKeywords": [
+    "Text-to-Speech"
+  ],
+  "features": {
+    "system_prompt_supported": true,
+    "temperature_supported": true
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.000015",
+    "completion": "0"
+  },
+  "baseUrl": "http://dial-model-provider/compat/openai",
+  "overrideName": "tts",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

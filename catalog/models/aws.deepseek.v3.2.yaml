@@ -1,0 +1,43 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.deepseek.v3.2
+labels:
+  adapter: bedrock
+  capability: text
+  modality: text-image
+  status: ga
+metadata:
+  path: aws.deepseek.v3.2
+spec:
+  type: chat
+  displayName: DeepSeek V3.2
+  displayVersion: v1
+  author: DeepSeek
+  provider: aws
+  updatedAt: 1740787200000
+  iconUrl: deepseek.svg
+  description: "DeepSeek-V3.2 from DeepSeek harmonizes high computational efficiency with superior reasoning and agent performance. It builds on three main techniques: DeepSeek Sparse Attention for long-context efficiency, a scalable reinforcement learning framework, and a large-scale agentic task synthesis pipeline. This model excels at long-context reasoning and agentic tasks, efficiently handling extended inputs while maintaining strong accuracy. Its sparse attention design enables it to process complex, multi-step workflows without excessive compute costs. Overall, DeepSeek-V3.2 targets long-context reasoning, tool-using agents, and efficient deployment in production environments."
+  descriptionKeywords:
+    - Text Generation
+    - Reasoning
+  features:
+    tools_supported: true
+  defaults:
+    max_tokens: 32000
+  limits:
+    maxTotalTokens: 164000
+  pricing:
+    unit: token
+    prompt: "0.00000062"
+    completion: "0.00000185"
+  upstreams: []
+
+  baseUrl: http://dial-model-provider/compat/bedrock # placeholder, set per environment
+  overrideName: deepseek.v3.2
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

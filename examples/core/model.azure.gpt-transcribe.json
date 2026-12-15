@@ -1,0 +1,34 @@
+{
+  "type": "transcription",
+  "displayName": "GPT Transcribe",
+  "displayVersion": "2026-07-28",
+  "author": "OpenAI",
+  "provider": "azure",
+  "endOfService": "2028-02-01",
+  "iconUrl": "gpt3.svg",
+  "description": "GPT Transcribe is OpenAI's high-accuracy speech-to-text model for file and realtime input transcription. In Azure it is an offline transcription model for audio files, with language hints.",
+  "descriptionKeywords": [
+    "Speech Transcription"
+  ],
+  "inputAttachmentTypes": [
+    "audio/*"
+  ],
+  "features": {
+    "tools_supported": false
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.000075",
+    "completion": "0"
+  },
+  "baseUrl": "http://dial-model-provider/compat/openai",
+  "overrideName": "gpt-transcribe",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

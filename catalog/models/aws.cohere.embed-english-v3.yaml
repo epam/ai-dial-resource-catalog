@@ -1,0 +1,37 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.cohere.embed-english-v3
+labels:
+  adapter: bedrock
+  capability: embedding
+  modality: text
+  status: ga
+metadata:
+  path: aws.cohere.embed-english-v3
+spec:
+  type: embedding
+  displayName: Embed English
+  displayVersion: v3
+  author: Cohere
+  provider: aws
+  iconUrl: Cohere.svg
+  descriptionKeywords: []
+  features:
+    system_prompt_supported: true
+    temperature_supported: false
+  limits:
+    maxPromptTokens: 512
+  pricing:
+    unit: token
+    prompt: "0.0000001"
+
+  baseUrl: http://dial-model-provider/compat/bedrock # placeholder, set per environment
+  overrideName: cohere.embed-english-v3
+  interfaces:
+    openaiEmbeddings:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

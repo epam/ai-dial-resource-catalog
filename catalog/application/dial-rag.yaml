@@ -1,0 +1,46 @@
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Application
+name: dial-rag
+metadata:
+  bucket: platform
+  path: dial-rag
+labels:
+  backendUrl: http://dial-rag
+spec:
+  endpoint: "@{labels.backendUrl}/openai/deployments/dial-rag/chat/completions"
+  displayName: DIAL RAG
+  iconUrl: RAG_files_search.svg
+  description: |
+    The DIAL RAG answers user questions using information from the documents provided by the user. It supports these document formats: PDF, DOC/DOCX, PPT/PPTX, TXT and other plain text formats such as code files. It also supports PDF and image formats (JPEG, PNG and others) for image understanding.
+    The DIAL RAG supports message history and reformulates the last user question into a standalone question before searching the attached documents.
+    Internally, DIAL RAG uses the [unstructured](https://github.com/Unstructured-IO/unstructured) library to parse documents. It then combines these search approaches to retrieve the relevant parts of the documents:
+    1. text semantic search using a text embedding model;
+    2. text keyword search using the [Okapi BM25](https://en.wikipedia.org/wiki/Okapi_BM25) ranking algorithm;
+    3. image search using an image embedding model.
+    The relevant parts of the documents, as extracted text and page images, are passed to a chat model to synthesize the answer.
+    Processing a new document can take a significant amount of time, because DIAL RAG must parse it and build the search indexes. The application stores pre-computed document indexes in DIAL File storage and reuses them for later requests.
+  forwardAuthToken: true
+  features:
+    systemPromptSupported: true
+    toolsSupported: false
+    seedSupported: false
+    urlAttachmentsSupported: true
+    folderAttachmentsSupported: false
+    allowResume: false
+    accessibleByPerRequestKey: true
+    contentPartsSupported: false
+    temperatureSupported: true
+    parallelToolCallsSupported: true
+    assistantAttachmentsInRequestSupported: false
+    maxTokensSupported: true
+    customTemperatureSupported: true
+    skillsSupported: false
+  inputAttachmentTypes:
+    - "*/*"
+  defaults: {}
+  interceptors: []
+  descriptionKeywords:
+    - RAG
+  maxRetryAttempts: 1
+  dependencies: []
+  application_properties: {}

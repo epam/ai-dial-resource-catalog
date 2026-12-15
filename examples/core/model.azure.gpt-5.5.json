@@ -1,0 +1,75 @@
+{
+  "type": "chat",
+  "displayName": "GPT-5.5",
+  "displayVersion": "2026-04-24",
+  "author": "OpenAI",
+  "provider": "azure",
+  "endOfService": "2027-10-26",
+  "updatedAt": 1764547200000,
+  "iconUrl": "gpt3.svg",
+  "description": "GPT‑5.5 is OpenAI’s most advanced, agentic AI model, designed to independently plan and complete complex, multi-step tasks—like coding, research, and data analysis—with minimal guidance while improving efficiency and overall intelligence.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Reasoning",
+    "Image Recognition",
+    "Functions"
+  ],
+  "inputAttachmentTypes": [
+    "image/*",
+    "text/plain",
+    "text/markdown",
+    "application/pdf"
+  ],
+  "features": {
+    "auto_caching_supported": true,
+    "temperature_supported": false,
+    "tools_supported": true
+  },
+  "limits": {
+    "maxPromptTokens": 922000,
+    "maxCompletionTokens": 128000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.00001",
+      "ifFalse": "0.000005"
+    },
+    "completion": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.000045",
+      "ifFalse": "0.00003"
+    },
+    "cacheRead": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.000001",
+      "ifFalse": "0.0000005"
+    }
+  },
+  "baseUrl": "http://dial-model-provider/compat/openai",
+  "overrideName": "gpt-5.5",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    },
+    "openaiResponses": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

@@ -1,0 +1,55 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: azure.claude-opus-5-5-fast
+labels:
+  adapter: openai
+  capability: coding
+  modality: text-image
+  status: ga
+metadata:
+  path: azure.claude-opus-5-5-fast
+spec:
+  type: chat
+  displayName: Claude Opus 5.5 Fast
+  author: Anthropic
+  provider: azure
+  endOfService: "2027-01-15"
+  updatedAt: 1780272000000
+  iconUrl: anthropic.svg
+  description: "Claude Opus 5.5 Fast is Claude Opus 5.5 with significantly faster output at premium pricing. It keeps Opus 5.5's strengths in agentic coding, long-running agents, enterprise workflows, financial analysis, vision and computer use."
+  descriptionKeywords:
+    - Text Generation
+    - Image Recognition
+    - Functions
+  inputAttachmentTypes:
+    - image/*
+    - text/plain
+    - text/markdown
+    - application/pdf
+  features:
+    cache_supported: true
+    temperature_supported: false
+    tools_supported: true
+    auto_caching_supported: true
+  defaults:
+    max_tokens: 32000
+  limits:
+    maxPromptTokens: 1000000
+    maxCompletionTokens: 128000
+  pricing:
+    unit: token
+    prompt: "0.000008"
+    completion: "0.00004"
+
+  baseUrl: http://dial-model-provider/compat/openai # placeholder, set per environment
+  overrideName: claude-opus-5-5-fast
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+    anthropicMessages:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

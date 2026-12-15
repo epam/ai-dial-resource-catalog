@@ -1,0 +1,55 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: azure.gpt-5.4-nano
+labels:
+  adapter: openai
+  capability: coding
+  modality: text-image
+  status: ga
+metadata:
+  path: azure.gpt-5.4-nano
+spec:
+  type: chat
+  displayName: GPT-5.4 Nano
+  displayVersion: "2026-03-17"
+  author: OpenAI
+  provider: azure
+  endOfService: "2027-09-21"
+  updatedAt: 1754006400000
+  iconUrl: gpt3.svg
+  description: "GPT‑5.4‑nano is a lightweight, ultra‑efficient model designed for low‑latency, cost‑effective tasks at massive scale."
+  descriptionKeywords:
+    - Text Generation
+    - Reasoning
+    - Image Recognition
+    - Functions
+  inputAttachmentTypes:
+    - image/*
+    - text/plain
+    - text/markdown
+    - application/pdf
+  features:
+    auto_caching_supported: true
+    temperature_supported: false
+    tools_supported: true
+  limits:
+    maxPromptTokens: 272000
+    maxCompletionTokens: 128000
+  pricing:
+    unit: token
+    prompt: "0.0000002"
+    completion: "0.00000125"
+    cacheRead: "0.00000002"
+
+  baseUrl: http://dial-model-provider/compat/openai # placeholder, set per environment
+  overrideName: gpt-5.4-nano
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+    openaiResponses:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

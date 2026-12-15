@@ -1,0 +1,84 @@
+{
+  "type": "chat",
+  "displayName": "GPT-5.6 Luna",
+  "displayVersion": "v1",
+  "author": "OpenAI",
+  "provider": "aws",
+  "updatedAt": 1771200000000,
+  "iconUrl": "gpt3.svg",
+  "description": "GPT-5.6 Luna is the fast and affordable model from OpenAI. Use Luna for high-volume inference tasks like classification, summarization, routing, and real-time applications where latency and cost per token matter most.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Reasoning",
+    "Image Recognition",
+    "Functions"
+  ],
+  "inputAttachmentTypes": [
+    "image/*"
+  ],
+  "features": {
+    "auto_caching_supported": true,
+    "temperature_supported": false,
+    "tools_supported": true
+  },
+  "defaults": {
+    "max_completion_tokens": 16000
+  },
+  "limits": {
+    "maxTotalTokens": 1050000,
+    "maxCompletionTokens": 128000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.0000004",
+      "ifFalse": "0.0000002"
+    },
+    "completion": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.0000018",
+      "ifFalse": "0.0000012"
+    },
+    "cacheRead": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.00000004",
+      "ifFalse": "0.00000002"
+    },
+    "cacheWrite": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.0000005",
+      "ifFalse": "0.00000025"
+    }
+  },
+  "baseUrl": "http://dial-model-provider/compat/openai",
+  "overrideName": "global.openai.gpt-5.6-luna",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [
+    {
+      "endpoint": "https://bedrock-runtime.us-east-1.amazonaws.com/openai/v1/chat/completions"
+    }
+  ],
+  "defaultHeaders": {},
+  "interceptors": []
+}

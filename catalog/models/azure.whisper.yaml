@@ -1,0 +1,43 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: azure.whisper
+labels:
+  adapter: openai
+  capability: stt
+  modality: text-audio
+  status: ga
+metadata:
+  path: azure.whisper
+spec:
+  type: transcription
+  displayName: whisper
+  displayVersion: "001"
+  author: OpenAI
+  provider: azure
+  endOfService: "2027-02-26"
+  iconUrl: gpt3.svg
+  description: "Whisper is a general-purpose speech recognition model, trained on a large dataset of diverse audio. You can also use it as a multitask model to perform multilingual speech recognition as well as speech translation and language identification."
+  descriptionKeywords:
+    - Speech Transcription
+  inputAttachmentTypes:
+    - audio/*
+  features:
+    system_prompt_supported: true
+    temperature_supported: true
+  limits:
+    maxTotalTokens: 300000
+  pricing:
+    unit: token
+    prompt: "0.0001"
+    completion: "0"
+
+  baseUrl: http://dial-model-provider/compat/openai # placeholder, set per environment
+  overrideName: whisper
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

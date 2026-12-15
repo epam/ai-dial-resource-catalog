@@ -1,0 +1,38 @@
+{
+  "type": "transcription",
+  "displayName": "GPT-4o Transcribe",
+  "displayVersion": "2025-03-20",
+  "author": "OpenAI",
+  "provider": "azure",
+  "endOfService": "2026-10-15",
+  "updatedAt": 1717200000000,
+  "iconUrl": "gpt3.svg",
+  "description": "GPT-4o Transcribe is a speech-to-text model that uses GPT-4o to transcribe audio. It offers improvements to word error rate and better language recognition and accuracy compared to original Whisper models. Use it for more accurate transcripts.",
+  "descriptionKeywords": [
+    "Speech Transcription"
+  ],
+  "inputAttachmentTypes": [
+    "audio/mpeg"
+  ],
+  "features": {
+    "tools_supported": false
+  },
+  "limits": {
+    "maxTotalTokens": 16000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.000006",
+    "completion": "0.00001"
+  },
+  "baseUrl": "http://dial-model-provider/compat/openai",
+  "overrideName": "gpt-4o-transcribe",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

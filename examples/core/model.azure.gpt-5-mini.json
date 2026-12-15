@@ -1,0 +1,49 @@
+{
+  "type": "chat",
+  "displayName": "GPT-5 mini",
+  "displayVersion": "2025-08-07",
+  "author": "OpenAI",
+  "provider": "azure",
+  "endOfService": "2027-07-13",
+  "updatedAt": 1717113600000,
+  "iconUrl": "gpt3.svg",
+  "description": "GPT-5 mini - powers real-time experiences for apps and agents that require reasoning, tool calling to solve customer problems.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Image Recognition"
+  ],
+  "inputAttachmentTypes": [
+    "image/*",
+    "text/plain",
+    "text/markdown",
+    "application/pdf"
+  ],
+  "features": {
+    "auto_caching_supported": true,
+    "temperature_supported": false,
+    "tools_supported": true
+  },
+  "limits": {
+    "maxTotalTokens": 400000,
+    "maxCompletionTokens": 128000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.00000025",
+    "completion": "0.000002",
+    "cacheRead": "0.000000025"
+  },
+  "baseUrl": "http://dial-model-provider/compat/openai",
+  "overrideName": "gpt-5-mini",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    },
+    "openaiResponses": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

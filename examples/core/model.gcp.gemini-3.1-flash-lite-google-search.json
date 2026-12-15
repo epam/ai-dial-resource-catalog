@@ -1,0 +1,60 @@
+{
+  "type": "chat",
+  "displayName": "Gemini 3.1 Flash-Lite",
+  "displayVersion": "Stable (with Google Search Grounding)",
+  "author": "Google",
+  "provider": "gcp",
+  "iconUrl": "Gemini.svg",
+  "description": "Designed for high-volume, cost-sensitive traffic, Gemini 3.1 Flash Lite delivers a massive quality leap over previous Lite generations while matching the core performance of Gemini 2.5 Flash.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Google Search Grounding",
+    "Image Recognition",
+    "Video Recognition"
+  ],
+  "inputAttachmentTypes": [
+    "*/*"
+  ],
+  "features": {
+    "tools_supported": true,
+    "auto_caching_supported": true
+  },
+  "defaults": {
+    "tools": [
+      {
+        "type": "static_function",
+        "static_function": {
+          "name": "google_search",
+          "description": "Grounding with Google Search",
+          "configuration": {}
+        }
+      }
+    ]
+  },
+  "limits": {
+    "maxPromptTokens": 1048576,
+    "maxCompletionTokens": 65536
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.00000025",
+    "completion": "0.0000015",
+    "cacheRead": "0.000000025"
+  },
+  "baseUrl": "http://dial-model-provider/compat/vertexai",
+  "overrideName": "gemini-3.1-flash-lite",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [
+    {
+      "extraData": {
+        "region": "global"
+      }
+    }
+  ],
+  "defaultHeaders": {},
+  "interceptors": []
+}

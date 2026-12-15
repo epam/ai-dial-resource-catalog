@@ -1,0 +1,77 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.openai.gpt-5.6-sol
+labels:
+  adapter: openai
+  capability: coding
+  modality: text-image
+  status: ga
+metadata:
+  path: aws.openai.gpt-5.6-sol
+spec:
+  type: chat
+  displayName: GPT-5.6 Sol
+  displayVersion: v1
+  author: OpenAI
+  provider: aws
+  updatedAt: 1771200000000
+  iconUrl: gpt3.svg
+  description: "GPT-5.6 Sol is the most capable OpenAI model yet, delivering frontier reasoning and state-of-the-art agentic performance across coding, cybersecurity, and scientific research."
+  descriptionKeywords:
+    - Text Generation
+    - Reasoning
+    - Image Recognition
+    - Functions
+  inputAttachmentTypes:
+    - image/*
+  features:
+    auto_caching_supported: true
+    temperature_supported: false
+    tools_supported: true
+  defaults:
+    max_completion_tokens: 16000
+  limits:
+    maxTotalTokens: 1050000
+    maxCompletionTokens: 128000
+  pricing:
+    unit: token
+    prompt:
+      test:
+        field: promptTokens
+        operator: ">"
+        value: 272000
+      ifTrue: "0.000008"
+      ifFalse: "0.000004"
+    completion:
+      test:
+        field: promptTokens
+        operator: ">"
+        value: 272000
+      ifTrue: "0.00003"
+      ifFalse: "0.00002"
+    cacheRead:
+      test:
+        field: promptTokens
+        operator: ">"
+        value: 272000
+      ifTrue: "0.0000008"
+      ifFalse: "0.0000004"
+    cacheWrite:
+      test:
+        field: promptTokens
+        operator: ">"
+        value: 272000
+      ifTrue: "0.00001"
+      ifFalse: "0.000005"
+
+  baseUrl: http://dial-model-provider/compat/openai # placeholder, set per environment
+  overrideName: global.openai.gpt-5.6-sol
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams:
+    - endpoint: https://bedrock-runtime.us-east-1.amazonaws.com/openai/v1/chat/completions
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

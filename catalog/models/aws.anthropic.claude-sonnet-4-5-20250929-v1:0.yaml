@@ -1,0 +1,61 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.anthropic.claude-sonnet-4-5-20250929-v1:0
+labels:
+  adapter: bedrock
+  capability: coding
+  modality: text-image
+  status: eos
+metadata:
+  path: aws.anthropic.claude-sonnet-4-5-20250929-v1:0
+spec:
+  type: chat
+  displayName: Claude Sonnet 4.5
+  displayVersion: "v1"
+  author: Anthropic
+  provider: aws
+  deprecationDate: "2026-10-08"
+  endOfService: "2027-04-08"
+  updatedAt: 1743465600000
+  iconUrl: anthropic.svg
+  description: "Claude Sonnet 4.5 is our most capable model to date for building real-world agents and handling complex, long-horizon tasks\u2013balancing the right speed and cost for high-volume use cases: Long-running agents: Power production-ready assistants for multi-step, real-time applications\u2014from customer support automation to complex operational workflows that require peak accuracy, intelligence, and speed. Coding: Handle everyday development tasks with enhanced performance\u2013\u2013or plan and execute complex software projects spanning hours or days\u2013\u2013with the ability to save, maintain, and reference information across multiple sessions. Cybersecurity: Deploy agents that autonomously patch vulnerabilities before exploitation\u2013\u2013shifting from reactive detection to proactive defense. Financial analysis: Conduct entry-level financial analysis, deliver advanced predictive analysis, or preemptively develop intelligent risk management strategies that leverage best-in-class domain knowledge. Computer use: Claude Sonnet 4.5 is our most accurate model for computer use, enabling developers to direct Claude to use computers the way people do. Research: Perform focused analysis across multiple data sources, turning expert analysis into final deliverables. Ideal for complex problem solving, rapid business intelligence, and real-time decision support."
+  descriptionKeywords:
+    - Text Generation
+    - Image Recognition
+    - OCR Extraction
+  inputAttachmentTypes:
+    - image/*
+    - text/plain
+    - text/markdown
+    - application/pdf
+  features:
+    cache_supported: true
+    tools_supported: true
+    auto_caching_supported: true
+  defaults:
+    max_tokens: 4000
+  limits:
+    maxTotalTokens: 200000
+  pricing:
+    unit: token
+    prompt: "0.000003"
+    completion: "0.000015"
+    cacheRead: "0.0000003"
+    cacheWrite:
+      test:
+        field: ttl
+        operator: ==
+        value: 1h
+      ifTrue: "0.000006"
+      ifFalse: "0.00000375"
+
+  baseUrl: http://dial-model-provider/compat/bedrock # placeholder, set per environment
+  overrideName: global.anthropic.claude-sonnet-4-5-20250929-v1:0
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

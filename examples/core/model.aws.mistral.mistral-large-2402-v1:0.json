@@ -1,0 +1,44 @@
+{
+  "type": "chat",
+  "displayName": "Mistral Large",
+  "displayVersion": "v1",
+  "author": "Mistral AI",
+  "provider": "aws",
+  "iconUrl": "mistral.svg",
+  "description": "Mistral Large is Mistral AI's flagship model with strong reasoning, multilingual support, and a 32K context window for complex enterprise tasks.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Functions"
+  ],
+  "features": {
+    "tools_supported": true
+  },
+  "defaults": {
+    "max_tokens": 4000
+  },
+  "limits": {
+    "maxTotalTokens": 32000,
+    "maxCompletionTokens": 4000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.000004",
+    "completion": "0.000012"
+  },
+  "baseUrl": "http://dial-model-provider/compat/bedrock",
+  "overrideName": "mistral.mistral-large-2402-v1:0",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [
+    {
+      "extraData": {
+        "compatible_model_id": "mistral.devstral-2-123b"
+      }
+    }
+  ],
+  "defaultHeaders": {},
+  "interceptors": []
+}

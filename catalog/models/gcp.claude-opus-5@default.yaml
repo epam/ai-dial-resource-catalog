@@ -1,0 +1,63 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: gcp.claude-opus-5@default
+labels:
+  adapter: vertex
+  capability: coding
+  modality: text-image
+  status: ga
+metadata:
+  path: gcp.claude-opus-5@default
+spec:
+  type: chat
+  displayName: Claude Opus 5
+  author: Anthropic
+  provider: gcp
+  updatedAt: 1777593600000
+  iconUrl: anthropic.svg
+  description: "Claude Opus 5 on Google Cloud is Anthropic's most advanced Opus model, powering long-running agents while delivering improvements in coding and professional work."
+  descriptionKeywords:
+    - Text Generation
+    - Image Recognition
+    - Functions
+  inputAttachmentTypes:
+    - text/*
+    - image/*
+    - application/pdf
+  features:
+    temperature_supported: false
+    tools_supported: true
+    auto_caching_supported: true
+  defaults:
+    max_tokens: 128000
+  limits:
+    maxTotalTokens: 1000000
+    maxPromptTokens: 1000000
+    maxCompletionTokens: 128000
+  pricing:
+    unit: token
+    prompt: "0.000005"
+    completion: "0.000025"
+    cacheRead: "0.0000005"
+    cacheWrite:
+      test:
+        field: ttl
+        operator: ==
+        value: 1h
+      ifTrue: "0.00001"
+      ifFalse: "0.00000625"
+
+  baseUrl: http://dial-model-provider/compat/vertexai # placeholder, set per environment
+  overrideName: claude-opus-5@default
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+    anthropicMessages:
+      mode: passthrough
+  upstreams:
+    - extraData:
+        region: global
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

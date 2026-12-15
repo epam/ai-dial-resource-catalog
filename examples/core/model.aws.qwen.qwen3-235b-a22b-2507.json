@@ -1,0 +1,45 @@
+{
+  "type": "chat",
+  "displayName": "Qwen3 235B A22B 2507",
+  "displayVersion": "v1",
+  "author": "Qwen",
+  "provider": "aws",
+  "description": "Qwen3 235B A22B is Qwen's 235-billion parameter mixture-of-experts model with 22 billion active parameters, supporting text and code generation with a 256K context window.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Reasoning",
+    "Functions"
+  ],
+  "features": {
+    "tools_supported": true
+  },
+  "defaults": {
+    "max_tokens": 8000
+  },
+  "limits": {
+    "maxTotalTokens": 256000,
+    "maxCompletionTokens": 8000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.00000022",
+    "completion": "0.00000088"
+  },
+  "baseUrl": "http://dial-model-provider/compat/bedrock",
+  "overrideName": "qwen.qwen3-235b-a22b-2507-v1:0",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [
+    {
+      "extraData": {
+        "region": "us-east-2",
+        "compatible_model_id": "amazon.nova-pro-v1:0"
+      }
+    }
+  ],
+  "defaultHeaders": {},
+  "interceptors": []
+}

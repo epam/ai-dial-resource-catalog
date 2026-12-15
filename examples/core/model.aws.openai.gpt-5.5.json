@@ -1,0 +1,74 @@
+{
+  "type": "chat",
+  "displayName": "GPT-5.5",
+  "displayVersion": "v1",
+  "author": "OpenAI",
+  "provider": "aws",
+  "updatedAt": 1764547200000,
+  "iconUrl": "gpt3.svg",
+  "description": "GPT-5.5 is OpenAI's most capable model, designed for advanced coding, research, analysis, software operation, document workflows, and long-running agentic tasks. GPT-5.5 can understand open-ended goals, use tools, reason across longer workflows, navigate ambiguity, and carry complex tasks through to completion with less orchestration.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Reasoning",
+    "Image Recognition",
+    "Functions"
+  ],
+  "inputAttachmentTypes": [
+    "image/*"
+  ],
+  "features": {
+    "temperature_supported": false,
+    "tools_supported": true
+  },
+  "defaults": {
+    "max_tokens": 16000
+  },
+  "limits": {
+    "maxTotalTokens": 1050000,
+    "maxCompletionTokens": 128000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.00001",
+      "ifFalse": "0.000005"
+    },
+    "completion": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.000045",
+      "ifFalse": "0.00003"
+    },
+    "cacheRead": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.000001",
+      "ifFalse": "0.0000005"
+    }
+  },
+  "baseUrl": "http://dial-model-provider/compat/openai",
+  "overrideName": "global.openai.gpt-5.5",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [
+    {
+      "endpoint": "https://bedrock-runtime.us-east-1.amazonaws.com/openai/v1/chat/completions"
+    }
+  ],
+  "defaultHeaders": {},
+  "interceptors": []
+}

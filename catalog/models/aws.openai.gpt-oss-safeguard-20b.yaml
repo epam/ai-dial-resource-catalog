@@ -1,0 +1,44 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.openai.gpt-oss-safeguard-20b
+labels:
+  adapter: bedrock
+  capability: coding
+  modality: text-image
+  status: ga
+metadata:
+  path: aws.openai.gpt-oss-safeguard-20b
+spec:
+  type: moderation
+  displayName: GPT OSS Safeguard 20B
+  displayVersion: v1
+  author: OpenAI
+  provider: aws
+  iconUrl: gpt3.svg
+  description: "OpenAI's gpt-oss-safeguard-20B is a compact, open-weight safety model that lets you enforce your own moderation and compliance rules on any GPT-OSS deployment. It interprets natural-language safety policies and applies them to user prompts and model outputs, returning structured guidance or filtered text. This model is ideal for developers and platform teams who need cost effective policy-driven safety and moderation. The primary use-cases include Applying configurable safety policies to prompts/outputs, running local or edge moderation, and serving as a lightweight \u201csafety layer\u201d in front of open or proprietary LLMs."
+  descriptionKeywords:
+    - Text Generation
+    - Reasoning
+  features:
+    tools_supported: true
+    system_prompt_supported: true
+    temperature_supported: false
+  defaults:
+    max_tokens: 16000
+  limits:
+    maxTotalTokens: 128000
+  pricing:
+    unit: token
+    prompt: "0.00000007"
+    completion: "0.0000002"
+
+  baseUrl: http://dial-model-provider/compat/bedrock # placeholder, set per environment
+  overrideName: openai.gpt-oss-safeguard-20b
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

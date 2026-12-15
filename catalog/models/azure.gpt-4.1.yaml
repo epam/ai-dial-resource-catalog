@@ -1,0 +1,49 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: azure.gpt-4.1
+labels:
+  adapter: openai
+  capability: coding
+  modality: text-image
+  status: eos
+metadata:
+  path: azure.gpt-4.1
+spec:
+  type: chat
+  displayName: GPT-4.1
+  displayVersion: "2025-04-14"
+  author: OpenAI
+  provider: azure
+  endOfService: "2027-04-14"
+  updatedAt: 1717113600000
+  iconUrl: gpt3.svg
+  description: "GPT-4.1 is a flagship model for complex tasks. It is well suited for problem solving across domains."
+  descriptionKeywords:
+    - Text Generation
+    - Image Recognition
+  inputAttachmentTypes:
+    - image/*
+  features:
+    auto_caching_supported: true
+    tools_supported: true
+  limits:
+    maxTotalTokens: 1047576
+    maxCompletionTokens: 32768
+  pricing:
+    unit: token
+    prompt: "0.000002"
+    completion: "0.000008"
+    cacheRead: "0.0000005"
+
+  baseUrl: http://dial-model-provider/compat/openai # placeholder, set per environment
+  overrideName: gpt-4.1
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+    openaiResponses:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

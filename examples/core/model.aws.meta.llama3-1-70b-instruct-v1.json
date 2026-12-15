@@ -1,0 +1,37 @@
+{
+  "type": "chat",
+  "displayName": "Llama 3.1 70B Instruct",
+  "displayVersion": "v1",
+  "author": "Meta",
+  "provider": "aws",
+  "deprecationDate": "2026-09-30",
+  "endOfService": "2027-03-30",
+  "updatedAt": 1701388800000,
+  "iconUrl": "llama.svg",
+  "description": "Meta.llama3-1-70b-instruct-v1 is a part of the Llama 3.1 models released by Meta. It is the worlds largest publicly available large language model (LLM) and sets a new standard for AI.\n\nThis model is ideal for enterprise-level applications and research and development (R&D). It excels at tasks like synthetic data generation, general knowledge, long-form text generation, multilingual translation, machine translation, coding, math, tool use, enhanced contextual understanding, and advanced reasoning and decision-making [1]. It is also the first openly available model that rivals the top AI models when it comes to state-of-the-art capabilities in general knowledge, steerability, math, tool use, and multilingual translation",
+  "descriptionKeywords": [
+    "Text Generation"
+  ],
+  "features": {
+    "system_prompt_supported": true,
+    "temperature_supported": false
+  },
+  "limits": {
+    "maxTotalTokens": 128000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.00000072",
+    "completion": "0.00000072"
+  },
+  "baseUrl": "http://dial-model-provider/compat/bedrock",
+  "overrideName": "us.meta.llama3-1-70b-instruct-v1:0",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

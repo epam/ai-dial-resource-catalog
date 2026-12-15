@@ -1,0 +1,42 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.minimax.minimax-m2.5
+labels:
+  adapter: bedrock
+  capability: text
+  modality: text-image
+  status: ga
+metadata:
+  path: aws.minimax.minimax-m2.5
+spec:
+  type: chat
+  displayName: MiniMax M2.5
+  displayVersion: v1
+  author: MiniMax
+  provider: aws
+  iconUrl: minimax.svg
+  description: MiniMax M2.5 is an agent-native frontier model trained explicitly to reason efficiently, decompose tasks optimally, and complete complex workflows under real-world time and cost constraints. It combines high inference throughput with reinforcement learning focused on token-efficient reasoning and better decision-making in agentic scaffolds, making it well suited for production agents that handle full-stack software projects, research and analysis workflows, long-horizon planning, and multi-tool orchestration. The model is a strong fit for organizations that need both high-quality reasoning and predictable low latency.
+  descriptionKeywords:
+    - Text Generation
+    - Reasoning
+  features:
+    tools_supported: true
+  defaults:
+    max_tokens: 32000
+  limits:
+    maxTotalTokens: 196000
+  pricing:
+    unit: token
+    prompt: "0.0000003"
+    completion: "0.0000012"
+
+  baseUrl: http://dial-model-provider/compat/bedrock # placeholder, set per environment
+  overrideName: minimax.minimax-m2.5
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

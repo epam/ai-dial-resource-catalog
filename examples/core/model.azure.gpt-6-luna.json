@@ -1,0 +1,84 @@
+{
+  "type": "chat",
+  "displayName": "GPT-6 Luna",
+  "displayVersion": "2026-09-22",
+  "author": "OpenAI",
+  "provider": "azure",
+  "endOfService": "2028-03-11",
+  "updatedAt": 1777593600000,
+  "iconUrl": "gpt3.svg",
+  "description": "GPT-6 Luna is the fast, cost-efficient model in the GPT-6 series, built for high-volume reasoning and agent workloads. It supports configurable reasoning effort and verbosity, code generation, long-document analysis over a 1M-token context window, text and image input, structured outputs, and tool-enabled agentic workflows including computer use.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Reasoning",
+    "Image Recognition",
+    "Functions"
+  ],
+  "inputAttachmentTypes": [
+    "image/*",
+    "text/plain",
+    "text/markdown",
+    "application/pdf"
+  ],
+  "features": {
+    "auto_caching_supported": true,
+    "temperature_supported": false,
+    "tools_supported": true
+  },
+  "limits": {
+    "maxPromptTokens": 922000,
+    "maxCompletionTokens": 128000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.0000002",
+      "ifFalse": "0.0000001"
+    },
+    "completion": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.00000075",
+      "ifFalse": "0.0000005"
+    },
+    "cacheRead": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.00000002",
+      "ifFalse": "0.00000001"
+    },
+    "cacheWrite": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.00000025",
+      "ifFalse": "0.000000125"
+    }
+  },
+  "baseUrl": "http://dial-model-provider/compat/openai",
+  "overrideName": "gpt-6-luna",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    },
+    "openaiResponses": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

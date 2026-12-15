@@ -1,0 +1,47 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.mistral.mistral-large-3-675b-instruct
+labels:
+  adapter: bedrock
+  capability: text
+  modality: text-image
+  status: ga
+  compatible_model_id: "mistral.devstral-2-123b"  # tracked: https://github.com/epam/ai-dial-adapter-bedrock/issues/552
+metadata:
+  path: aws.mistral.mistral-large-3-675b-instruct
+spec:
+  type: chat
+  displayName: Mistral Large 3
+  displayVersion: v1
+  author: Mistral AI
+  provider: aws
+  iconUrl: mistral.svg
+  description: "Mistral Large 3 is Mistral AI's 675-billion parameter model with strong performance on coding, reasoning, and multilingual tasks."
+  descriptionKeywords:
+    - Text Generation
+    - Image Recognition
+    - Functions
+  features:
+    tools_supported: true
+  defaults:
+    max_tokens: 32000
+  limits:
+    maxTotalTokens: 256000
+    maxCompletionTokens: 32000
+  pricing:
+    unit: token
+    prompt: "0.0000005"
+    completion: "0.0000015"
+
+  baseUrl: http://dial-model-provider/compat/bedrock # placeholder, set per environment
+  overrideName: mistral.mistral-large-3-675b-instruct
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams:
+    - extraData:
+        compatible_model_id: mistral.devstral-2-123b
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

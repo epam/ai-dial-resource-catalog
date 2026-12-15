@@ -1,0 +1,39 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: azure.o3-deep-research
+labels:
+  adapter: openai
+  capability: reasoning
+  modality: text-image
+  status: eol
+metadata:
+  path: azure.o3-deep-research
+spec:
+  type: chat
+  displayName: o3 Deep Research
+  displayVersion: "2025-06-26"
+  author: OpenAI
+  provider: azure
+  endOfService: "2026-11-19"
+  descriptionKeywords: []
+  updatedAt: 1717200000000
+  iconUrl: gpt3.svg
+  description: ""
+  features:
+    system_prompt_supported: true
+    temperature_supported: true
+  pricing:
+    unit: token
+    prompt: "0.00001"
+    completion: "0.00004"
+
+  baseUrl: http://dial-model-provider/compat/openai # placeholder, set per environment
+  overrideName: o3-deep-research
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

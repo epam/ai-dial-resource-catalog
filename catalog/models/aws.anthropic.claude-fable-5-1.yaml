@@ -1,0 +1,61 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.anthropic.claude-fable-5-1
+labels:
+  adapter: bedrock
+  capability: coding
+  modality: text-image
+  status: ga
+  data_retention: required  # Data Retention API mode aws_review (model card)
+  compatible_model_id: "anthropic.claude-fable-5"  # tracked: https://github.com/epam/ai-dial-adapter-bedrock/issues/552
+metadata:
+  path: aws.anthropic.claude-fable-5-1
+spec:
+  type: chat
+  displayName: Claude Fable 5.1
+  displayVersion: v1
+  author: Anthropic
+  provider: aws
+  updatedAt: 1780272000000
+  iconUrl: anthropic.svg
+  description: "Claude Fable 5.1 is Anthropic's frontier model for ambitious coding, long-horizon agents, and enterprise knowledge work. It handles software projects that span an entire codebase, runs multi-hour jobs across many tools inside agent harnesses, and brings best-in-class vision to dense filings, charts, and diagrams."
+  descriptionKeywords:
+    - Text Generation
+    - Image Recognition
+    - Functions
+  inputAttachmentTypes:
+    - image/*
+    - text/plain
+    - text/markdown
+    - application/pdf
+  features:
+    cache_supported: true
+    temperature_supported: false
+    tools_supported: true
+    auto_caching_supported: true
+  defaults:
+    max_tokens: 32000
+  limits:
+    maxPromptTokens: 1000000
+    maxCompletionTokens: 128000
+  pricing:
+    unit: token
+    prompt: "0.00001"
+    completion: "0.00005"
+    cacheRead: "0.00000025"
+    cacheWrite: "0.0000125"
+
+  baseUrl: http://dial-model-provider/compat/bedrock # placeholder, set per environment
+  overrideName: global.anthropic.claude-fable-5-1
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+    anthropicMessages:
+      mode: passthrough
+  upstreams:
+    - extraData:
+        compatible_model_id: anthropic.claude-fable-5
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

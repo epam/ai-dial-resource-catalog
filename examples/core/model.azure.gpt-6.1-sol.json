@@ -1,0 +1,84 @@
+{
+  "type": "chat",
+  "displayName": "GPT-6.1 Sol",
+  "displayVersion": "2026-09-29",
+  "author": "OpenAI",
+  "provider": "azure",
+  "endOfService": "2028-03-11",
+  "updatedAt": 1775001600000,
+  "iconUrl": "gpt3.svg",
+  "description": "GPT-6.1 Sol is an efficient frontier reasoning model for complex professional and enterprise workloads. It is designed for problem-solving, software engineering, knowledge work, document understanding, and agent-assisted workflows, offering strong multi-step reasoning with multiple reasoning-effort settings, code generation, debugging and repository analysis, long-document analysis over a 1M-token context window, and tool-enabled agentic workflows with an efficient serving profile.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Reasoning",
+    "Image Recognition",
+    "Functions"
+  ],
+  "inputAttachmentTypes": [
+    "image/*",
+    "text/plain",
+    "text/markdown",
+    "application/pdf"
+  ],
+  "features": {
+    "auto_caching_supported": true,
+    "temperature_supported": false,
+    "tools_supported": true
+  },
+  "limits": {
+    "maxPromptTokens": 922000,
+    "maxCompletionTokens": 128000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.000004",
+      "ifFalse": "0.000002"
+    },
+    "completion": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.000015",
+      "ifFalse": "0.00001"
+    },
+    "cacheRead": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.0000002",
+      "ifFalse": "0.0000001"
+    },
+    "cacheWrite": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.000005",
+      "ifFalse": "0.0000025"
+    }
+  },
+  "baseUrl": "http://dial-model-provider/compat/openai",
+  "overrideName": "gpt-6.1-sol",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    },
+    "openaiResponses": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

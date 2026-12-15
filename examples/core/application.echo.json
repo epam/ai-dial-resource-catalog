@@ -1,0 +1,37 @@
+{
+  "endpoint": "http://dial-echo/openai/deployments/echo/chat/completions",
+  "displayName": "echo",
+  "iconUrl": "Echo.svg",
+  "description": "This demo application simply repeats back user's input.",
+  "forwardAuthToken": false,
+  "features": {
+    "rateEndpoint": "http://dial-echo/openai/deployments/echo/rate",
+    "systemPromptSupported": true,
+    "toolsSupported": false,
+    "seedSupported": false,
+    "urlAttachmentsSupported": true,
+    "folderAttachmentsSupported": true,
+    "allowResume": true,
+    "accessibleByPerRequestKey": true,
+    "contentPartsSupported": false,
+    "temperatureSupported": true,
+    "parallelToolCallsSupported": true,
+    "assistantAttachmentsInRequestSupported": false,
+    "maxTokensSupported": true,
+    "customTemperatureSupported": true,
+    "skillsSupported": false
+  },
+  "inputAttachmentTypes": [
+    "*/*"
+  ],
+  "defaults": {},
+  "interceptors": [],
+  "descriptionKeywords": [
+    "Text Generation"
+  ],
+  "maxRetryAttempts": 1,
+  "dependencies": [],
+  "application_properties": {
+    "applicationProperties": {}
+  }
+}

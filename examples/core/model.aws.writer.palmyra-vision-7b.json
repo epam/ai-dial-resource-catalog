@@ -1,0 +1,42 @@
+{
+  "type": "chat",
+  "displayName": "Palmyra Vision 7B",
+  "displayVersion": "v1",
+  "author": "Writer",
+  "provider": "aws",
+  "description": "Palmyra Vision 7B is Writer's advanced multimodal language model, designed to interpret and generate text from images and video, providing robust visual analysis capabilities for enterprise needs. It excels at extracting handwritten text, interpreting complex charts and graphs, image-based compliance checks, and product description generation.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Image Recognition",
+    "Functions"
+  ],
+  "features": {
+    "tools_supported": true,
+    "system_prompt_supported": true,
+    "temperature_supported": false
+  },
+  "limits": {
+    "maxTotalTokens": 4000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.00000015",
+    "completion": "0.0000006"
+  },
+  "baseUrl": "http://dial-model-provider/compat/bedrock",
+  "overrideName": "writer.palmyra-vision-7b",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [
+    {
+      "extraData": {
+        "compatible_model_id": "amazon.nova-pro-v1:0"
+      }
+    }
+  ],
+  "defaultHeaders": {},
+  "interceptors": []
+}

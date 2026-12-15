@@ -1,0 +1,47 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.mistral.ministral-3-14b-instruct
+labels:
+  adapter: bedrock
+  capability: text
+  modality: text-image
+  status: ga
+  compatible_model_id: "mistral.devstral-2-123b"  # tracked: https://github.com/epam/ai-dial-adapter-bedrock/issues/552
+metadata:
+  path: aws.mistral.ministral-3-14b-instruct
+spec:
+  type: chat
+  displayName: Ministral 14B 3.0
+  displayVersion: v1
+  author: Mistral AI
+  provider: aws
+  iconUrl: mistral.svg
+  description: "Ministral 14B 3.0 is Mistral AI's 14-billion parameter edge model optimized for on-device deployment with strong performance on knowledge and reasoning tasks."
+  descriptionKeywords:
+    - Text Generation
+    - Image Recognition
+    - Functions
+  features:
+    tools_supported: true
+  defaults:
+    max_tokens: 8000
+  limits:
+    maxTotalTokens: 128000
+    maxCompletionTokens: 8000
+  pricing:
+    unit: token
+    prompt: "0.0000002"
+    completion: "0.0000002"
+
+  baseUrl: http://dial-model-provider/compat/bedrock # placeholder, set per environment
+  overrideName: mistral.ministral-3-14b-instruct
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams:
+    - extraData:
+        compatible_model_id: mistral.devstral-2-123b
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

@@ -1,0 +1,66 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: gcp.claude-fable-5-1@default
+labels:
+  adapter: vertex
+  capability: coding
+  modality: text-image
+  status: ga
+  data_retention: required  # Advanced AI Safety Addendum + prompt-response sharing (model card)
+  compatible_model_id: "claude-opus-5-5@default"  # tracked: https://github.com/epam/ai-dial-adapter-vertexai/issues/634
+metadata:
+  path: gcp.claude-fable-5-1@default
+spec:
+  type: chat
+  displayName: Claude Fable 5.1
+  author: Anthropic
+  provider: gcp
+  updatedAt: 1780272000000
+  iconUrl: anthropic.svg
+  description: "Claude Fable 5.1 is optimized for autonomous knowledge work and coding, handling long-running, complex, and asynchronous tasks."
+  descriptionKeywords:
+    - Text Generation
+    - Image Recognition
+    - Functions
+  inputAttachmentTypes:
+    - text/*
+    - image/*
+    - application/pdf
+  features:
+    temperature_supported: false
+    tools_supported: true
+    auto_caching_supported: true
+  defaults:
+    max_tokens: 128000
+  limits:
+    maxTotalTokens: 1000000
+    maxPromptTokens: 1000000
+    maxCompletionTokens: 128000
+  pricing:
+    unit: token
+    prompt: "0.00001"
+    completion: "0.00005"
+    cacheRead: "0.00000025"
+    cacheWrite:
+      test:
+        field: ttl
+        operator: ==
+        value: 1h
+      ifTrue: "0.00002"
+      ifFalse: "0.0000125"
+
+  baseUrl: http://dial-model-provider/compat/vertexai # placeholder, set per environment
+  overrideName: claude-fable-5-1@default
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+    anthropicMessages:
+      mode: passthrough
+  upstreams:
+    - extraData:
+        region: global
+        compatible_model_id: claude-opus-5-5@default
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

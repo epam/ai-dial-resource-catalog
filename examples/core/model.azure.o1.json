@@ -1,0 +1,40 @@
+{
+  "type": "chat",
+  "displayName": "o1",
+  "displayVersion": "2024-12-17",
+  "author": "OpenAI",
+  "provider": "azure",
+  "endOfService": "2026-11-19",
+  "updatedAt": 1696118400000,
+  "iconUrl": "gpt3.svg",
+  "description": "The most capable model in the o1 series, offering enhanced reasoning abilities.",
+  "descriptionKeywords": [
+    "Text Generation"
+  ],
+  "features": {
+    "system_prompt_supported": true,
+    "temperature_supported": false,
+    "tools_supported": true
+  },
+  "limits": {
+    "maxTotalTokens": 8192
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.000015",
+    "completion": "0.00006"
+  },
+  "baseUrl": "http://dial-model-provider/compat/openai",
+  "overrideName": "o1",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    },
+    "openaiResponses": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

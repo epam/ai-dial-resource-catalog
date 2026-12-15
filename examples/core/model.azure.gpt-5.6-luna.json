@@ -1,0 +1,84 @@
+{
+  "type": "chat",
+  "displayName": "GPT-5.6 Luna",
+  "displayVersion": "2026-07-09",
+  "author": "OpenAI",
+  "provider": "azure",
+  "endOfService": "2028-01-11",
+  "updatedAt": 1769904000000,
+  "iconUrl": "gpt3.svg",
+  "description": "gpt-5.6-luna is a fast, cost-efficient model with up to a 1M-token context window, optimized for low-latency inference, multilingual workloads, and large-context applications at scale.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Reasoning",
+    "Image Recognition",
+    "Functions"
+  ],
+  "inputAttachmentTypes": [
+    "image/*",
+    "text/plain",
+    "text/markdown",
+    "application/pdf"
+  ],
+  "features": {
+    "auto_caching_supported": true,
+    "temperature_supported": false,
+    "tools_supported": true
+  },
+  "limits": {
+    "maxPromptTokens": 922000,
+    "maxCompletionTokens": 128000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.0000004",
+      "ifFalse": "0.0000002"
+    },
+    "completion": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.0000018",
+      "ifFalse": "0.0000012"
+    },
+    "cacheRead": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.00000004",
+      "ifFalse": "0.00000002"
+    },
+    "cacheWrite": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.0000005",
+      "ifFalse": "0.00000025"
+    }
+  },
+  "baseUrl": "http://dial-model-provider/compat/openai",
+  "overrideName": "gpt-5.6-luna",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    },
+    "openaiResponses": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

@@ -1,0 +1,45 @@
+{
+  "type": "chat",
+  "displayName": "Pixtral Large",
+  "displayVersion": "v1",
+  "author": "Mistral AI",
+  "provider": "aws",
+  "iconUrl": "mistral.svg",
+  "description": "Pixtral Large is Mistral AI's 124-billion parameter multimodal model that processes text and images for visual reasoning and document understanding.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Image Recognition",
+    "Functions"
+  ],
+  "features": {
+    "tools_supported": true
+  },
+  "defaults": {
+    "max_tokens": 16000
+  },
+  "limits": {
+    "maxTotalTokens": 128000,
+    "maxCompletionTokens": 16000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.000002",
+    "completion": "0.000006"
+  },
+  "baseUrl": "http://dial-model-provider/compat/bedrock",
+  "overrideName": "us.mistral.pixtral-large-2502-v1:0",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [
+    {
+      "extraData": {
+        "compatible_model_id": "mistral.devstral-2-123b"
+      }
+    }
+  ],
+  "defaultHeaders": {},
+  "interceptors": []
+}

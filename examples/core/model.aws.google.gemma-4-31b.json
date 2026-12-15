@@ -1,0 +1,47 @@
+{
+  "type": "chat",
+  "displayName": "Gemma 4 31B",
+  "displayVersion": "v1",
+  "author": "Google",
+  "provider": "aws",
+  "iconUrl": "Gemini.svg",
+  "description": "Gemma 4 31B is Google's 30.7-billion parameter dense model with instruction tuning, built-in reasoning, native function calling, and multimodal input across text and image, supporting a 256K token context window.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Image Recognition",
+    "Reasoning",
+    "Functions"
+  ],
+  "inputAttachmentTypes": [
+    "image/*"
+  ],
+  "features": {
+    "tools_supported": true,
+    "auto_caching_supported": true
+  },
+  "defaults": {
+    "max_tokens": 32000
+  },
+  "limits": {
+    "maxTotalTokens": 256000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.00000014",
+    "completion": "0.0000004"
+  },
+  "baseUrl": "http://dial-model-provider/compat/openai",
+  "overrideName": "google.gemma-4-31b",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [
+    {
+      "endpoint": "https://bedrock-mantle.us-east-1.api.aws/openai/v1/chat/completions"
+    }
+  ],
+  "defaultHeaders": {},
+  "interceptors": []
+}

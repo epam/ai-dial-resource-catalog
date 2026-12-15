@@ -1,0 +1,22 @@
+# Resolver config for pushing this catalog to the local DIAL Core (testing only).
+#   see .devcontainer/dial-core/README.md
+validate: error
+catalog:
+  location: ..
+  path: catalog/
+# Models are selected by default; the other kinds in catalog/ need an include.
+resources:
+  applications:
+    include:
+      select: '.name == "*"'
+  toolsets:
+    include:
+      select: '.name == "*"'
+  applicationTypeSchemas:
+    include:
+      select: '.name == "*"'
+output:
+  path: ../.out/apply/
+apply:
+  url: "@{env.CORE_URL}"
+  apiKey: "@{env.CORE_API_KEY}"

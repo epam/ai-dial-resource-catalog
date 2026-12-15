@@ -1,0 +1,68 @@
+{
+  "type": "chat",
+  "displayName": "Claude Sonnet 5",
+  "author": "Anthropic",
+  "provider": "gcp",
+  "updatedAt": 1767225600000,
+  "iconUrl": "anthropic.svg",
+  "description": "Anthropic's most powerful model for powering real-world agents, with industry leading capabilities around coding, computer use, cybersecurity, and working with office files like spreadsheets.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Image Recognition",
+    "Functions"
+  ],
+  "inputAttachmentTypes": [
+    "text/*",
+    "image/*",
+    "application/json",
+    "application/rtf",
+    "application/xml",
+    "application/pdf"
+  ],
+  "features": {
+    "temperature_supported": false,
+    "tools_supported": true,
+    "auto_caching_supported": true
+  },
+  "defaults": {
+    "max_tokens": 64000
+  },
+  "limits": {
+    "maxTotalTokens": 1000000,
+    "maxCompletionTokens": 128000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.000002",
+    "completion": "0.00001",
+    "cacheRead": "0.0000002",
+    "cacheWrite": {
+      "test": {
+        "field": "ttl",
+        "operator": "==",
+        "value": "1h"
+      },
+      "ifTrue": "0.000004",
+      "ifFalse": "0.0000025"
+    }
+  },
+  "baseUrl": "http://dial-model-provider/compat/vertexai",
+  "overrideName": "claude-sonnet-5@default",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    },
+    "anthropicMessages": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [
+    {
+      "extraData": {
+        "region": "global"
+      }
+    }
+  ],
+  "defaultHeaders": {},
+  "interceptors": []
+}

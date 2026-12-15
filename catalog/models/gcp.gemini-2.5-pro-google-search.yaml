@@ -1,0 +1,57 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: gcp.gemini-2.5-pro-google-search
+labels:
+  adapter: vertex
+  capability: text
+  modality: text-image
+  status: eol
+metadata:
+  path: gcp.gemini-2.5-pro-google-search
+spec:
+  type: chat
+  displayName: Gemini 2.5 Pro
+  displayVersion: Stable (with Google Search Grounding)
+  author: Google
+  provider: gcp
+  endOfService: "2026-10-20"
+  updatedAt: 1735689600000
+  iconUrl: Gemini.svg
+  description: "Gemini 2.5 Pro is the most advanced reasoning Gemini model, capable of solving complex problems."
+  descriptionKeywords:
+    - Text Generation
+    - Google Search Grounding
+    - Image Recognition
+  inputAttachmentTypes:
+    - "*/*"
+  features:
+    tools_supported: true
+    auto_caching_supported: true
+  defaults:
+    tools:
+      - type: static_function
+        static_function:
+          name: google_search
+          description: Grounding with Google Search
+          configuration: {}
+  limits:
+    maxTotalTokens: 1048576
+    maxCompletionTokens: 65536
+  pricing:
+    unit: token
+    prompt: "0.00000125"
+    completion: "0.00001"
+    cacheRead: "0.000000125"
+
+  baseUrl: http://dial-model-provider/compat/vertexai # placeholder, set per environment
+  overrideName: gemini-2.5-pro
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams:
+    - extraData:
+        region: global
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

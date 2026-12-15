@@ -1,0 +1,39 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: gcp.textembedding-gecko@003
+labels:
+  adapter: vertex
+  capability: embedding
+  modality: text
+  status: eol
+metadata:
+  path: gcp.textembedding-gecko@003
+spec:
+  type: embedding
+  displayName: textembedding-gecko
+  displayVersion: "003"
+  author: Google
+  provider: gcp
+  endOfService: "2025-05-24"
+  iconUrl: Gemini.svg
+  descriptionKeywords:
+    - Embedding
+  features:
+    system_prompt_supported: true
+    temperature_supported: true
+  limits:
+    maxPromptTokens: 2048
+  pricing:
+    unit: char_without_whitespace
+    prompt: "0.00000002"
+
+  baseUrl: http://dial-model-provider/compat/vertexai # placeholder, set per environment
+  overrideName: textembedding-gecko@003
+  interfaces:
+    openaiEmbeddings:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

@@ -1,0 +1,44 @@
+{
+  "type": "chat",
+  "displayName": "GPT-5.1",
+  "displayVersion": "2025-11-13",
+  "author": "OpenAI",
+  "provider": "azure",
+  "endOfService": "2027-07-13",
+  "updatedAt": 1727654400000,
+  "iconUrl": "gpt3.svg",
+  "description": "GPT‑5.1 is ideal for tasks that require long-form reasoning and synthesis, such as analyzing complex documents or generating detailed reports, and for interactive workflows like spreadsheet editing, structured content creation, and coding assistance. It also excels in customizable communication, enabling tailored responses for support, education, and executive summaries across diverse domains.",
+  "descriptionKeywords": [
+    "Image Recognition"
+  ],
+  "inputAttachmentTypes": [
+    "image/*",
+    "text/plain",
+    "text/markdown",
+    "application/pdf"
+  ],
+  "features": {
+    "auto_caching_supported": true,
+    "temperature_supported": false,
+    "tools_supported": true
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.00000125",
+    "completion": "0.00001",
+    "cacheRead": "0.000000125"
+  },
+  "baseUrl": "http://dial-model-provider/compat/openai",
+  "overrideName": "gpt-5.1",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    },
+    "openaiResponses": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

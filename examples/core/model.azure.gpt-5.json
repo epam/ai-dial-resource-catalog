@@ -1,0 +1,49 @@
+{
+  "type": "chat",
+  "displayName": "GPT-5",
+  "displayVersion": "2025-08-07",
+  "author": "OpenAI",
+  "provider": "azure",
+  "endOfService": "2027-02-09",
+  "updatedAt": 1727654400000,
+  "iconUrl": "gpt3.svg",
+  "description": "GPT-5, a full reasoning model provides deep, richer reasoning for analytics and complex tasks, like code generation, with a 272k token context.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Image Recognition"
+  ],
+  "inputAttachmentTypes": [
+    "image/*",
+    "text/plain",
+    "text/markdown",
+    "application/pdf"
+  ],
+  "features": {
+    "auto_caching_supported": true,
+    "temperature_supported": false,
+    "tools_supported": true
+  },
+  "limits": {
+    "maxTotalTokens": 272000,
+    "maxCompletionTokens": 128000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.00000125",
+    "completion": "0.00001",
+    "cacheRead": "0.000000125"
+  },
+  "baseUrl": "http://dial-model-provider/compat/openai",
+  "overrideName": "gpt-5",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    },
+    "openaiResponses": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

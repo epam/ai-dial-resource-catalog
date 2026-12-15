@@ -1,0 +1,80 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: azure.gpt-6.1-terra
+labels:
+  adapter: openai
+  capability: coding
+  modality: text-image
+  status: ga
+metadata:
+  path: azure.gpt-6.1-terra
+spec:
+  type: chat
+  displayName: GPT-6.1 Terra
+  displayVersion: "2026-10-26"
+  author: OpenAI
+  provider: azure
+  endOfService: "2027-10-26"
+  updatedAt: 1780272000000
+  iconUrl: gpt3.svg
+  description: "GPT-6.1 Terra is a reasoning model in the GPT-6.1 series for professional and enterprise workloads. It supports multi-step reasoning, code generation, long-document analysis over a 1M-token context window, text and image input, structured outputs, and tool-enabled agentic workflows including computer use."
+  descriptionKeywords:
+    - Text Generation
+    - Reasoning
+    - Image Recognition
+    - Functions
+  inputAttachmentTypes:
+    - image/*
+    - text/plain
+    - text/markdown
+    - application/pdf
+  features:
+    auto_caching_supported: true
+    temperature_supported: false
+    tools_supported: true
+  limits:
+    maxPromptTokens: 922000
+    maxCompletionTokens: 128000
+  pricing:
+    unit: token
+    prompt:
+      test:
+        field: promptTokens
+        operator: ">"
+        value: 272000
+      ifTrue: "0.000002"
+      ifFalse: "0.000001"
+    completion:
+      test:
+        field: promptTokens
+        operator: ">"
+        value: 272000
+      ifTrue: "0.0000075"
+      ifFalse: "0.000005"
+    cacheRead:
+      test:
+        field: promptTokens
+        operator: ">"
+        value: 272000
+      ifTrue: "0.0000001"
+      ifFalse: "0.00000005"
+    cacheWrite:
+      test:
+        field: promptTokens
+        operator: ">"
+        value: 272000
+      ifTrue: "0.0000025"
+      ifFalse: "0.00000125"
+
+  baseUrl: http://dial-model-provider/compat/openai # placeholder, set per environment
+  overrideName: gpt-6.1-terra
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+    openaiResponses:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

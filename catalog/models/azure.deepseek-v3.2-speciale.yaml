@@ -1,0 +1,41 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: azure.deepseek-v3.2-speciale
+labels:
+  adapter: openai
+  capability: reasoning
+  modality: text
+  status: ga
+metadata:
+  path: azure.deepseek-v3.2-speciale
+spec:
+  type: chat
+  displayName: DeepSeek V3.2 Speciale
+  author: DeepSeek
+  provider: azure
+  endOfService: "2027-11-01"
+  iconUrl: deepseek.svg
+  description: "DeepSeek V3.2 Speciale is a variant of DeepSeek V3.2 designed explicitly for maximum reasoning accuracy. It prioritizes raw reasoning depth over structured outputs, produces the strongest chain-of-thought trajectories in the DeepSeek family and targets Olympiad-style math and competitive programming problems. It does not support native function or tool calling."
+  descriptionKeywords:
+    - Text Generation
+    - Reasoning
+  features:
+    tools_supported: false
+  limits:
+    maxPromptTokens: 128000
+    maxCompletionTokens: 128000
+  pricing:
+    unit: token
+    prompt: "0.00000058"
+    completion: "0.00000168"
+
+  baseUrl: http://dial-model-provider/compat/openai # placeholder, set per environment
+  overrideName: DeepSeek-V3.2-Speciale
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

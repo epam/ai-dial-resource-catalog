@@ -1,0 +1,43 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.nvidia.nemotron-nano-3-30b
+labels:
+  adapter: bedrock
+  capability: text
+  modality: text-image
+  status: ga
+metadata:
+  path: aws.nvidia.nemotron-nano-3-30b
+spec:
+  type: chat
+  displayName: Nemotron Nano 3 30B
+  displayVersion: v1
+  author: NVIDIA
+  provider: aws
+  iconUrl: nvidia.svg
+  description: Nvidia Nemotron 3 Nano 30B is a 30B parameter hybrid MoE model with ~3B active parameters per token, combining Mamba and Transformer layers to deliver high reasoning accuracy at much lower latency than similarly sized dense models. It is well suited for codebase-scale analysis, multi-document reasoning, long logs, and extended agent workflows. The model is instruction-tuned as a general English and code assistant, with strong performance on coding, math, and tool-use tasks and mechanisms to control “reasoning budget” and verbosity.
+  descriptionKeywords:
+    - Text Generation
+  features:
+    tools_supported: true
+    system_prompt_supported: true
+    temperature_supported: false
+  defaults:
+    max_tokens: 32000
+  limits:
+    maxTotalTokens: 256000
+  pricing:
+    unit: token
+    prompt: "0.00000006"
+    completion: "0.00000024"
+
+  baseUrl: http://dial-model-provider/compat/bedrock # placeholder, set per environment
+  overrideName: nvidia.nemotron-nano-3-30b
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

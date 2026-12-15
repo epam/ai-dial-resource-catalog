@@ -1,0 +1,47 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: azure.grok-4.7
+labels:
+  adapter: openai
+  capability: text
+  modality: text-image
+  status: ga
+metadata:
+  path: azure.grok-4.7
+spec:
+  type: chat
+  displayName: Grok 4.7
+  author: xAI
+  provider: azure
+  endOfService: "2027-10-05"
+  updatedAt: 1777593600000
+  iconUrl: grok.svg
+  description: "Grok 4.7 is a Grok model for enterprise use cases such as data extraction, coding, text summarization and agentic applications. It accepts text and image input, supports tool calling, text and JSON output, and offers a 500K-token context window shared by input and output."
+  descriptionKeywords:
+    - Text Generation
+    - Image Recognition
+    - Functions
+  inputAttachmentTypes:
+    - image/*
+  features:
+    tools_supported: true
+  limits:
+    maxTotalTokens: 500000
+  pricing:
+    unit: token
+    prompt: "0.000002"
+    completion: "0.000006"
+    cacheRead: "0.0000005"
+
+  baseUrl: http://dial-model-provider/compat/openai # placeholder, set per environment
+  overrideName: grok-4.7
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+    openaiResponses:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

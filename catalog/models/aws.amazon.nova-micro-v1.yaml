@@ -1,0 +1,42 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.amazon.nova-micro-v1
+labels:
+  adapter: bedrock
+  capability: coding
+  modality: text-image
+  status: ga
+metadata:
+  path: aws.amazon.nova-micro-v1
+spec:
+  type: chat
+  displayName: Nova Micro
+  displayVersion: "1.0"
+  author: Amazon
+  provider: aws
+  updatedAt: 1727740800000
+  iconUrl: awc.svg
+  description: Nova Micro is a SOTA (State of the Art) model from AWS
+  descriptionKeywords:
+    - Text Generation
+    - Image Recognition
+  features:
+    system_prompt_supported: true
+    temperature_supported: false
+  limits:
+    maxTotalTokens: 128000
+  pricing:
+    unit: token
+    prompt: "0.000000035"
+    completion: "0.00000014"
+
+  baseUrl: http://dial-model-provider/compat/bedrock # placeholder, set per environment
+  overrideName: amazon.nova-micro-v1:0
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

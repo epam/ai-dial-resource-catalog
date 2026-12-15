@@ -1,0 +1,60 @@
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Application
+name: entity-lookup
+metadata:
+  bucket: platform
+  path: entity-lookup
+labels:
+  quickAppsSchemaId: https://mydial.epam.com/custom_application_schemas/quickapps
+  orchestratorDeploymentId: azure.gpt-5.2
+  entityLookupMcpToolSetId: entity-lookup-mcp
+spec:
+  displayName: Entity Lookup
+  description: App for searching and displaying visual card with info for DIAL entities
+  forwardAuthToken: false
+  features:
+    systemPromptSupported: false
+    skillsSupported: true
+  application_type_schema_id: "@{labels.quickAppsSchemaId}"
+  application_properties:
+    orchestrator:
+      deployment:
+        deployment_id: "@{labels.orchestratorDeploymentId}"
+        parameters:
+          temperature: 0.5
+      system_prompt:
+        type: custom
+        variables: {}
+        content: |-
+          ## DIAL entities
+          Two tools work with DIAL skills, agents, toolsets and prompts: `find_entities`
+          searches by name and answers in text; `show_entity_card` displays a visual card
+          of one entity in the chat. Use them when the user asks to show, open, find or
+          look up such an entity.
+
+          1. Name only: `find_entities` (pass `kind` only if the user said the type).
+             It needs a name and cannot list all entities; if there is none, ask for
+             one. It returns text, never a card. Follow the next step it gives.
+          2. Exact id (from the user, a link, or `find_entities`): `show_entity_card`.
+             A name is not an id: never pass a name to it. Never invent an id. If
+             several entities match, ask the user which one.
+          3. The card is shown by `show_entity_card` itself. Do not restate its name,
+             description, sections or links; add at most one short sentence.
+          4. On error, tell the user the error text. Never imitate a card in text.
+      attachment_strategy:
+        type: lazy_on_demand
+    contexts: []
+    tool_sets:
+      - type: dial-mcp
+        deployment_id: "@{labels.entityLookupMcpToolSetId}"
+      - type: dial-deployment
+        name: dial-deployment-tool-set
+        tools: []
+    conversation_starters: null
+    features:
+      timestamp:
+        injection_strategy: tool_call
+      dial_files: {}
+      representation_tooling:
+        add_attachment: true
+      web_fetch: null

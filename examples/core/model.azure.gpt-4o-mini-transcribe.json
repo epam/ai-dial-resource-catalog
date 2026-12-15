@@ -1,0 +1,38 @@
+{
+  "type": "transcription",
+  "displayName": "GPT-4o mini Transcribe",
+  "displayVersion": "2025-03-20",
+  "author": "OpenAI",
+  "provider": "azure",
+  "endOfService": "2026-10-15",
+  "updatedAt": 1717200000000,
+  "iconUrl": "gpt3.svg",
+  "description": "GPT-4o mini Transcribe is a speech-to-text model that uses GPT-4o mini to transcribe audio. It offers improvements to word error rate and better language recognition and accuracy compared to original Whisper models. Use it for more accurate transcripts.",
+  "descriptionKeywords": [
+    "Speech Transcription"
+  ],
+  "inputAttachmentTypes": [
+    "audio/*"
+  ],
+  "features": {
+    "tools_supported": false
+  },
+  "limits": {
+    "maxTotalTokens": 16000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.000003",
+    "completion": "0.000005"
+  },
+  "baseUrl": "http://dial-model-provider/compat/openai",
+  "overrideName": "gpt-4o-mini-transcribe",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

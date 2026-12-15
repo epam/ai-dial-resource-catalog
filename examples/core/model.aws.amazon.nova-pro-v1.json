@@ -1,0 +1,42 @@
+{
+  "type": "chat",
+  "displayName": "Nova Pro",
+  "displayVersion": "1.0",
+  "author": "Amazon",
+  "provider": "aws",
+  "updatedAt": 1727740800000,
+  "iconUrl": "awc.svg",
+  "description": "Nova Pro is Amazon's balanced multimodal model offering strong accuracy, speed, and cost for a wide range of tasks across text, images, and video.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Image Recognition",
+    "Video Recognition"
+  ],
+  "inputAttachmentTypes": [
+    "*/*"
+  ],
+  "features": {
+    "system_prompt_supported": true,
+    "temperature_supported": false,
+    "cache_supported": true
+  },
+  "limits": {
+    "maxTotalTokens": 300000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.0000008",
+    "completion": "0.0000032",
+    "cacheRead": "0.0000002"
+  },
+  "baseUrl": "http://dial-model-provider/compat/bedrock",
+  "overrideName": "amazon.nova-pro-v1:0",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

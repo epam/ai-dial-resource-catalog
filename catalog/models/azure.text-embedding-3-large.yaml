@@ -1,0 +1,41 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: azure.text-embedding-3-large
+labels:
+  adapter: openai
+  capability: embedding
+  modality: text
+  status: ga
+metadata:
+  path: azure.text-embedding-3-large
+spec:
+  type: embedding
+  displayName: text-embedding-3-large
+  displayVersion: "1"
+  author: OpenAI
+  provider: azure
+  endOfService: "2028-02-09"
+  updatedAt: 1630454400000
+  iconUrl: gpt3.svg
+  description: ""
+  descriptionKeywords:
+    - Embedding
+  features:
+    system_prompt_supported: true
+    temperature_supported: true
+  limits:
+    maxPromptTokens: 8192
+  pricing:
+    unit: token
+    prompt: "0.000000143"
+
+  baseUrl: http://dial-model-provider/compat/openai # placeholder, set per environment
+  overrideName: text-embedding-3-large
+  interfaces:
+    openaiEmbeddings:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

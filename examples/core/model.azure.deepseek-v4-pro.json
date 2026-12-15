@@ -1,0 +1,37 @@
+{
+  "type": "chat",
+  "displayName": "DeepSeek V4 Pro",
+  "displayVersion": "2026-04-23",
+  "author": "DeepSeek",
+  "provider": "azure",
+  "endOfService": "2028-02-22",
+  "iconUrl": "deepseek.svg",
+  "description": "DeepSeek V4 Pro from DeepSeek is a Mixture-of-Experts model with 1.6T total parameters (49B activated) and a one-million-token context window. It is designed for high-precision tasks that require strong reasoning and deeper context understanding, such as multi-step reasoning, complex coding and debugging, long-document synthesis and agentic planning workflows.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Reasoning"
+  ],
+  "features": {
+    "tools_supported": true
+  },
+  "limits": {
+    "maxPromptTokens": 1000000,
+    "maxCompletionTokens": 384000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.00000174",
+    "completion": "0.00000348",
+    "cacheRead": "0.000000145"
+  },
+  "baseUrl": "http://dial-model-provider/compat/openai",
+  "overrideName": "DeepSeek-V4-Pro",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

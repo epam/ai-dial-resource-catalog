@@ -1,0 +1,58 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: gcp.gemini-3.5-flash-thinking
+labels:
+  adapter: vertex
+  capability: reasoning
+  modality: text-image
+  status: ga
+metadata:
+  path: gcp.gemini-3.5-flash-thinking
+spec:
+  type: chat
+  displayName: Gemini 3.5 Flash
+  displayVersion: Stable (with thinking)
+  author: Google
+  provider: gcp
+  iconUrl: Gemini.svg
+  description: "Gemini 3.5 Flash provides sustained frontier-level intelligence optimized for real-world tasks at a higher speed and lower cost. Designed for the agentic era, it excels at sub-agent deployment, multi-step workflows, and long-horizon tasks at scale. This model is particularly effective for rapid agentic loops involving complex coding cycles and iterations."
+  descriptionKeywords:
+    - Text Generation
+    - Google Search Grounding
+    - Image Recognition
+    - Functions
+    - Video Recognition
+    - Audio Recognition
+    - Reasoning
+  inputAttachmentTypes:
+    - "*/*"
+  features:
+    tools_supported: true
+    auto_caching_supported: true
+  defaults:
+    reasoning_effort: low
+    custom_fields:
+      configuration:
+        thinking:
+          include_thoughts: true
+  limits:
+    maxPromptTokens: 1048576
+    maxCompletionTokens: 65536
+  pricing:
+    unit: token
+    prompt: "0.0000015"
+    completion: "0.000009"
+    cacheRead: "0.00000015"
+
+  baseUrl: http://dial-model-provider/compat/vertexai # placeholder, set per environment
+  overrideName: gemini-3.5-flash
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams:
+    - extraData:
+        region: global
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

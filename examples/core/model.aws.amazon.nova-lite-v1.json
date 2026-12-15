@@ -1,0 +1,39 @@
+{
+  "type": "chat",
+  "displayName": "Nova Lite",
+  "displayVersion": "1.0",
+  "author": "Amazon",
+  "provider": "aws",
+  "updatedAt": 1727740800000,
+  "iconUrl": "awc.svg",
+  "description": "Nova Lite is a SOTA (State of the Art) model from AWS",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Image Recognition"
+  ],
+  "inputAttachmentTypes": [
+    "*/*"
+  ],
+  "features": {
+    "system_prompt_supported": true,
+    "temperature_supported": false
+  },
+  "limits": {
+    "maxTotalTokens": 300000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.00000006",
+    "completion": "0.00000024"
+  },
+  "baseUrl": "http://dial-model-provider/compat/bedrock",
+  "overrideName": "amazon.nova-lite-v1:0",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

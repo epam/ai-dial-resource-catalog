@@ -1,0 +1,46 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.mistral.devstral-2-123b
+labels:
+  adapter: bedrock
+  capability: text
+  modality: text-image
+  status: eos
+metadata:
+  path: aws.mistral.devstral-2-123b
+spec:
+  type: chat
+  displayName: Devstral 2 123B
+  displayVersion: v1
+  author: Mistral AI
+  provider: aws
+  deprecationDate: "2026-09-30"
+  endOfService: "2027-03-30"
+  iconUrl: mistral.svg
+  description: "Devstral-2-123B-Instruct-2512 is an advanced agentic large language model specifically designed and optimized for software engineering tasks. With 123 billion parameters fine-tuned in FP8 format, this instruction-following model excels at autonomous coding workflows, achieving remarkable 72.2% accuracy on SWE-bench Verified, positioning it among the top-performing models in the industry.The model features a 256k token context window enabling deep understanding of large codebases, and native tool-calling capabilities that allow it to effectively explore repositories, edit multiple files simultaneously, and orchestrate complex software engineering workflows. Devstral 2 demonstrates exceptional performance across multilingual coding tasks (61.3% on SWE-bench Multilingual) and terminal operations (32.6% on Terminal Bench 2).Designed for enterprise-scale software engineering agents, Devstral 2 can be integrated with popular scaffolding tools including Cline, Claude Code, OpenHands, SWE Agent, and Mistral's own Vibe CLI. The model generalizes well across diverse prompts and coding environments, making it suitable for AI code assistants, automated code review, codebase migration, technical debt reduction, and intelligent IDE integrations.Built by Mistral AI with a focus on practical software engineering applications, Devstral 2 represents a significant advancement in agentic AI for development workflows, offering production-ready capabilities for organizations seeking to augment their engineering teams with AI assistance."
+  descriptionKeywords:
+    - Text Generation
+    - Reasoning
+  features:
+    tools_supported: true
+    system_prompt_supported: true
+    temperature_supported: false
+  defaults:
+    max_tokens: 32000
+  limits:
+    maxTotalTokens: 256000
+  pricing:
+    unit: token
+    prompt: "0.0000004"
+    completion: "0.000002"
+
+  baseUrl: http://dial-model-provider/compat/bedrock # placeholder, set per environment
+  overrideName: mistral.devstral-2-123b
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

@@ -1,0 +1,51 @@
+{
+  "type": "chat",
+  "displayName": "GPT-5.3 Codex",
+  "displayVersion": "2026-02-24",
+  "author": "OpenAI",
+  "provider": "azure",
+  "endOfService": "2027-08-24",
+  "updatedAt": 1754006400000,
+  "iconUrl": "gpt3.svg",
+  "description": "a. Multimodal reasoning: Accepts both text and image inputs—ideal for reasoning across code, UI states, architecture diagrams, and design comps in single workflow. b. Context-aware code reviews: Surfaces critical flows and quality issues with AI-powered insights into your development surfaces. c. Asynchronous execution: Supports long-running tasks with model-guided loops that retain state and context across interactions. d. Repo-aware intelligence: Understands full repositories, enabling cohesive refactors, test automation, and visual verification via screenshots. With these capabilities, developers can leverage gpt-5.3-codex for a wide range of intelligent, multimodal development tasks. For developers seeking smarter, safer, and more integrated AI assistance, this model offers a powerful new tool in your AI toolkit.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Reasoning",
+    "Image Recognition",
+    "Functions"
+  ],
+  "inputAttachmentTypes": [
+    "image/*",
+    "text/plain",
+    "text/markdown",
+    "application/pdf"
+  ],
+  "features": {
+    "auto_caching_supported": true,
+    "temperature_supported": false,
+    "tools_supported": true
+  },
+  "limits": {
+    "maxPromptTokens": 272000,
+    "maxCompletionTokens": 128000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.00000175",
+    "completion": "0.000014",
+    "cacheRead": "0.000000175"
+  },
+  "baseUrl": "http://dial-model-provider/compat/openai",
+  "overrideName": "gpt-5.3-codex",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    },
+    "openaiResponses": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

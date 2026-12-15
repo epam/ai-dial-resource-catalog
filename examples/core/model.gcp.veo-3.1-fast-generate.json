@@ -1,0 +1,40 @@
+{
+  "type": "chat",
+  "displayName": "Veo 3.1 Fast for Video Generation",
+  "author": "Google",
+  "provider": "gcp",
+  "iconUrl": "Gemini.svg",
+  "description": "Google Veo 3 (and the updated Veo 3.1) is a state-of-the-art generative AI video model developed by Google DeepMind, designed to create high-definition, cinematic-quality video clips (up to 4K resolution) from text or image prompts.",
+  "descriptionKeywords": [
+    "Video Generation"
+  ],
+  "inputAttachmentTypes": [
+    "image/jpeg",
+    "image/png",
+    "video/mp4"
+  ],
+  "features": {
+    "temperature_supported": true
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0",
+    "completion": "0.10"
+  },
+  "baseUrl": "http://dial-model-provider/compat/vertexai",
+  "overrideName": "veo-3.1-fast-generate-001",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [
+    {
+      "extraData": {
+        "region": "global"
+      }
+    }
+  ],
+  "defaultHeaders": {},
+  "interceptors": []
+}

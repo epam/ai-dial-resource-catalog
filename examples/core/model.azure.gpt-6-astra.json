@@ -1,0 +1,84 @@
+{
+  "type": "chat",
+  "displayName": "GPT-6 Astra",
+  "displayVersion": "2026-09-03",
+  "author": "OpenAI",
+  "provider": "azure",
+  "endOfService": "2028-01-11",
+  "updatedAt": 1775001600000,
+  "iconUrl": "gpt3.svg",
+  "description": "GPT-6 Astra is the most capable model in the GPT-6 series, a frontier reasoning model for the most demanding professional and enterprise workloads. It supports multi-step reasoning with configurable reasoning effort and verbosity, code generation and debugging, long-document analysis over a 1M-token context window, text and image input, structured outputs, and tool-enabled agentic workflows including computer use. In certain circumstances Azure may apply enhanced safety controls when safety systems identify elevated risk.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Reasoning",
+    "Image Recognition",
+    "Functions"
+  ],
+  "inputAttachmentTypes": [
+    "image/*",
+    "text/plain",
+    "text/markdown",
+    "application/pdf"
+  ],
+  "features": {
+    "auto_caching_supported": true,
+    "temperature_supported": false,
+    "tools_supported": true
+  },
+  "limits": {
+    "maxPromptTokens": 922000,
+    "maxCompletionTokens": 128000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.00002",
+      "ifFalse": "0.00001"
+    },
+    "completion": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.000075",
+      "ifFalse": "0.00005"
+    },
+    "cacheRead": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.000002",
+      "ifFalse": "0.000001"
+    },
+    "cacheWrite": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.000025",
+      "ifFalse": "0.0000125"
+    }
+  },
+  "baseUrl": "http://dial-model-provider/compat/openai",
+  "overrideName": "gpt-6-astra",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    },
+    "openaiResponses": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

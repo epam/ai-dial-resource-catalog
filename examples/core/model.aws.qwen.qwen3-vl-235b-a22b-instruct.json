@@ -1,0 +1,44 @@
+{
+  "type": "chat",
+  "displayName": "Qwen3 VL 235B A22B",
+  "displayVersion": "v1",
+  "author": "Qwen",
+  "provider": "aws",
+  "description": "Qwen3 VL 235B A22B is Qwen's vision-language mixture-of-experts model that processes text and images for visual reasoning and document understanding.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Image Recognition",
+    "Functions"
+  ],
+  "features": {
+    "tools_supported": true
+  },
+  "defaults": {
+    "max_tokens": 8000
+  },
+  "limits": {
+    "maxTotalTokens": 256000,
+    "maxCompletionTokens": 8000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.00000053",
+    "completion": "0.00000266"
+  },
+  "baseUrl": "http://dial-model-provider/compat/bedrock",
+  "overrideName": "qwen.qwen3-vl-235b-a22b",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [
+    {
+      "extraData": {
+        "compatible_model_id": "amazon.nova-pro-v1:0"
+      }
+    }
+  ],
+  "defaultHeaders": {},
+  "interceptors": []
+}

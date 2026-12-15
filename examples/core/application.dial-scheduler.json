@@ -1,0 +1,47 @@
+{
+  "displayName": "DIAL Scheduler",
+  "description": "Schedule recurring or one-off runs of DIAL applications and models. Create, update, pause, resume, delete and manually run schedules, and inspect their run history.",
+  "forwardAuthToken": false,
+  "maxRetryAttempts": 1,
+  "mcp": {
+    "endpoint": "http://dial-scheduler-api/mcp",
+    "transport": "HTTP",
+    "configDelivery": "META",
+    "forwardPerRequestKey": true
+  },
+  "externalServices": {
+    "dial-native": {
+      "displayName": "DIAL Native",
+      "authSettings": {
+        "authenticationType": "DIAL_NATIVE",
+        "userLevelAuthStatus": "SIGNED_OUT",
+        "appLevelAuthStatus": "SIGNED_IN"
+      }
+    }
+  },
+  "allowUserExternalServices": true,
+  "routes": {
+    "main": {
+      "name": "main",
+      "rewritePath": true,
+      "paths": [
+        "/.*"
+      ],
+      "methods": [
+        "DELETE",
+        "POST",
+        "GET",
+        "PATCH",
+        "PUT"
+      ],
+      "upstreams": [
+        {
+          "endpoint": "http://dial-scheduler-api",
+          "weight": 1,
+          "tier": 0
+        }
+      ],
+      "maxRetryAttempts": 1
+    }
+  }
+}

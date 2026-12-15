@@ -1,0 +1,77 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.openai.gpt-5.6-terra
+labels:
+  adapter: openai
+  capability: coding
+  modality: text-image
+  status: ga
+metadata:
+  path: aws.openai.gpt-5.6-terra
+spec:
+  type: chat
+  displayName: GPT-5.6 Terra
+  displayVersion: v1
+  author: OpenAI
+  provider: aws
+  updatedAt: 1771200000000
+  iconUrl: gpt3.svg
+  description: "GPT-5.6 Terra is the balanced model for everyday production work. It delivers superior performance to GPT-5.5 at a lower cost, completing tasks with fewer output tokens for stronger performance per dollar. Use Terra for code generation, content workflows, structured data extraction, and general-purpose agentic tasks."
+  descriptionKeywords:
+    - Text Generation
+    - Reasoning
+    - Image Recognition
+    - Functions
+  inputAttachmentTypes:
+    - image/*
+  features:
+    auto_caching_supported: true
+    temperature_supported: false
+    tools_supported: true
+  defaults:
+    max_completion_tokens: 16000
+  limits:
+    maxTotalTokens: 1050000
+    maxCompletionTokens: 128000
+  pricing:
+    unit: token
+    prompt:
+      test:
+        field: promptTokens
+        operator: ">"
+        value: 272000
+      ifTrue: "0.000004"
+      ifFalse: "0.000002"
+    completion:
+      test:
+        field: promptTokens
+        operator: ">"
+        value: 272000
+      ifTrue: "0.000018"
+      ifFalse: "0.000012"
+    cacheRead:
+      test:
+        field: promptTokens
+        operator: ">"
+        value: 272000
+      ifTrue: "0.0000004"
+      ifFalse: "0.0000002"
+    cacheWrite:
+      test:
+        field: promptTokens
+        operator: ">"
+        value: 272000
+      ifTrue: "0.000005"
+      ifFalse: "0.0000025"
+
+  baseUrl: http://dial-model-provider/compat/openai # placeholder, set per environment
+  overrideName: global.openai.gpt-5.6-terra
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams:
+    - endpoint: https://bedrock-runtime.us-east-1.amazonaws.com/openai/v1/chat/completions
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

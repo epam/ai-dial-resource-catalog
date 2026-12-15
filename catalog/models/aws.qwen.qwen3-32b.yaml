@@ -1,0 +1,46 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.qwen.qwen3-32b
+labels:
+  adapter: bedrock
+  capability: text
+  modality: text
+  status: ga
+  compatible_model_id: "amazon.nova-pro-v1:0"  # tracked: https://github.com/epam/ai-dial-adapter-bedrock/issues/552
+metadata:
+  path: aws.qwen.qwen3-32b
+spec:
+  type: chat
+  displayName: Qwen3 32B
+  displayVersion: v1
+  author: Qwen
+  provider: aws
+  description: "Qwen3 32B is Qwen's 32-billion parameter dense model with hybrid thinking modes for both fast responses and deep reasoning."
+  descriptionKeywords:
+    - Text Generation
+    - Reasoning
+    - Functions
+  features:
+    tools_supported: true
+  defaults:
+    max_tokens: 8000
+  limits:
+    maxTotalTokens: 32000
+    maxCompletionTokens: 8000
+  pricing:
+    unit: token
+    prompt: "0.00000015"
+    completion: "0.0000006"
+
+  baseUrl: http://dial-model-provider/compat/bedrock # placeholder, set per environment
+  overrideName: qwen.qwen3-32b-v1:0
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams:
+    - extraData:
+        compatible_model_id: amazon.nova-pro-v1:0
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

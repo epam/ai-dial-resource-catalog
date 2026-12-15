@@ -1,0 +1,39 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: gcp.text-embedding-005
+labels:
+  adapter: vertex
+  capability: embedding
+  modality: text
+  status: ga
+metadata:
+  path: gcp.text-embedding-005
+spec:
+  type: embedding
+  displayName: text-embedding-005
+  displayVersion: Stable
+  author: Google
+  provider: gcp
+  endOfService: "2027-04-01"
+  iconUrl: Gemini.svg
+  descriptionKeywords:
+    - Embedding
+  features:
+    system_prompt_supported: true
+    temperature_supported: true
+  limits:
+    maxPromptTokens: 2048
+  pricing:
+    unit: token
+    prompt: "0.000000025"
+
+  baseUrl: http://dial-model-provider/compat/vertexai # placeholder, set per environment
+  overrideName: text-embedding-005
+  interfaces:
+    openaiEmbeddings:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

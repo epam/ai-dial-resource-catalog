@@ -1,0 +1,42 @@
+{
+  "type": "chat",
+  "displayName": "Kimi K3.1 Pro",
+  "displayVersion": "2026-11-04",
+  "author": "Moonshot AI",
+  "provider": "azure",
+  "endOfService": "2027-11-04",
+  "iconUrl": "kimi.svg",
+  "description": "Kimi K3.1 Pro is the first model in Moonshot AI's K3.1 series and its most capable 3T-class open-weight model to date. It is a natively multimodal reasoning model with text and image input, a 1M-token context window, always-on thinking and tool calling, built for long-running coding, agentic and knowledge workflows.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Reasoning",
+    "Image Recognition",
+    "Functions"
+  ],
+  "inputAttachmentTypes": [
+    "image/*"
+  ],
+  "features": {
+    "tools_supported": true
+  },
+  "limits": {
+    "maxPromptTokens": 1000000,
+    "maxCompletionTokens": 262144
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.000002",
+    "completion": "0.00001",
+    "cacheRead": "0.0000002"
+  },
+  "baseUrl": "http://dial-model-provider/compat/openai",
+  "overrideName": "Kimi-K3.1-Pro",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

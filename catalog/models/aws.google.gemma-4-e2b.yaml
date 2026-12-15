@@ -1,0 +1,48 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.google.gemma-4-e2b
+labels:
+  adapter: openai
+  capability: text
+  modality: text-image
+  status: ga
+metadata:
+  path: aws.google.gemma-4-e2b
+spec:
+  type: chat
+  displayName: Gemma 4 E2B
+  displayVersion: v1
+  author: Google
+  provider: aws
+  iconUrl: Gemini.svg
+  description: Gemma 4 E2B is Google's compact model with 5.1 billion total parameters and 2.3 billion effective parameters using Per-Layer Embeddings (PLE), designed for low-latency workloads with instruction tuning, built-in reasoning, native function calling, and multimodal input across text and image, supporting a 128K token context window.
+  descriptionKeywords:
+    - Text Generation
+    - Image Recognition
+    - Reasoning
+    - Functions
+  inputAttachmentTypes:
+    - image/*
+  features:
+    tools_supported: true
+    auto_caching_supported: true
+  defaults:
+    max_tokens: 32000
+  limits:
+    maxTotalTokens: 128000
+  pricing:
+    unit: token
+    prompt: "0.00000004"
+    completion: "0.00000008"
+
+  baseUrl: http://dial-model-provider/compat/openai # placeholder, set per environment
+  overrideName: google.gemma-4-e2b
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams:
+    - endpoint: https://bedrock-mantle.us-east-1.api.aws/openai/v1/chat/completions
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

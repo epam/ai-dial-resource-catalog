@@ -1,0 +1,43 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.meta.llama3
+labels:
+  adapter: bedrock
+  capability: text
+  modality: text-image
+  status: eos
+metadata:
+  path: aws.meta.llama3
+spec:
+  type: chat
+  displayName: Llama 3 70B Instruct
+  displayVersion: Latest
+  author: Meta
+  provider: aws
+  deprecationDate: "2026-09-30"
+  endOfService: "2027-03-30"
+  updatedAt: 1701388800000
+  iconUrl: llama.svg
+  description: Llama 3 70B Instruct is Meta's 70-billion parameter instruction-tuned model with an 8K context window, optimized for dialogue and assistant-like tasks.
+  descriptionKeywords:
+    - Text Generation
+  features:
+    system_prompt_supported: true
+    temperature_supported: false
+  limits:
+    maxTotalTokens: 8000
+  pricing:
+    unit: token
+    prompt: "0.00000265"
+    completion: "0.0000035"
+
+  baseUrl: http://dial-model-provider/compat/bedrock # placeholder, set per environment
+  overrideName: meta.llama3-70b-instruct-v1:0
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

@@ -1,0 +1,42 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: azure.deepseek-v3.2
+labels:
+  adapter: openai
+  capability: reasoning
+  modality: text
+  status: ga
+metadata:
+  path: azure.deepseek-v3.2
+spec:
+  type: chat
+  displayName: DeepSeek V3.2
+  author: DeepSeek
+  provider: azure
+  endOfService: "2027-11-02"
+  iconUrl: deepseek.svg
+  description: "DeepSeek V3.2 from DeepSeek harmonizes high computational efficiency with superior reasoning and agent performance. It builds on three main techniques: DeepSeek Sparse Attention for long-context efficiency, a scalable reinforcement learning framework, and a large-scale agentic task synthesis pipeline. It targets long-context reasoning, tool-using agents, and efficient deployment in production environments."
+  descriptionKeywords:
+    - Text Generation
+    - Reasoning
+  features:
+    tools_supported: true
+  limits:
+    maxPromptTokens: 128000
+    maxCompletionTokens: 128000
+  pricing:
+    unit: token
+    prompt: "0.00000062"
+    completion: "0.00000185"
+    cacheRead: "0.00000031"
+
+  baseUrl: http://dial-model-provider/compat/openai # placeholder, set per environment
+  overrideName: DeepSeek-V3.2
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

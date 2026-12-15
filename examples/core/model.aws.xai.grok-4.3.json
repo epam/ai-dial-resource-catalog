@@ -1,0 +1,49 @@
+{
+  "type": "chat",
+  "displayName": "Grok 4.3",
+  "displayVersion": "v1",
+  "author": "xAI",
+  "provider": "aws",
+  "iconUrl": "grok.svg",
+  "description": "Grok 4.3 is a reasoning-first model that offers always-on and configurable reasoning effort (none, low, medium, high). Because reasoning is always active rather than optional, it behaves more consistently across multi-step agent loops than models that can skip thinking. It also offers strong tool use and instruction-following capabilities for building multi-step agents, and token efficiency to help keep high-volume inference cost-effective. Grok 4.3 is especially well suited to enterprise workloads such as contract review, case law research, credit agreement analysis, and financial document Q&A.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Image Recognition",
+    "Reasoning",
+    "Functions"
+  ],
+  "inputAttachmentTypes": [
+    "image/*"
+  ],
+  "features": {
+    "tools_supported": true,
+    "system_prompt_supported": true,
+    "auto_caching_supported": true
+  },
+  "defaults": {
+    "max_tokens": 32000
+  },
+  "limits": {
+    "maxTotalTokens": 1000000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.00000125",
+    "completion": "0.0000025",
+    "cacheRead": "0.0000002"
+  },
+  "baseUrl": "http://dial-model-provider/compat/openai",
+  "overrideName": "xai.grok-4.3",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [
+    {
+      "endpoint": "https://bedrock-mantle.us-east-1.api.aws/openai/v1/chat/completions"
+    }
+  ],
+  "defaultHeaders": {},
+  "interceptors": []
+}

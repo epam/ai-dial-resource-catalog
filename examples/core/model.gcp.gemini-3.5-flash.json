@@ -1,0 +1,49 @@
+{
+  "type": "chat",
+  "displayName": "Gemini 3.5 Flash",
+  "displayVersion": "Stable",
+  "author": "Google",
+  "provider": "gcp",
+  "iconUrl": "Gemini.svg",
+  "description": "Gemini 3.5 Flash provides sustained frontier-level intelligence optimized for real-world tasks at a higher speed and lower cost. Designed for the agentic era, it excels at sub-agent deployment, multi-step workflows, and long-horizon tasks at scale. This model is particularly effective for rapid agentic loops involving complex coding cycles and iterations.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Image Recognition",
+    "Functions",
+    "Video Recognition",
+    "Audio Recognition"
+  ],
+  "inputAttachmentTypes": [
+    "*/*"
+  ],
+  "features": {
+    "tools_supported": true,
+    "auto_caching_supported": true
+  },
+  "limits": {
+    "maxPromptTokens": 1048576,
+    "maxCompletionTokens": 65536
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.0000015",
+    "completion": "0.000009",
+    "cacheRead": "0.00000015"
+  },
+  "baseUrl": "http://dial-model-provider/compat/vertexai",
+  "overrideName": "gemini-3.5-flash",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [
+    {
+      "extraData": {
+        "region": "global"
+      }
+    }
+  ],
+  "defaultHeaders": {},
+  "interceptors": []
+}

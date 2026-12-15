@@ -1,0 +1,45 @@
+{
+  "type": "chat",
+  "displayName": "GPT-5.1 Codex mini",
+  "displayVersion": "2025-11-13",
+  "author": "OpenAI",
+  "provider": "azure",
+  "endOfService": "2027-05-15",
+  "updatedAt": 1727654400000,
+  "iconUrl": "gpt3.svg",
+  "description": "GPT-5.1 Codex mini is a smaller, more cost-effective, less-capable version of GPT-5.1-Codex.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Image Recognition"
+  ],
+  "features": {
+    "auto_caching_supported": true,
+    "temperature_supported": false,
+    "tools_supported": true
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.00000025",
+    "completion": "0.000002",
+    "cacheRead": "0.000000025"
+  },
+  "inputAttachmentTypes": [
+    "image/*",
+    "text/plain",
+    "text/markdown",
+    "application/pdf"
+  ],
+  "baseUrl": "http://dial-model-provider/compat/openai",
+  "overrideName": "gpt-5.1-codex-mini",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    },
+    "openaiResponses": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

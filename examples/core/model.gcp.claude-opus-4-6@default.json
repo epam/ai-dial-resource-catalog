@@ -1,0 +1,58 @@
+{
+  "type": "chat",
+  "displayName": "Claude Opus 4.6",
+  "author": "Anthropic",
+  "provider": "gcp",
+  "updatedAt": 1746057600000,
+  "iconUrl": "anthropic.svg",
+  "description": "Claude Opus 4.6 is the next generation of Anthropic’s most intelligent model, and the world’s best model for coding, enterprise agents, and professional work.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Image Recognition",
+    "Functions"
+  ],
+  "inputAttachmentTypes": [
+    "text/*",
+    "image/*",
+    "application/json",
+    "application/rtf",
+    "application/xml",
+    "application/pdf"
+  ],
+  "features": {
+    "auto_caching_supported": true
+  },
+  "defaults": {
+    "max_tokens": 32000
+  },
+  "limits": {
+    "maxTotalTokens": 1000000,
+    "maxCompletionTokens": 128000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.000005",
+    "completion": "0.000025",
+    "cacheRead": "0.0000005",
+    "cacheWrite": "0.00000625"
+  },
+  "baseUrl": "http://dial-model-provider/compat/vertexai",
+  "overrideName": "claude-opus-4-6@default",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    },
+    "anthropicMessages": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [
+    {
+      "extraData": {
+        "region": "global"
+      }
+    }
+  ],
+  "defaultHeaders": {},
+  "interceptors": []
+}

@@ -1,0 +1,43 @@
+{
+  "type": "chat",
+  "displayName": "GPT-4o",
+  "displayVersion": "2024-11-20",
+  "author": "OpenAI",
+  "provider": "azure",
+  "endOfService": "2027-04-14",
+  "updatedAt": 1696118400000,
+  "iconUrl": "gpt3.svg",
+  "description": "GPT-4o is a multimodal generative pre-trained transformer developed by OpenAI and released in November 2024.",
+  "descriptionKeywords": [
+    "Text Generation"
+  ],
+  "inputAttachmentTypes": [
+    "image/*"
+  ],
+  "features": {
+    "auto_caching_supported": true,
+    "tools_supported": true
+  },
+  "limits": {
+    "maxTotalTokens": 8192
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.0000025",
+    "completion": "0.00001",
+    "cacheRead": "0.00000125"
+  },
+  "baseUrl": "http://dial-model-provider/compat/openai",
+  "overrideName": "gpt-4o",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    },
+    "openaiResponses": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

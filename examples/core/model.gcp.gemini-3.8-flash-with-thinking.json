@@ -1,0 +1,62 @@
+{
+  "type": "chat",
+  "displayName": "Gemini 3.8 Flash",
+  "displayVersion": "Stable (with thinking)",
+  "author": "Google",
+  "provider": "gcp",
+  "updatedAt": 1772323200000,
+  "iconUrl": "Gemini.svg",
+  "description": "Gemini 3.8 Flash delivers strong agentic coding and multimodal understanding at Flash-tier cost and speed. It features a 1M token context window, multimodal understanding across text, images, video, audio and PDF files.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Google Search Grounding",
+    "Image Recognition",
+    "Functions",
+    "Video Recognition",
+    "Audio Recognition",
+    "Reasoning"
+  ],
+  "inputAttachmentTypes": [
+    "*/*"
+  ],
+  "features": {
+    "tools_supported": true,
+    "auto_caching_supported": true
+  },
+  "defaults": {
+    "custom_fields": {
+      "configuration": {
+        "thinking": {
+          "include_thoughts": true,
+          "thinking_budget": -1
+        }
+      }
+    }
+  },
+  "limits": {
+    "maxTotalTokens": 1048576,
+    "maxCompletionTokens": 65536
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.00000075",
+    "completion": "0.00000375",
+    "cacheRead": "0.000000075"
+  },
+  "baseUrl": "http://dial-model-provider/compat/vertexai",
+  "overrideName": "gemini-3.8-flash",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [
+    {
+      "extraData": {
+        "region": "global"
+      }
+    }
+  ],
+  "defaultHeaders": {},
+  "interceptors": []
+}

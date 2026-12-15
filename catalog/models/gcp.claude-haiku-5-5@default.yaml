@@ -1,0 +1,93 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: gcp.claude-haiku-5-5@default
+labels:
+  adapter: vertex
+  capability: coding
+  modality: text-image
+  status: ga
+metadata:
+  path: gcp.claude-haiku-5-5@default
+spec:
+  type: chat
+  displayName: Claude Haiku 5.5
+  author: Anthropic
+  provider: gcp
+  updatedAt: 1780272000000
+  iconUrl: anthropic.svg
+  description: "Claude Haiku 5.5 is the fastest and most efficient model in the Claude 5.5 family, built for high-volume, latency-sensitive agentic work. It is Anthropic's most capable Haiku yet, a significant step up in capabilities over Haiku 4.5 across coding, tool use, computer use, and agents."
+  descriptionKeywords:
+    - Text Generation
+    - Image Recognition
+    - Functions
+  inputAttachmentTypes:
+    - text/*
+    - image/*
+    - application/pdf
+  features:
+    temperature_supported: false
+    tools_supported: true
+    auto_caching_supported: true
+  defaults:
+    max_tokens: 128000
+  limits:
+    maxTotalTokens: 1000000
+    maxPromptTokens: 1000000
+    maxCompletionTokens: 128000
+  pricing:
+    unit: token
+    prompt:
+      test:
+        field: promptTokens
+        operator: ">"
+        value: 100000
+      ifTrue: "0.0000005"
+      ifFalse: "0.0000001"
+    completion:
+      test:
+        field: promptTokens
+        operator: ">"
+        value: 100000
+      ifTrue: "0.0000025"
+      ifFalse: "0.0000005"
+    cacheRead:
+      test:
+        field: promptTokens
+        operator: ">"
+        value: 100000
+      ifTrue: "0.00000005"
+      ifFalse: "0.00000001"
+    cacheWrite:
+      test:
+        field: promptTokens
+        operator: ">"
+        value: 100000
+      ifTrue:
+        test:
+          field: ttl
+          operator: ==
+          value: 1h
+        ifTrue: "0.000001"
+        ifFalse: "0.000000625"
+      ifFalse:
+        test:
+          field: ttl
+          operator: ==
+          value: 1h
+        ifTrue: "0.0000002"
+        ifFalse: "0.000000125"
+
+  baseUrl: http://dial-model-provider/compat/vertexai # placeholder, set per environment
+  overrideName: claude-haiku-5-5@default
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+    anthropicMessages:
+      mode: passthrough
+  upstreams:
+    - extraData:
+        region: global
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

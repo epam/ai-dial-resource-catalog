@@ -1,0 +1,44 @@
+{
+  "type": "chat",
+  "displayName": "Mistral Small",
+  "displayVersion": "v1",
+  "author": "Mistral AI",
+  "provider": "aws",
+  "iconUrl": "mistral.svg",
+  "description": "Mistral Small is Mistral AI's cost-efficient model optimized for low-latency tasks like classification, translation, and customer support.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Functions"
+  ],
+  "features": {
+    "tools_supported": true
+  },
+  "defaults": {
+    "max_tokens": 4000
+  },
+  "limits": {
+    "maxTotalTokens": 32000,
+    "maxCompletionTokens": 4000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.000001",
+    "completion": "0.000003"
+  },
+  "baseUrl": "http://dial-model-provider/compat/bedrock",
+  "overrideName": "mistral.mistral-small-2402-v1:0",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [
+    {
+      "extraData": {
+        "compatible_model_id": "mistral.devstral-2-123b"
+      }
+    }
+  ],
+  "defaultHeaders": {},
+  "interceptors": []
+}

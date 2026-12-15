@@ -1,0 +1,51 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.anthropic.claude-opus-4-1-20250805-v1:0
+labels:
+  adapter: bedrock
+  capability: coding
+  modality: text-image
+  status: eos
+metadata:
+  path: aws.anthropic.claude-opus-4-1-20250805-v1:0
+spec:
+  type: chat
+  displayName: Claude Opus 4.1
+  displayVersion: v1
+  author: Anthropic
+  provider: aws
+  deprecationDate: "2026-07-08"
+  endOfService: "2027-01-08"
+  updatedAt: 1740787200000
+  iconUrl: anthropic.svg
+  description: The next generation of Anthropic’s most powerful model yet, Claude Opus 4.1 is an industry leader for coding. It delivers sustained performance on long-running tasks that require focused effort and thousands of steps, significantly expanding what AI agents can solve. Claude Opus 4.1 is ideal for powering frontier agent products and features.
+  descriptionKeywords:
+    - Text Generation
+  features:
+    cache_supported: true
+    tools_supported: true
+    auto_caching_supported: true
+  limits:
+    maxPromptTokens: 200000
+    maxCompletionTokens: 32000
+  pricing:
+    unit: token
+    prompt: "0.000015"
+    completion: "0.000075"
+    cacheRead: "0.0000015"
+    cacheWrite: "0.00001875"
+  inputAttachmentTypes:
+    - image/*
+    - text/plain
+    - application/pdf
+
+  baseUrl: http://dial-model-provider/compat/bedrock # placeholder, set per environment
+  overrideName: us.anthropic.claude-opus-4-1-20250805-v1:0
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

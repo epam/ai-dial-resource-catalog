@@ -1,0 +1,45 @@
+{
+  "type": "chat",
+  "displayName": "Ministral 3B",
+  "displayVersion": "v1",
+  "author": "Mistral AI",
+  "provider": "aws",
+  "iconUrl": "mistral.svg",
+  "description": "Ministral 3B is Mistral AI's ultra-compact 3-billion parameter model for on-device tasks requiring minimal compute.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Image Recognition",
+    "Functions"
+  ],
+  "features": {
+    "tools_supported": true
+  },
+  "defaults": {
+    "max_tokens": 8000
+  },
+  "limits": {
+    "maxTotalTokens": 128000,
+    "maxCompletionTokens": 8000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.0000001",
+    "completion": "0.0000001"
+  },
+  "baseUrl": "http://dial-model-provider/compat/bedrock",
+  "overrideName": "mistral.ministral-3-3b-instruct",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [
+    {
+      "extraData": {
+        "compatible_model_id": "mistral.devstral-2-123b"
+      }
+    }
+  ],
+  "defaultHeaders": {},
+  "interceptors": []
+}

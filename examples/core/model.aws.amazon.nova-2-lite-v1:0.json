@@ -1,0 +1,54 @@
+{
+  "type": "chat",
+  "displayName": "Nova 2 Lite",
+  "displayVersion": "2.0",
+  "author": "Amazon",
+  "provider": "aws",
+  "updatedAt": 1759276800000,
+  "iconUrl": "awc.svg",
+  "description": "Nova 2 Lite is Amazon's cost-efficient multimodal model for simple automation, document processing, and customer support across text, images, and video.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Image Recognition",
+    "Video Recognition",
+    "Reasoning",
+    "Functions"
+  ],
+  "inputAttachmentTypes": [
+    "*/*"
+  ],
+  "features": {
+    "tools_supported": true,
+    "system_prompt_supported": true,
+    "temperature_supported": false,
+    "cache_supported": true
+  },
+  "defaults": {
+    "max_tokens": 32000
+  },
+  "limits": {
+    "maxTotalTokens": 1000000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.0000003",
+    "completion": "0.0000025",
+    "cacheRead": "0.000000075"
+  },
+  "baseUrl": "http://dial-model-provider/compat/bedrock",
+  "overrideName": "global.amazon.nova-2-lite-v1:0",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [
+    {
+      "extraData": {
+        "compatible_model_id": "amazon.nova-lite-v1:0"
+      }
+    }
+  ],
+  "defaultHeaders": {},
+  "interceptors": []
+}

@@ -1,0 +1,43 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.meta.llama4-maverick-17b-instruct-v1
+labels:
+  adapter: bedrock
+  capability: text
+  modality: text-image
+  status: eos
+metadata:
+  path: aws.meta.llama4-maverick-17b-instruct-v1
+spec:
+  type: chat
+  displayName: Llama 4 Maverick 17B Instruct
+  displayVersion: v1.0
+  author: Meta
+  provider: aws
+  deprecationDate: "2026-09-30"
+  endOfService: "2027-03-30"
+  updatedAt: 1722470400000
+  iconUrl: llama.svg
+  description: Llama 4 Maverick offers unparalleled, industry-leading performance in image and text understanding with support for 12 languages, enabling the creation of sophisticated AI applications that bridge language barriers. As our product workhorse model for general assistant and chat use cases, Llama 4 Maverick is great for precise image understanding and creative writing. For developers, it offers state-of-the-art intelligence with high speed, optimized for best response quality on tone, and refusals.
+  descriptionKeywords:
+    - Text Generation
+    - Image Recognition
+  features:
+    tools_supported: true
+  pricing:
+    unit: token
+    prompt: "0.00000024"
+    completion: "0.00000097"
+  inputAttachmentTypes:
+    - image/*
+
+  baseUrl: http://dial-model-provider/compat/bedrock # placeholder, set per environment
+  overrideName: us.meta.llama4-maverick-17b-instruct-v1:0
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

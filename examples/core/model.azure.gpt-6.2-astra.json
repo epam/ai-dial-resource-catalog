@@ -1,0 +1,84 @@
+{
+  "type": "chat",
+  "displayName": "GPT-6.2 Astra",
+  "displayVersion": "2026-11-17",
+  "author": "OpenAI",
+  "provider": "azure",
+  "endOfService": "2027-11-17",
+  "updatedAt": 1777593600000,
+  "iconUrl": "gpt3.svg",
+  "description": "GPT-6.2 Astra is OpenAI's most capable model for the hardest projects, from start to finish. It is a reasoning model with configurable reasoning effort and verbosity, text and image input, structured outputs, function and tool calling including computer use, and a 1M-token context window.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Reasoning",
+    "Image Recognition",
+    "Functions"
+  ],
+  "inputAttachmentTypes": [
+    "image/*",
+    "text/plain",
+    "text/markdown",
+    "application/pdf"
+  ],
+  "features": {
+    "auto_caching_supported": true,
+    "temperature_supported": false,
+    "tools_supported": true
+  },
+  "limits": {
+    "maxPromptTokens": 922000,
+    "maxCompletionTokens": 128000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.000016",
+      "ifFalse": "0.000008"
+    },
+    "completion": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.00006",
+      "ifFalse": "0.00004"
+    },
+    "cacheRead": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.0000008",
+      "ifFalse": "0.0000004"
+    },
+    "cacheWrite": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.00002",
+      "ifFalse": "0.00001"
+    }
+  },
+  "baseUrl": "http://dial-model-provider/compat/openai",
+  "overrideName": "gpt-6.2-astra",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    },
+    "openaiResponses": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

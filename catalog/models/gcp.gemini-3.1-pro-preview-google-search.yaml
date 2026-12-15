@@ -1,0 +1,80 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: gcp.gemini-3.1-pro-preview-google-search
+labels:
+  adapter: vertex
+  capability: text
+  modality: text-image
+  status: ga
+metadata:
+  path: gcp.gemini-3.1-pro-preview-google-search
+spec:
+  type: chat
+  displayName: Gemini 3.1 Pro
+  displayVersion: Preview (with Google Search Grounding)
+  author: Google
+  provider: gcp
+  iconUrl: Gemini.svg
+  description: "Gemini 3.1 Pro is designed to tackle the most challenging agentic problems with strong coding and state-of-the-art reasoning capabilities as well as complex multimodal understanding. Compared to Gemini 2.5 Pro, it improves significantly on complex instruction following and delivers outcomes with better output efficiency."
+  descriptionKeywords:
+    - Text Generation
+    - Google Search Grounding
+    - Image Recognition
+    - Functions
+    - Video Recognition
+  inputAttachmentTypes:
+    - "*/*"
+  features:
+    tools_supported: true
+    auto_caching_supported: true
+  defaults:
+    custom_fields:
+      configuration:
+        thinking:
+          include_thoughts: true
+          thinking_budget: -1
+    tools:
+      - type: static_function
+        static_function:
+          name: google_search
+          description: Grounding with Google Search
+          configuration: {}
+  limits:
+    maxTotalTokens: 1048576
+    maxCompletionTokens: 65536
+  pricing:
+    unit: token
+    prompt:
+      test:
+        field: promptTokens
+        operator: ">"
+        value: 200000
+      ifTrue: "0.000004"
+      ifFalse: "0.000002"
+    completion:
+      test:
+        field: promptTokens
+        operator: ">"
+        value: 200000
+      ifTrue: "0.000018"
+      ifFalse: "0.000012"
+    cacheRead:
+      test:
+        field: promptTokens
+        operator: ">"
+        value: 200000
+      ifTrue: "0.0000004"
+      ifFalse: "0.0000002"
+
+  baseUrl: http://dial-model-provider/compat/vertexai # placeholder, set per environment
+  overrideName: gemini-3.1-pro-preview
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams:
+    - extraData:
+        region: global
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

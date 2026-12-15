@@ -1,0 +1,38 @@
+{
+  "type": "chat",
+  "displayName": "GLM 4.7",
+  "displayVersion": "v1",
+  "author": "Z.ai",
+  "provider": "aws",
+  "deprecationDate": "2026-09-30",
+  "endOfService": "2027-03-30",
+  "iconUrl": "zai.svg",
+  "description": "GLM 4.7 is a general-purpose language model in the GLM family with a focus on generating clean, modern front-end code and web interfaces. It can turn natural-language descriptions into structured HTML, CSS, and JavaScript while also supporting standard text and reasoning tasks. The model is positioned for developers who want high-quality UI outputs alongside general conversational and coding abilities. It remains compatible with typical LLM use cases such as question answering, summarization, and dialogue.",
+  "descriptionKeywords": [
+    "Text Generation"
+  ],
+  "features": {
+    "tools_supported": true
+  },
+  "defaults": {
+    "max_tokens": 32000
+  },
+  "limits": {
+    "maxTotalTokens": 203000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.0000006",
+    "completion": "0.0000022"
+  },
+  "baseUrl": "http://dial-model-provider/compat/bedrock",
+  "overrideName": "zai.glm-4.7",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

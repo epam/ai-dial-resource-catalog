@@ -1,0 +1,63 @@
+{
+  "type": "chat",
+  "displayName": "Claude Haiku 4.5",
+  "displayVersion": "20251001",
+  "author": "Anthropic",
+  "provider": "gcp",
+  "endOfService": "2027-02-28",
+  "updatedAt": 1738368000000,
+  "iconUrl": "anthropic.svg",
+  "description": "Claude Haiku 4.5 delivers near-frontier performance for a wide range of use cases, and stands out as one of the best coding and agent models–with the right speed and cost to power free products and high-volume user experiences.",
+  "descriptionKeywords": [
+    "Text Generation"
+  ],
+  "features": {
+    "auto_caching_supported": true
+  },
+  "limits": {
+    "maxTotalTokens": 200000,
+    "maxCompletionTokens": 64000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.000001",
+    "completion": "0.000005",
+    "cacheRead": "0.0000001",
+    "cacheWrite": {
+      "test": {
+        "field": "ttl",
+        "operator": "==",
+        "value": "1h"
+      },
+      "ifTrue": "0.000002",
+      "ifFalse": "0.00000125"
+    }
+  },
+  "inputAttachmentTypes": [
+    "text/*",
+    "image/*",
+    "application/json",
+    "application/rtf",
+    "application/xml",
+    "application/pdf"
+  ],
+  "baseUrl": "http://dial-model-provider/compat/vertexai",
+  "overrideName": "claude-haiku-4-5@20251001",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    },
+    "anthropicMessages": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [
+    {
+      "extraData": {
+        "region": "global"
+      }
+    }
+  ],
+  "defaultHeaders": {},
+  "interceptors": []
+}

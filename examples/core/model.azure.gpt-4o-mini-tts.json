@@ -1,0 +1,34 @@
+{
+  "type": "chat",
+  "displayName": "GPT-4o mini TTS",
+  "displayVersion": "2025-03-20",
+  "author": "OpenAI",
+  "provider": "azure",
+  "endOfService": "2026-10-15",
+  "iconUrl": "gpt3.svg",
+  "description": "GPT-4o mini TTS is a text-to-speech model built on GPT-4o mini, a fast and powerful language model. Use it to convert text to natural sounding spoken text. The maximum number of input tokens is 2000.",
+  "descriptionKeywords": [
+    "Speech Generation"
+  ],
+  "features": {
+    "tools_supported": false
+  },
+  "limits": {
+    "maxTotalTokens": 300000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.0000006",
+    "completion": "0.000012"
+  },
+  "baseUrl": "http://dial-model-provider/compat/openai",
+  "overrideName": "gpt-4o-mini-tts",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

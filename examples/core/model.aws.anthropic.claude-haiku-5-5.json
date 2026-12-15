@@ -1,0 +1,102 @@
+{
+  "type": "chat",
+  "displayName": "Claude Haiku 5.5",
+  "displayVersion": "v1",
+  "author": "Anthropic",
+  "provider": "aws",
+  "updatedAt": 1780272000000,
+  "iconUrl": "anthropic.svg",
+  "description": "Claude Haiku 5.5 is the fastest and most efficient model in the Claude 5.5 family, built for high-volume, latency-sensitive agentic work. It is Anthropic's most capable Haiku yet, a significant step up in capabilities over Haiku 4.5 across coding, tool use, computer use, and agents. High-volume text-based tasks: Haiku 5.5 powers high-volume product features and traditional natural language processing (NLP) tasks like classification, summarization, and text generation. Haiku 5.5's speed and cost make it practical to process large volumes of content. Real-time experiences: Haiku 5.5 is built for latency-sensitive use cases like chat, voice agents, live support, and in-app assistants, where speed matters most. Subagents: Haiku 5.5 is a fast, cost-efficient subagent for coding and well-defined tasks. A more intelligent model like Fable or Opus can plan the work and hand off subtasks to Haiku 5.5, making it practical to run many agents in parallel. Browser and desktop automation: Haiku 5.5 is a strong computer use subagent for repetitive tasks like form filling, data entry, and moving information between apps, and it stays cost-efficient at scale. Simple coding: Haiku 5.5 handles focused coding and multi-step tool use at a price and speed that make sense for daily use.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Image Recognition",
+    "Functions"
+  ],
+  "inputAttachmentTypes": [
+    "image/*",
+    "text/plain",
+    "text/markdown",
+    "application/pdf"
+  ],
+  "features": {
+    "cache_supported": true,
+    "temperature_supported": false,
+    "tools_supported": true,
+    "auto_caching_supported": true
+  },
+  "defaults": {
+    "max_tokens": 32000
+  },
+  "limits": {
+    "maxPromptTokens": 1000000,
+    "maxCompletionTokens": 128000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 100000
+      },
+      "ifTrue": "0.0000005",
+      "ifFalse": "0.0000001"
+    },
+    "completion": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 100000
+      },
+      "ifTrue": "0.0000025",
+      "ifFalse": "0.0000005"
+    },
+    "cacheRead": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 100000
+      },
+      "ifTrue": "0.00000005",
+      "ifFalse": "0.00000001"
+    },
+    "cacheWrite": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 100000
+      },
+      "ifTrue": {
+        "test": {
+          "field": "ttl",
+          "operator": "==",
+          "value": "1h"
+        },
+        "ifTrue": "0.000001",
+        "ifFalse": "0.000000625"
+      },
+      "ifFalse": {
+        "test": {
+          "field": "ttl",
+          "operator": "==",
+          "value": "1h"
+        },
+        "ifTrue": "0.0000002",
+        "ifFalse": "0.000000125"
+      }
+    }
+  },
+  "baseUrl": "http://dial-model-provider/compat/bedrock",
+  "overrideName": "global.anthropic.claude-haiku-5-5",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    },
+    "anthropicMessages": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

@@ -1,0 +1,20 @@
+# Resolver config for generating examples/ (scripts/examples.py) and for validation. The project
+# root is this file's directory (ci/), so paths are relative to ci/. Output goes to $OUT_DIR (needed
+# only when writing; the format comes from --format), so one file serves Terraform and Core JSON.
+validate: error
+catalog:
+  location: ..
+  path: catalog/
+# Models are selected by default; the other kinds in catalog/ need an include.
+resources:
+  applications:
+    include:
+      select: '.name == "*"'
+  toolsets:
+    include:
+      select: '.name == "*"'
+  applicationTypeSchemas:
+    include:
+      select: '.name == "*"'
+output:
+  path: "@{env.OUT_DIR}"

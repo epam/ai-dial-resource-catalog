@@ -1,0 +1,38 @@
+{
+  "type": "chat",
+  "displayName": "DeepSeek-R1",
+  "displayVersion": "v1",
+  "author": "DeepSeek",
+  "provider": "aws",
+  "deprecationDate": "2026-09-30",
+  "endOfService": "2027-03-30",
+  "updatedAt": 1735689600000,
+  "iconUrl": "deepseek.svg",
+  "description": "DeepSeek-R1 provides customers a state-of-the-art reasoning model, optimized for general reasoning tasks, math, science, and code generation.\n\nThis model is created by DeepSeek and developed through a combination of cold-start data and reinforcement learning.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Reasoning"
+  ],
+  "features": {
+    "system_prompt_supported": true,
+    "temperature_supported": false
+  },
+  "limits": {
+    "maxPromptTokens": 128000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.00000135",
+    "completion": "0.0000054"
+  },
+  "baseUrl": "http://dial-model-provider/compat/bedrock",
+  "overrideName": "us.deepseek.r1-v1:0",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

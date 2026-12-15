@@ -1,0 +1,43 @@
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Application
+name: dial-scheduler
+metadata:
+  bucket: platform
+  path: dial-scheduler
+labels:
+  schedulerUrl: http://dial-scheduler-api
+spec:
+  displayName: DIAL Scheduler
+  description: "Schedule recurring or one-off runs of DIAL applications and models. Create, update, pause, resume, delete and manually run schedules, and inspect their run history."
+  forwardAuthToken: false
+  maxRetryAttempts: 1
+  mcp:
+    endpoint: "@{labels.schedulerUrl}/mcp"
+    transport: HTTP
+    configDelivery: META
+    forwardPerRequestKey: true
+  externalServices:
+    dial-native:
+      displayName: DIAL Native
+      authSettings:
+        authenticationType: DIAL_NATIVE
+        userLevelAuthStatus: SIGNED_OUT
+        appLevelAuthStatus: SIGNED_IN
+  allowUserExternalServices: true
+  routes:
+    main:
+      name: main
+      rewritePath: true
+      paths:
+        - /.*
+      methods:
+        - DELETE
+        - POST
+        - GET
+        - PATCH
+        - PUT
+      upstreams:
+        - endpoint: "@{labels.schedulerUrl}"
+          weight: 1
+          tier: 0
+      maxRetryAttempts: 1

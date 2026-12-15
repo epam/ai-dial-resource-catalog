@@ -1,0 +1,44 @@
+{
+  "type": "chat",
+  "displayName": "Qwen3 Next 80B A3B",
+  "displayVersion": "v1",
+  "author": "Qwen",
+  "provider": "aws",
+  "description": "Qwen3 Next 80B A3B is Qwen's efficient mixture-of-experts model with 80B total and 3B active parameters for fast, cost-effective inference.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Reasoning",
+    "Functions"
+  ],
+  "features": {
+    "tools_supported": true
+  },
+  "defaults": {
+    "max_tokens": 8000
+  },
+  "limits": {
+    "maxTotalTokens": 256000,
+    "maxCompletionTokens": 8000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.00000014",
+    "completion": "0.0000012"
+  },
+  "baseUrl": "http://dial-model-provider/compat/bedrock",
+  "overrideName": "qwen.qwen3-next-80b-a3b",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [
+    {
+      "extraData": {
+        "compatible_model_id": "amazon.nova-pro-v1:0"
+      }
+    }
+  ],
+  "defaultHeaders": {},
+  "interceptors": []
+}

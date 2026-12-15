@@ -1,0 +1,47 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: gcp.gemini-2.5-flash-lite
+labels:
+  adapter: vertex
+  capability: text
+  modality: text-image
+  status: eol
+metadata:
+  path: gcp.gemini-2.5-flash-lite
+spec:
+  type: chat
+  displayName: Gemini 2.5 Flash-Lite
+  author: Google
+  provider: gcp
+  endOfService: "2026-10-20"
+  updatedAt: 1735689600000
+  iconUrl: Gemini.svg
+  description: "Gemini 2.5 Flash-Lite is our most balanced Gemini model, optimized for low latency use cases. It comes with the same capabilities that make other Gemini 2.5 models helpful, such as the ability to turn thinking on at different budgets, connecting to tools like Grounding with Google Search and code execution, multimodal input, and a 1 million-token context length."
+  descriptionKeywords:
+    - Text Generation
+    - Image Recognition
+  inputAttachmentTypes:
+    - "*/*"
+  features:
+    tools_supported: false
+    auto_caching_supported: true
+  limits:
+    maxPromptTokens: 1048576
+    maxCompletionTokens: 65536
+  pricing:
+    unit: token
+    prompt: "0.0000001"
+    completion: "0.0000003"
+
+  baseUrl: http://dial-model-provider/compat/vertexai # placeholder, set per environment
+  overrideName: gemini-2.5-flash-lite
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams:
+    - extraData:
+        region: global
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

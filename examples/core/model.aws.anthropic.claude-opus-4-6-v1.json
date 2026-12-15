@@ -1,0 +1,55 @@
+{
+  "type": "chat",
+  "displayName": "Claude Opus 4.6",
+  "displayVersion": "v1",
+  "author": "Anthropic",
+  "provider": "aws",
+  "updatedAt": 1746057600000,
+  "iconUrl": "anthropic.svg",
+  "description": "Claude Opus 4.6 is the next generation of our most intelligent model, and the world’s best model for coding, enterprise agents, and professional work. Use cases include: Agents: Opus 4.6 is the world's best model for agentic workflows, orchestrating complex tasks across dozens of tools with industry-leading reliability. It proactively spins up subagents, parallelizes work, and drives tasks forward with minimal oversight. Coding: Opus 4.6 is the world's best coding model, excelling at long-horizon projects, complex implementations, and large-scale codebases. It handles the full lifecycle from architecture to deployment—so senior engineers can delegate their most complex work with confidence. Enterprise workflows: Opus 4.6 sets the standard for enterprise workflows, powering agents that manage sprawling projects end-to-end with professional polish, domain awareness, and industry-leading performance on spreadsheets, slides, and docs. Financial analysis: Opus 4.6 is Anthropic's most capable model for financial workflows, surfacing insights that would take analysts days to compile. It handles the nuance and precision that compliance-sensitive work demands. Cybersecurity: Opus 4.6 delivers the deepest reasoning for security workflows, catching subtle patterns and complex attack vectors with unmatched accuracy. Computer use: Opus 4.6 is our most capable computer-use model for complex workflows, bringing deep reasoning to multi-step tasks that span multiple applications and require planning and judgment",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Reasoning",
+    "Image Recognition",
+    "Functions"
+  ],
+  "inputAttachmentTypes": [
+    "image/*",
+    "text/plain",
+    "text/markdown",
+    "application/pdf"
+  ],
+  "features": {
+    "cache_supported": true,
+    "tools_supported": true,
+    "auto_caching_supported": true
+  },
+  "limits": {
+    "maxTotalTokens": 1000000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.000005",
+    "completion": "0.000025",
+    "cacheRead": "0.0000005",
+    "cacheWrite": {
+      "test": {
+        "field": "ttl",
+        "operator": "==",
+        "value": "1h"
+      },
+      "ifTrue": "0.00001",
+      "ifFalse": "0.00000625"
+    }
+  },
+  "baseUrl": "http://dial-model-provider/compat/bedrock",
+  "overrideName": "global.anthropic.claude-opus-4-6-v1",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

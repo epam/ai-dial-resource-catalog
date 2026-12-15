@@ -1,0 +1,49 @@
+{
+  "type": "chat",
+  "displayName": "Gemini 3.5 Flash-Lite",
+  "author": "Google",
+  "provider": "gcp",
+  "updatedAt": 1772323200000,
+  "iconUrl": "Gemini.svg",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Google Search Grounding",
+    "Image Recognition",
+    "Functions",
+    "Video Recognition",
+    "Audio Recognition"
+  ],
+  "inputAttachmentTypes": [
+    "*/*"
+  ],
+  "features": {
+    "tools_supported": true,
+    "auto_caching_supported": true
+  },
+  "limits": {
+    "maxPromptTokens": 1048576,
+    "maxCompletionTokens": 65536
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.0000003",
+    "completion": "0.0000025",
+    "cacheRead": "0.00000003"
+  },
+  "baseUrl": "http://dial-model-provider/compat/vertexai",
+  "overrideName": "gemini-3.5-flash-lite",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [
+    {
+      "extraData": {
+        "region": "global"
+      }
+    }
+  ],
+  "defaultHeaders": {},
+  "interceptors": []
+}

@@ -1,0 +1,46 @@
+{
+  "type": "chat",
+  "displayName": "Magistral Small 2509",
+  "displayVersion": "v1",
+  "author": "Mistral AI",
+  "provider": "aws",
+  "iconUrl": "mistral.svg",
+  "description": "Magistral Small 2509 is Mistral AI's reasoning model that uses chain-of-thought to solve complex math, coding, and logic problems.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Reasoning",
+    "Image Recognition",
+    "Functions"
+  ],
+  "features": {
+    "tools_supported": true
+  },
+  "defaults": {
+    "max_tokens": 32000
+  },
+  "limits": {
+    "maxTotalTokens": 128000,
+    "maxCompletionTokens": 40000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.0000005",
+    "completion": "0.0000015"
+  },
+  "baseUrl": "http://dial-model-provider/compat/bedrock",
+  "overrideName": "mistral.magistral-small-2509",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [
+    {
+      "extraData": {
+        "compatible_model_id": "mistral.devstral-2-123b"
+      }
+    }
+  ],
+  "defaultHeaders": {},
+  "interceptors": []
+}

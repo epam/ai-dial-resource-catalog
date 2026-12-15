@@ -1,0 +1,45 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.openai.gpt-oss-20b-1:0
+labels:
+  adapter: bedrock
+  capability: coding
+  modality: text-image
+  status: ga
+metadata:
+  path: aws.openai.gpt-oss-20b-1:0
+spec:
+  type: chat
+  displayName: gpt-oss-20b
+  displayVersion: v1
+  author: OpenAI
+  provider: aws
+  updatedAt: 1717200000000
+  iconUrl: gpt3.svg
+  description: "OpenAI\u2019s gpt-oss-120b and gpt-oss-20b models deliver performance comparable to and surpassing leading alternatives, particularly in coding, scientific analysis, and mathematical reasoning tasks. They excel for customers needing: Intelligent automation: Create agents that can access multiple tools, maintain context, and make reasoned decisions. Software development: Build and analyze code with models specifically optimized for programming tasks. Handle larger projects efficiently with extensive context understanding and detailed reasoning capabilities. Complex problem-solving and analysis: Solve sophisticated mathematical and analytical challenges with adjustable reasoning levels, perfect for financial planning, investment strategies, and multi-step problem solving. Scientific and research applications: Apply these models' strengths in scientific analysis and logical reasoning to research and discovery tasks, which is particularly effective when combined with calculation tools and external data sources through Strands Agents."
+  descriptionKeywords:
+    - Text Generation
+    - Reasoning
+  features:
+    tools_supported: true
+    system_prompt_supported: true
+    temperature_supported: false
+  defaults:
+    max_tokens: 16000
+  limits:
+    maxTotalTokens: 128000
+  pricing:
+    unit: token
+    prompt: "0.00000007"
+    completion: "0.0000003"
+
+  baseUrl: http://dial-model-provider/compat/bedrock # placeholder, set per environment
+  overrideName: openai.gpt-oss-20b-1:0
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

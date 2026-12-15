@@ -1,0 +1,36 @@
+{
+  "type": "chat",
+  "displayName": "GPT Image 2.5 Sunburst",
+  "displayVersion": "2026-09-08",
+  "author": "OpenAI",
+  "provider": "azure",
+  "endOfService": "2027-09-09",
+  "iconUrl": "gpt3.svg",
+  "description": "GPT Image 2.5 Sunburst is OpenAI's most capable model for image generation and editing.",
+  "descriptionKeywords": [
+    "Image Generation"
+  ],
+  "inputAttachmentTypes": [
+    "image/*"
+  ],
+  "features": {
+    "system_prompt_supported": true,
+    "temperature_supported": true
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.000005",
+    "completion": "0.00003",
+    "cacheRead": "0.00000125"
+  },
+  "baseUrl": "http://dial-model-provider/compat/openai",
+  "overrideName": "gpt-image-2.5-sunburst",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

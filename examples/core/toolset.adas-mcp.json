@@ -1,0 +1,10 @@
+{
+  "displayName": "adas-mcp",
+  "forwardAuthToken": false,
+  "forwardPerRequestKey": true,
+  "endpoint": "http://<svc>.<namespace>.svc.cluster.local/mcp",
+  "transport": "HTTP",
+  "authSettings": {
+    "authentication_type": "NONE"
+  }
+}

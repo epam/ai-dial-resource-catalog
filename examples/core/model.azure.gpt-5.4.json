@@ -1,0 +1,74 @@
+{
+  "type": "chat",
+  "displayName": "GPT-5.4",
+  "displayVersion": "2026-03-05",
+  "author": "OpenAI",
+  "provider": "azure",
+  "endOfService": "2027-09-02",
+  "updatedAt": 1754006400000,
+  "iconUrl": "gpt3.svg",
+  "description": "GPT-5.4 is designed for advanced reasoning, large-scale document analysis, and complex professional workflows that require high accuracy and long context understanding. It excels at synthesizing information, generating structured reports, and assisting with coding, data analysis, and operational automation. Built for enterprise and agent-based scenarios, GPT-5.4 supports large context windows, reliable tool integration, and structured outputs, making it well suited for long-running analytical tasks and business-critical automation.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Image Recognition",
+    "OCR Extraction"
+  ],
+  "inputAttachmentTypes": [
+    "image/*",
+    "text/plain",
+    "text/markdown",
+    "application/pdf"
+  ],
+  "features": {
+    "auto_caching_supported": true,
+    "temperature_supported": false,
+    "tools_supported": true
+  },
+  "limits": {
+    "maxPromptTokens": 922000,
+    "maxCompletionTokens": 128000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.000005",
+      "ifFalse": "0.0000025"
+    },
+    "completion": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.0000225",
+      "ifFalse": "0.000015"
+    },
+    "cacheRead": {
+      "test": {
+        "field": "promptTokens",
+        "operator": ">",
+        "value": 272000
+      },
+      "ifTrue": "0.0000005",
+      "ifFalse": "0.00000025"
+    }
+  },
+  "baseUrl": "http://dial-model-provider/compat/openai",
+  "overrideName": "gpt-5.4",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    },
+    "openaiResponses": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

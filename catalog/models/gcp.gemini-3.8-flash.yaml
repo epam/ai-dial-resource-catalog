@@ -1,0 +1,51 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: gcp.gemini-3.8-flash
+labels:
+  adapter: vertex
+  capability: text
+  modality: text-image
+  status: ga
+metadata:
+  path: gcp.gemini-3.8-flash
+spec:
+  type: chat
+  displayName: Gemini 3.8 Flash
+  displayVersion: Stable
+  author: Google
+  provider: gcp
+  updatedAt: 1772323200000
+  iconUrl: Gemini.svg
+  description: "Gemini 3.8 Flash delivers strong agentic coding and multimodal understanding at Flash-tier cost and speed. It features a 1M token context window, multimodal understanding across text, images, video, audio and PDF files."
+  descriptionKeywords:
+    - Text Generation
+    - Image Recognition
+    - Functions
+    - Video Recognition
+    - Audio Recognition
+  inputAttachmentTypes:
+    - "*/*"
+  features:
+    tools_supported: true
+    auto_caching_supported: true
+  limits:
+    maxTotalTokens: 1048576
+    maxCompletionTokens: 65536
+  pricing:
+    unit: token
+    prompt: "0.00000075"
+    completion: "0.00000375"
+    cacheRead: "0.000000075"
+
+  baseUrl: http://dial-model-provider/compat/vertexai # placeholder, set per environment
+  overrideName: gemini-3.8-flash
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams:
+    - extraData:
+        region: global
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

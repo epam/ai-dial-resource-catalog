@@ -1,0 +1,43 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: azure.gpt-4o-transcribe-diarize
+labels:
+  adapter: openai
+  capability: stt
+  modality: text-audio
+  status: ga
+metadata:
+  path: azure.gpt-4o-transcribe-diarize
+spec:
+  type: transcription
+  displayName: GPT-4o Transcribe Diarize
+  displayVersion: "2025-10-15"
+  author: OpenAI
+  provider: azure
+  endOfService: "2027-04-15"
+  updatedAt: 1717200000000
+  iconUrl: gpt3.svg
+  description: "<span style='color:red'>Supported only .mp3 files!</span> The gpt-4o-transcribe-diarize model is a cutting-edge speech-to-text solution that leverages the advanced capabilities of GPT-4o to deliver highly accurate audio transcriptions. This model offers significant improvements in word error rate and language recognition, and now equipped with diarization support aka identifying different speakers through the transcription. Designed for precision and efficiency, gpt-4o-transcribe-diarize aims to provide users with reliable and accurate transcripts, making it a valuable tool for various applications."
+  descriptionKeywords:
+    - Speech Transcription
+  inputAttachmentTypes:
+    - audio/*
+  features:
+    tools_supported: false
+  limits:
+    maxTotalTokens: 16000
+  pricing:
+    unit: token
+    prompt: "0.0000025"
+    completion: "0.00001"
+
+  baseUrl: http://dial-model-provider/compat/openai # placeholder, set per environment
+  overrideName: gpt-4o-transcribe-diarize
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

@@ -1,0 +1,36 @@
+{
+  "type": "chat",
+  "displayName": "GPT Image 2",
+  "displayVersion": "2026-04-21",
+  "author": "OpenAI",
+  "provider": "azure",
+  "endOfService": "2027-10-21",
+  "iconUrl": "gpt3.svg",
+  "description": "GPT Image 2 is OpenAI's state-of-the-art image generation model for fast, high-quality image generation and editing.",
+  "descriptionKeywords": [
+    "Image Generation"
+  ],
+  "inputAttachmentTypes": [
+    "image/*"
+  ],
+  "features": {
+    "system_prompt_supported": true,
+    "temperature_supported": true
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.000005",
+    "completion": "0.00003",
+    "cacheRead": "0.00000125"
+  },
+  "baseUrl": "http://dial-model-provider/compat/openai",
+  "overrideName": "gpt-image-2",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

@@ -1,0 +1,80 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: azure.gpt-5.6-sol
+labels:
+  adapter: openai
+  capability: coding
+  modality: text-image
+  status: ga
+metadata:
+  path: azure.gpt-5.6-sol
+spec:
+  type: chat
+  displayName: GPT-5.6 Sol
+  displayVersion: "2026-07-09"
+  author: OpenAI
+  provider: azure
+  endOfService: "2028-01-11"
+  updatedAt: 1769904000000
+  iconUrl: gpt3.svg
+  description: "gpt‑5.6‑sol is the flagship reasoning model in the GPT‑5.6 family, designed for the most complex, compute-intensive workloads. It combines deep reasoning, multi-agent orchestration, advanced coding capabilities, and a 1M-token context window to solve sophisticated problems across analysis, software engineering, research, and agentic workflows."
+  descriptionKeywords:
+    - Text Generation
+    - Reasoning
+    - Image Recognition
+    - Functions
+  inputAttachmentTypes:
+    - image/*
+    - text/plain
+    - text/markdown
+    - application/pdf
+  features:
+    auto_caching_supported: true
+    temperature_supported: false
+    tools_supported: true
+  limits:
+    maxPromptTokens: 922000
+    maxCompletionTokens: 128000
+  pricing:
+    unit: token
+    prompt:
+      test:
+        field: promptTokens
+        operator: ">"
+        value: 272000
+      ifTrue: "0.000008"
+      ifFalse: "0.000004"
+    completion:
+      test:
+        field: promptTokens
+        operator: ">"
+        value: 272000
+      ifTrue: "0.00003"
+      ifFalse: "0.00002"
+    cacheRead:
+      test:
+        field: promptTokens
+        operator: ">"
+        value: 272000
+      ifTrue: "0.0000008"
+      ifFalse: "0.0000004"
+    cacheWrite:
+      test:
+        field: promptTokens
+        operator: ">"
+        value: 272000
+      ifTrue: "0.00001"
+      ifFalse: "0.000005"
+
+  baseUrl: http://dial-model-provider/compat/openai # placeholder, set per environment
+  overrideName: gpt-5.6-sol
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+    openaiResponses:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

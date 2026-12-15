@@ -1,0 +1,39 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: azure.tts-hd
+labels:
+  adapter: openai
+  capability: tts
+  modality: text-audio
+  status: ga
+metadata:
+  path: azure.tts-hd
+spec:
+  type: chat
+  displayName: tts-hd
+  displayVersion: "001"
+  author: OpenAI
+  provider: azure
+  endOfService: "2027-01-20"
+  iconUrl: gpt3.svg
+  description: "TTS-HD is a model that converts text to natural sounding speech."
+  descriptionKeywords:
+    - Text-to-Speech
+  features:
+    system_prompt_supported: true
+    temperature_supported: true
+  pricing:
+    unit: token
+    prompt: "0.000033"
+    completion: "0"
+
+  baseUrl: http://dial-model-provider/compat/openai # placeholder, set per environment
+  overrideName: tts-hd
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

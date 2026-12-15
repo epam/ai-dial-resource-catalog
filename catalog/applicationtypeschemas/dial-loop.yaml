@@ -1,0 +1,23 @@
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: ApplicationTypeSchema
+name: dial-loop
+metadata:
+  path: dial-loop
+labels:
+  editorUrl: http://dial-loop-editor/dial/editor # placeholder, set per environment
+  runnerUrl: http://dial-loop-runner # placeholder, set per environment
+spec:
+  $schema: https://dial.epam.com/application_type_schemas/schema#
+  $id: https://mydial.epam.com/custom_application_schemas/dial-loop # placeholder, set per environment
+  description: "A DIAL Loop project: an agentic run executed in an isolated DIAL Loop sandbox"
+  dial:applicationTypeDisplayName: DIAL Loop
+  dial:applicationTypeEditorUrl: "@{labels.editorUrl}"
+  dial:applicationTypeCompletionEndpoint: "@{labels.runnerUrl}/openai/deployments/dial-loop/chat/completions"
+  dial:applicationTypeConfigurationEndpoint: "@{labels.runnerUrl}/openai/deployments/dial-loop/configuration"
+  dial:applicationTypeSchemaEndpoint: "@{labels.runnerUrl}/dial/application-schema"
+  dial:applicationTypeMcp:
+    dial:endpoint: "@{labels.runnerUrl}/mcp"
+    dial:transport: HTTP
+    dial:allowedTools: [get_project, list_sessions, list_runs, run, get_run, list_artifacts, download_artifact, cancel_run, update_project]
+    dial:mcpConfigDelivery: header
+    dial:forwardPerRequestKey: true

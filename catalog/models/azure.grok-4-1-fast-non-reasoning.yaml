@@ -1,0 +1,44 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: azure.grok-4-1-fast-non-reasoning
+labels:
+  adapter: openai
+  capability: text
+  modality: text-image
+  status: ga
+metadata:
+  path: azure.grok-4-1-fast-non-reasoning
+spec:
+  type: chat
+  displayName: Grok 4.1 Fast Non-Reasoning
+  author: xAI
+  provider: azure
+  endOfService: "2027-05-19"
+  iconUrl: grok.svg
+  description: "Grok 4.1 Fast Non-Reasoning is a non-reasoning Grok model for enterprise use cases such as data extraction, coding, text summarization and agentic applications. It accepts text and image input, supports tool calling, and returns text output."
+  descriptionKeywords:
+    - Text Generation
+    - Image Recognition
+    - Functions
+  inputAttachmentTypes:
+    - image/*
+  features:
+    tools_supported: true
+  limits:
+    maxPromptTokens: 128000
+    maxCompletionTokens: 128000
+  pricing:
+    unit: token
+    prompt: "0.0000002"
+    completion: "0.0000005"
+
+  baseUrl: http://dial-model-provider/compat/openai # placeholder, set per environment
+  overrideName: grok-4-1-fast-non-reasoning
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

@@ -1,0 +1,12 @@
+# Rootless Podman only. Podman maps the host user to root inside a container, so the `node` user
+# could not write the host-owned checkout. `keep-id` maps the host user to uid/gid 1000 (the
+# image's `node`) in the workspace container. It is set on this one service: the other services own
+# files in their images, and they break under a user namespace applied to every container.
+#
+# Podman names a locally built image docker.io/library/<name>, but the Dev Containers extension then
+# looks for localhost/<name> and tries to pull it from a registry (connection refused). Naming the
+# image localhost/... makes the build and the lookup agree.
+services:
+  workspace:
+    image: localhost/ai-dial-resource-catalog-workspace:latest
+    userns_mode: keep-id:uid=1000,gid=1000

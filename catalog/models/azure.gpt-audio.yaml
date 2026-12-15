@@ -1,0 +1,48 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: azure.gpt-audio
+labels:
+  adapter: openai
+  capability: audio
+  modality: text-audio
+  status: ga
+metadata:
+  path: azure.gpt-audio
+spec:
+  type: chat
+  displayName: GPT Audio
+  displayVersion: "2025-08-28"
+  author: OpenAI
+  provider: azure
+  endOfService: "2027-03-02"
+  updatedAt: 1696118400000
+  iconUrl: gpt3.svg
+  description: "gpt-audio enables voice-based interaction by processing spoken prompts and generating responses, capturing subtle audio cues for deeper, more immersive experiences."
+  descriptionKeywords:
+    - Transcribe
+    - Text-to-Speech
+  features:
+    system_prompt_supported: true
+    temperature_supported: true
+  defaults:
+    modalities:
+      - text
+      - audio
+    audio:
+      voice: alloy
+      format: pcm16
+  pricing:
+    unit: token
+    prompt: "0.0000025"
+    completion: "0.00001"
+
+  baseUrl: http://dial-model-provider/compat/openai # placeholder, set per environment
+  overrideName: gpt-audio
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

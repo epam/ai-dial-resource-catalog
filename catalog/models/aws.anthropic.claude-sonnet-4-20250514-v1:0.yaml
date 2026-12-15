@@ -1,0 +1,53 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.anthropic.claude-sonnet-4-20250514-v1:0
+labels:
+  adapter: bedrock
+  capability: coding
+  modality: text-image
+  status: eol
+metadata:
+  path: aws.anthropic.claude-sonnet-4-20250514-v1:0
+spec:
+  type: chat
+  displayName: Claude Sonnet 4
+  displayVersion: v1
+  author: Anthropic
+  provider: aws
+  deprecationDate: "2026-04-14"
+  endOfService: "2026-10-14"
+  updatedAt: 1740787200000
+  iconUrl: anthropic.svg
+  description: "Claude Sonnet 4 balances impressive performance for coding with the right speed and cost for high-volume use cases: Coding: Handle everyday development tasks with enhanced performance-power code reviews, bug fixes, API integrations, and feature development with immediate feedback loops"
+  descriptionKeywords:
+    - Text Generation
+    - Image Recognition
+  inputAttachmentTypes:
+    - image/*
+    - text/plain
+    - application/pdf
+  features:
+    cache_supported: true
+    tools_supported: true
+    auto_caching_supported: true
+  defaults:
+    max_tokens: 4000
+  limits:
+    maxTotalTokens: 128000
+  pricing:
+    unit: token
+    prompt: "0.000003"
+    completion: "0.000015"
+    cacheRead: "0.0000003"
+    cacheWrite: "0.00000375"
+
+  baseUrl: http://dial-model-provider/compat/bedrock # placeholder, set per environment
+  overrideName: us.anthropic.claude-sonnet-4-20250514-v1:0
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

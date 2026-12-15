@@ -1,0 +1,44 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.openai.gpt-oss-safeguard-120b
+labels:
+  adapter: bedrock
+  capability: coding
+  modality: text-image
+  status: ga
+metadata:
+  path: aws.openai.gpt-oss-safeguard-120b
+spec:
+  type: moderation
+  displayName: GPT OSS Safeguard 120B
+  displayVersion: v1
+  author: OpenAI
+  provider: aws
+  iconUrl: gpt3.svg
+  description: "OpenAI's gpt-oss-safeguard-120B scales policy-driven safety approach to a 120B-parameter model for maximum accuracy and nuance. It can reason through ambiguous cases, multi-step conversations, and domain-specific rules that smaller filters routinely miss. This model is ideal for enterprises and scaled platforms that require maximal safety accuracy and nuanced policy enforcement. The primary use-cases include high-stakes content moderation, compliance screening, safety analysis of conversations/logs, and centralized policy orchestration across many downstream models."
+  descriptionKeywords:
+    - Text Generation
+    - Reasoning
+  features:
+    tools_supported: true
+    system_prompt_supported: true
+    temperature_supported: false
+  defaults:
+    max_tokens: 16000
+  limits:
+    maxTotalTokens: 128000
+  pricing:
+    unit: token
+    prompt: "0.00000015"
+    completion: "0.0000006"
+
+  baseUrl: http://dial-model-provider/compat/bedrock # placeholder, set per environment
+  overrideName: openai.gpt-oss-safeguard-120b
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

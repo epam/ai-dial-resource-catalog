@@ -1,0 +1,37 @@
+{
+  "type": "chat",
+  "displayName": "Kimi K2.5",
+  "displayVersion": "v1",
+  "author": "Moonshot AI",
+  "provider": "aws",
+  "iconUrl": "kimi.svg",
+  "description": "Kimi K2.5 brings together strong vision, language, and code capabilities in a single natively multimodal architecture. It handles complex tasks that mix images and text—such as generating code from UI mockups or analyzing visual documents—with high accuracy. The model’s “thinking” mode enables deep, deliberate reasoning, while “instant” mode provides fast responses for interactive use. Its built-in support for tool use and agent orchestration makes it highly effective for building sophisticated multimodal assistants.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Reasoning"
+  ],
+  "features": {
+    "tools_supported": true
+  },
+  "defaults": {
+    "max_tokens": 32000
+  },
+  "limits": {
+    "maxTotalTokens": 256000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.0000006",
+    "completion": "0.000003"
+  },
+  "baseUrl": "http://dial-model-provider/compat/bedrock",
+  "overrideName": "moonshotai.kimi-k2.5",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

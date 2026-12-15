@@ -1,0 +1,39 @@
+{
+  "type": "chat",
+  "displayName": "o3 mini",
+  "displayVersion": "2025-01-31",
+  "author": "OpenAI",
+  "provider": "azure",
+  "endOfService": "2026-11-19",
+  "updatedAt": 1696118400000,
+  "iconUrl": "gpt3.svg",
+  "description": "OpenAI's o3-mini is a cost-efficient reasoning model optimized for coding, math, and science tasks, offering faster responses and improved accuracy over its predecessors.",
+  "descriptionKeywords": [
+    "Text Generation"
+  ],
+  "features": {
+    "system_prompt_supported": true,
+    "temperature_supported": false
+  },
+  "limits": {
+    "maxTotalTokens": 100000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.0000011",
+    "completion": "0.0000044"
+  },
+  "baseUrl": "http://dial-model-provider/compat/openai",
+  "overrideName": "o3-mini",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    },
+    "openaiResponses": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

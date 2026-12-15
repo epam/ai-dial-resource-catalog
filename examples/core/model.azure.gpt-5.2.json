@@ -1,0 +1,50 @@
+{
+  "type": "chat",
+  "displayName": "GPT-5.2",
+  "displayVersion": "2025-12-11",
+  "author": "OpenAI",
+  "provider": "azure",
+  "endOfService": "2027-06-08",
+  "updatedAt": 1754006400000,
+  "iconUrl": "gpt3.svg",
+  "description": "GPT‑5.2 is ideal for tasks that require long-form reasoning and synthesis, such as analyzing complex documents or generating detailed reports, and for interactive workflows like spreadsheet editing, structured content creation, and coding assistance. It also excels in customizable communication, enabling tailored responses for support, education, and executive summaries across diverse domains. GPT-5.2 is engineered for enterprise agent scenarios—delivering structured, auditable outputs, reliable tool use, and governed integrations. Unlike general-purpose models, GPT-5.2 is optimized for long-running, complex professional tasks and operational observability, making it the strategic choice for business-critical workflows.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Image Recognition",
+    "OCR Extraction"
+  ],
+  "inputAttachmentTypes": [
+    "image/*",
+    "text/plain",
+    "text/markdown",
+    "application/pdf"
+  ],
+  "features": {
+    "auto_caching_supported": true,
+    "temperature_supported": false,
+    "tools_supported": true
+  },
+  "limits": {
+    "maxPromptTokens": 272000,
+    "maxCompletionTokens": 128000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.00000175",
+    "completion": "0.000014",
+    "cacheRead": "0.000000175"
+  },
+  "baseUrl": "http://dial-model-provider/compat/openai",
+  "overrideName": "gpt-5.2",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    },
+    "openaiResponses": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

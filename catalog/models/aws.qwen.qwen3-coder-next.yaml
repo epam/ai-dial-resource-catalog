@@ -1,0 +1,45 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.qwen.qwen3-coder-next
+labels:
+  adapter: bedrock
+  capability: text
+  modality: text
+  status: ga
+  compatible_model_id: "amazon.nova-pro-v1:0"  # tracked: https://github.com/epam/ai-dial-adapter-bedrock/issues/552
+metadata:
+  path: aws.qwen.qwen3-coder-next
+spec:
+  type: chat
+  displayName: Qwen3 Coder Next
+  displayVersion: v1
+  author: Qwen
+  provider: aws
+  description: "Qwen3 Coder Next is Qwen's coding model with improved code generation, debugging, and software engineering capabilities."
+  descriptionKeywords:
+    - Text Generation
+    - Functions
+  features:
+    tools_supported: true
+  defaults:
+    max_tokens: 16000
+  limits:
+    maxTotalTokens: 256000
+    maxCompletionTokens: 16000
+  pricing:
+    unit: token
+    prompt: "0.0000005"
+    completion: "0.0000012"
+
+  baseUrl: http://dial-model-provider/compat/bedrock # placeholder, set per environment
+  overrideName: qwen.qwen3-coder-next
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams:
+    - extraData:
+        compatible_model_id: amazon.nova-pro-v1:0
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

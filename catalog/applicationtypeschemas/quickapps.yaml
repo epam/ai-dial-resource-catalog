@@ -1,0 +1,42 @@
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: ApplicationTypeSchema
+name: quickapps
+metadata:
+  path: quickapps
+labels:
+  editorUrl: https://quickapp.dialx.ai
+  backendUrl: http://quickapps-backend
+spec:
+  $schema: https://dial.epam.com/application_type_schemas/schema#
+  $id: "https://mydial.epam.com/custom_application_schemas/quickapps"
+  dial:applicationTypeDisplayName: Quick App
+  dial:appendApplicationPropertiesHeader: false
+  dial:applicationTypeAssistantAttachmentsInRequestSupported: true
+  dial:applicationTypeEditorUrl: "@{labels.editorUrl}"
+  dial:applicationTypeCompletionEndpoint: "@{labels.backendUrl}/openai/deployments/quick_apps2/chat/completions"
+  dial:applicationTypeConfigurationEndpoint: "@{labels.backendUrl}/openai/deployments/quick_apps2/configuration"
+  dial:applicationTypeSchemaEndpoint: "@{labels.backendUrl}/v1/configuration-support/application-schema"
+  dial:applicationTypeRoutes:
+    configuration_support_read:
+      dial:paths:
+        - /v1/configuration-support(/[^/]+)*$
+      dial:methods:
+        - GET
+      dial:rewritePath: true
+      dial:permissions:
+        - WRITE
+      dial:upstreams:
+        - dial:endpoint: "@{labels.backendUrl}"
+    configuration_support_skill_validate:
+      dial:paths:
+        - /v1/configuration-support/skills/validate$
+      dial:methods:
+        - POST
+      dial:rewritePath: true
+      dial:permissions:
+        - WRITE
+      dial:upstreams:
+        - dial:endpoint: "@{labels.backendUrl}"
+      dial:attachmentPaths:
+        dial:requestBody:
+          - "@.url"

@@ -1,0 +1,123 @@
+# Dev environment: the workspace plus a disposable DIAL Core (+ Valkey) to test the catalog against.
+# Shared by every devcontainer config (default, podman/, ci/); engine- and CI-specific settings live
+# in the override file next to each config.
+#
+# Credentials for Valkey and Core's encryption are random: the one-shot secrets-init service writes
+# them once into the `secrets` volume; Valkey and Core read them at startup. Nothing runs on the host.
+#
+# Inside the compose network Core is http://core:8080; nothing is published to the host.
+# Core starts empty every run (it wipes its data and logs on start). They live in the named volumes
+# core-data and core-logs, never on the host; the workspace mounts them read-only at
+# /var/dial-core/{data,logs} so you and agents can read them. Re-apply the catalog after a restart.
+name: ai-dial-resource-catalog
+services:
+  workspace:
+    build:
+      context: .
+      target: dev
+    command: sleep infinity
+    # Core runs as `appuser` (gid 1001 in the image) and its storage layer (jclouds) writes data files
+    # 640 and the top directory 751 whatever the umask, so `node` can read /var/dial-core/data only as
+    # a member of that group. Logs are 644 and need no group. Re-check the gid when the Core image changes.
+    group_add:
+      - "1001"
+    environment:
+      # The disposable Core. The demo key is public (it is in dial-core/core/config.json).
+      CORE_URL: ${CORE_URL:-http://core:8080}
+      CORE_API_KEY: ${CORE_API_KEY:-df54b7f3-12ff-4749-9ec9-e001e9d12650}
+      TF_VAR_aidial_base_url: ${CORE_URL:-http://core:8080}
+      TF_VAR_aidial_api_key: ${CORE_API_KEY:-df54b7f3-12ff-4749-9ec9-e001e9d12650}
+      TF_VAR_aidial_role_bucket: platform
+    # Developer secrets; optional, absent in CI. See ../.env.example.
+    env_file:
+      - path: ${HOME}/devcontainer.env
+        required: false
+    volumes:
+      - ..:/workspaces/ai-dial-resource-catalog:cached
+      - home:/home/node
+      - core-data:/var/dial-core/data:ro
+      - core-logs:/var/dial-core/logs:ro
+    depends_on:
+      core:
+        condition: service_started
+
+  # One-shot: creates the random credentials once and keeps them in the `secrets` volume.
+  secrets-init:
+    image: valkey/valkey:9
+    user: "0"
+    entrypoint:
+      - sh
+      - -c
+      - |
+        umask 022
+        for name in valkey core-secret core-key; do
+          [ -s /secrets/$$name ] || tr -dc 'A-Za-z0-9' </dev/urandom | head -c 24 > /secrets/$$name
+        done
+    volumes:
+      - secrets:/secrets
+
+  valkey:
+    image: valkey/valkey:9
+    healthcheck:
+      test: ["CMD-SHELL", 'valkey-cli -a "$$(cat /secrets/valkey)" ping']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    entrypoint:
+      - sh
+      - -c
+      - exec valkey-server --stop-writes-on-bgsave-error no --protected-mode no --cluster-enabled no --requirepass "$$(cat /secrets/valkey)" --replica-read-only no
+    depends_on:
+      secrets-init:
+        condition: service_completed_successfully
+    volumes:
+      - secrets:/secrets:ro
+
+  core:
+    image: epam/ai-dial-core:0.51.2
+    # Starts empty every run: the data and logs are wiped here, so state never outlives the stack.
+    # umask 022 makes the logs Core writes readable by `node` in the workspace; the data files ignore
+    # the umask and are read through the workspace's `group_add`. The dotted setting names cannot be
+    # exported by a shell, so `env` sets the secret ones. Everything Core prints is also copied to
+    # /app/log/core.log (gflog's file appender only gets the request log), which is
+    # /var/dial-core/logs/core.log in the workspace.
+    entrypoint:
+      - sh
+      - -c
+      - |
+        umask 022
+        find /app/data /app/log -mindepth 1 -delete
+        exec env "aidial.encryption.secret=$$(cat /secrets/core-secret)" "aidial.encryption.key=$$(cat /secrets/core-key)" "aidial.redis.singleServerConfig.password=$$(cat /secrets/valkey)" docker-entrypoint.sh 2>&1 | tee /app/log/core.log
+    # Root only for this entrypoint, which wipes the volumes (fresh and root-owned); docker-entrypoint.sh
+    # then drops to `appuser`, so Core itself does not run as root. This Core is disposable.
+    user: "0"
+    # The pipe keeps sh as PID 1, which ignores SIGTERM, so do not wait the default 10 seconds.
+    stop_grace_period: 2s
+    environment:
+      AIDIAL_SETTINGS: /opt/settings/settings.json
+      JAVA_OPTS: -Dgflog.config=/opt/settings/gflog.xml
+      LOG_DIR: /app/log
+      STORAGE_DIR: /app/data
+      aidial.config.files: '["/opt/config/config.json"]'
+      aidial.storage.overrides: '{ "jclouds.filesystem.basedir": "data" }'
+      aidial.redis.singleServerConfig.address: redis://valkey:6379
+      aidial.storage.provider: filesystem
+      aidial.storage.prefix: core
+      aidial.storage.bucket: dial
+      aidial.storage.createBucket: "true"
+      AIDIAL_LOG_LEVEL: DEBUG
+    depends_on:
+      valkey:
+        condition: service_healthy
+    volumes:
+      - secrets:/secrets:ro
+      - ./dial-core/settings:/opt/settings:ro
+      - ./dial-core/core:/opt/config:ro
+      - core-logs:/app/log
+      - core-data:/app/data
+
+volumes:
+  home:
+  secrets:
+  core-data:
+  core-logs:

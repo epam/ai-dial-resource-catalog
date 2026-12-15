@@ -1,0 +1,29 @@
+{
+  "type": "embedding",
+  "displayName": "Titan Multimodal Embeddings G1",
+  "displayVersion": "v1",
+  "author": "Amazon",
+  "provider": "aws",
+  "descriptionKeywords": [],
+  "features": {
+    "system_prompt_supported": true,
+    "temperature_supported": false
+  },
+  "limits": {
+    "maxPromptTokens": 128
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.0000008"
+  },
+  "baseUrl": "http://dial-model-provider/compat/bedrock",
+  "overrideName": "amazon.titan-embed-image-v1",
+  "interfaces": {
+    "openaiEmbeddings": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

@@ -1,0 +1,17 @@
+// Minimal, headless: no extensions, mounts or post-create. Variables come from the workflow step env.
+{
+  "name": "ai-dial-resource-catalog (ci)",
+  "dockerComposeFile": [
+    "../docker-compose.yml",
+    "docker-compose.yml"
+  ],
+  "service": "workspace",
+  "runServices": [
+    "workspace",
+    "core",
+    "valkey"
+  ],
+  "workspaceFolder": "/workspaces/ai-dial-resource-catalog",
+  "shutdownAction": "stopCompose",
+  "remoteUser": "node"
+}

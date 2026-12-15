@@ -1,0 +1,63 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: gcp.claude-sonnet-5-5@default
+labels:
+  adapter: vertex
+  capability: coding
+  modality: text-image
+  status: ga
+metadata:
+  path: gcp.claude-sonnet-5-5@default
+spec:
+  type: chat
+  displayName: Claude Sonnet 5.5
+  author: Anthropic
+  provider: gcp
+  updatedAt: 1780272000000
+  iconUrl: anthropic.svg
+  description: "Claude Sonnet 5.5 is a smarter, more efficient Sonnet. It's a clear leap forward from Sonnet 5 on coding and knowledge work, at a much lower cost per task."
+  descriptionKeywords:
+    - Text Generation
+    - Image Recognition
+    - Functions
+  inputAttachmentTypes:
+    - text/*
+    - image/*
+    - application/pdf
+  features:
+    temperature_supported: false
+    tools_supported: true
+    auto_caching_supported: true
+  defaults:
+    max_tokens: 128000
+  limits:
+    maxTotalTokens: 1000000
+    maxPromptTokens: 1000000
+    maxCompletionTokens: 128000
+  pricing:
+    unit: token
+    prompt: "0.000002"
+    completion: "0.00001"
+    cacheRead: "0.0000001"
+    cacheWrite:
+      test:
+        field: ttl
+        operator: ==
+        value: 1h
+      ifTrue: "0.000004"
+      ifFalse: "0.0000025"
+
+  baseUrl: http://dial-model-provider/compat/vertexai # placeholder, set per environment
+  overrideName: claude-sonnet-5-5@default
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+    anthropicMessages:
+      mode: passthrough
+  upstreams:
+    - extraData:
+        region: global
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

@@ -1,0 +1,33 @@
+{
+  "type": "embedding",
+  "displayName": "multimodalembedding",
+  "displayVersion": "001",
+  "author": "Google",
+  "provider": "gcp",
+  "endOfService": "2027-04-01",
+  "iconUrl": "Gemini.svg",
+  "descriptionKeywords": [
+    "Embedding"
+  ],
+  "features": {
+    "system_prompt_supported": true,
+    "temperature_supported": true
+  },
+  "limits": {
+    "maxPromptTokens": 2048
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.0000002"
+  },
+  "baseUrl": "http://dial-model-provider/compat/vertexai",
+  "overrideName": "multimodalembedding@001",
+  "interfaces": {
+    "openaiEmbeddings": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

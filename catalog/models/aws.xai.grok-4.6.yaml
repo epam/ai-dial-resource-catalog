@@ -1,0 +1,51 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.xai.grok-4.6
+labels:
+  adapter: bedrock
+  capability: text
+  modality: text-image
+  status: ga
+  compatible_model_id: "amazon.nova-pro-v1:0"  # tracked: https://github.com/epam/ai-dial-adapter-bedrock/issues/552
+metadata:
+  path: aws.xai.grok-4.6
+spec:
+  type: chat
+  displayName: Grok 4.6
+  displayVersion: v1
+  author: xAI
+  provider: aws
+  iconUrl: grok.svg
+  description: Grok 4.6 is xAI's frontier model built for coding, agentic tasks, and knowledge work. It builds on previous generations of Grok with a particular focus on long-running agents and more ambitious interactive work. It offers 500K context window and configurable reasoning efforts (low, medium, high, xhigh).
+  descriptionKeywords:
+    - Text Generation
+    - Image Recognition
+    - Reasoning
+    - Functions
+  features:
+    tools_supported: true
+    system_prompt_supported: true
+    temperature_supported: false
+    cache_supported: true
+  defaults:
+    max_tokens: 32000
+  limits:
+    maxTotalTokens: 500000
+  pricing:
+    unit: token
+    prompt: "0.000002"
+    completion: "0.000006"
+    cacheRead: "0.0000005"
+
+  baseUrl: http://dial-model-provider/compat/bedrock # placeholder, set per environment
+  overrideName: global.xai.grok-4.6
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams:
+    - extraData:
+        compatible_model_id: amazon.nova-pro-v1:0
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

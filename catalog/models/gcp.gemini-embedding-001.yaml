@@ -1,0 +1,39 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: gcp.gemini-embedding-001
+labels:
+  adapter: vertex
+  capability: embedding
+  modality: text
+  status: ga
+metadata:
+  path: gcp.gemini-embedding-001
+spec:
+  type: embedding
+  displayName: Gemini Embedding 001
+  author: Google
+  provider: gcp
+  iconUrl: Gemini.svg
+  descriptionKeywords:
+    - Embedding
+  features:
+    system_prompt_supported: false
+    temperature_supported: false
+  limits:
+    maxPromptTokens: 8192
+  pricing:
+    unit: token
+    prompt: "0.00000015"
+
+  baseUrl: http://dial-model-provider/compat/vertexai # placeholder, set per environment
+  overrideName: gemini-embedding-001
+  interfaces:
+    openaiEmbeddings:
+      mode: passthrough
+  upstreams:
+    - extraData:
+        region: global
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

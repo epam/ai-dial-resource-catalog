@@ -1,0 +1,77 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.openai.gpt-6.1-sol
+labels:
+  adapter: openai
+  capability: coding
+  modality: text-image
+  status: ga
+metadata:
+  path: aws.openai.gpt-6.1-sol
+spec:
+  type: chat
+  displayName: GPT-6.1 Sol
+  displayVersion: v1
+  author: OpenAI
+  provider: aws
+  updatedAt: 1777507200000
+  iconUrl: gpt3.svg
+  description: "OpenAI GPT-6.1 Sol brings advanced capabilities to workloads where both performance and cost matter. GPT-6.1 Sol helps agents investigate codebases and iterate on solutions. Agents can also use it to understand complex documents and complete business and computer use workflows across multiple steps."
+  descriptionKeywords:
+    - Text Generation
+    - Reasoning
+    - Image Recognition
+    - Functions
+  inputAttachmentTypes:
+    - image/*
+  features:
+    auto_caching_supported: true
+    temperature_supported: false
+    tools_supported: true
+  defaults:
+    max_completion_tokens: 16000
+  limits:
+    maxTotalTokens: 1000000
+    maxCompletionTokens: 131072
+  pricing:
+    unit: token
+    prompt:
+      test:
+        field: promptTokens
+        operator: ">"
+        value: 272000
+      ifTrue: "0.000004"
+      ifFalse: "0.000002"
+    completion:
+      test:
+        field: promptTokens
+        operator: ">"
+        value: 272000
+      ifTrue: "0.000015"
+      ifFalse: "0.00001"
+    cacheRead:
+      test:
+        field: promptTokens
+        operator: ">"
+        value: 272000
+      ifTrue: "0.0000002"
+      ifFalse: "0.0000001"
+    cacheWrite:
+      test:
+        field: promptTokens
+        operator: ">"
+        value: 272000
+      ifTrue: "0.000005"
+      ifFalse: "0.0000025"
+
+  baseUrl: http://dial-model-provider/compat/openai # placeholder, set per environment
+  overrideName: global.openai.gpt-6.1-sol
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+  upstreams:
+    - endpoint: https://bedrock-runtime.us-east-1.amazonaws.com/openai/v1/chat/completions
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

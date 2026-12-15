@@ -1,0 +1,45 @@
+{
+  "type": "chat",
+  "displayName": "GPT-5.1 Codex",
+  "displayVersion": "2025-11-13",
+  "author": "OpenAI",
+  "provider": "azure",
+  "endOfService": "2027-05-15",
+  "updatedAt": 1727654400000,
+  "iconUrl": "gpt3.svg",
+  "description": "GPT-5.1-Codex is a version of GPT-5 optimized for agentic coding tasks in Codex or similar environments. It's available in the Responses API only and the underlying model snapshot will be regularly updated. If you want to learn more about prompting GPT-5-Codex, refer to our dedicated guide",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Image Recognition"
+  ],
+  "features": {
+    "auto_caching_supported": true,
+    "temperature_supported": false,
+    "tools_supported": true
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.00000125",
+    "completion": "0.00001",
+    "cacheRead": "0.000000125"
+  },
+  "inputAttachmentTypes": [
+    "image/*",
+    "text/plain",
+    "text/markdown",
+    "application/pdf"
+  ],
+  "baseUrl": "http://dial-model-provider/compat/openai",
+  "overrideName": "gpt-5.1-codex",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    },
+    "openaiResponses": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

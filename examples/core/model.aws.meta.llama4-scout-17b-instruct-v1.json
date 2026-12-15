@@ -1,0 +1,37 @@
+{
+  "type": "chat",
+  "displayName": "Llama 4 Scout 17B Instruct",
+  "displayVersion": "v1.0",
+  "author": "Meta",
+  "provider": "aws",
+  "deprecationDate": "2026-09-30",
+  "endOfService": "2027-03-30",
+  "updatedAt": 1722470400000,
+  "iconUrl": "llama.svg",
+  "description": "Llama 4 Scout, is a general purpose model with 17 billion active parameters, 16 experts, and 109 billion total parameters that delivers state-of-the-art performance for its class. Scout dramatically increases the supported context length from 128K in Llama 3 to an industry leading 10 million tokens. This opens up a world of possibilities, including multi-document summarization, parsing extensive user activity for personalized tasks, and reasoning over vast codebases.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Image Recognition"
+  ],
+  "features": {
+    "tools_supported": true
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.00000017",
+    "completion": "0.00000066"
+  },
+  "inputAttachmentTypes": [
+    "image/*"
+  ],
+  "baseUrl": "http://dial-model-provider/compat/bedrock",
+  "overrideName": "us.meta.llama4-scout-17b-instruct-v1:0",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

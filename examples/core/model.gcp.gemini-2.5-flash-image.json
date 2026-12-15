@@ -1,0 +1,48 @@
+{
+  "type": "chat",
+  "displayName": "Gemini 2.5 Flash Image (Nano Banana)",
+  "author": "Google",
+  "provider": "gcp",
+  "endOfService": "2027-03-15",
+  "updatedAt": 1748736000000,
+  "iconUrl": "Gemini.svg",
+  "description": "Gemini 2.5 Flash Image is optimized for image understanding and generation and offers a balance of price and performance. Gemini 2.5 Flash Image uses the speed and cost-effectiveness of Gemini 2.5 Flash to provide fast and efficient image generation and editing capabilities.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Image Generation"
+  ],
+  "inputAttachmentTypes": [
+    "image/png",
+    "image/jpeg",
+    "image/webp",
+    "image/heic"
+  ],
+  "features": {
+    "tools_supported": true
+  },
+  "limits": {
+    "maxTotalTokens": 32768,
+    "maxCompletionTokens": 32768
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.0000003",
+    "completion": "0.00003"
+  },
+  "baseUrl": "http://dial-model-provider/compat/vertexai",
+  "overrideName": "gemini-2.5-flash-image",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [
+    {
+      "extraData": {
+        "region": "global"
+      }
+    }
+  ],
+  "defaultHeaders": {},
+  "interceptors": []
+}

@@ -1,0 +1,33 @@
+name: 🐞 Bug report
+description: A wrong or missing value in a resource definition, or a problem with the tooling
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue to improve DIAL.
+        Please fill in as much of the following form as you're able.
+  - type: input
+    attributes:
+      label: Resource or tool
+      description: Resource name (the file name under catalog/) or script
+      placeholder: azure.gpt-5.5 / scripts/validate.py
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Catalog version
+      description: Tag or commit of this repository
+      placeholder: v1.2.3
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What is wrong?
+      description: For a wrong value, include the field, what the catalog says, and a link to the official page that says otherwise.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Additional information
+      description: Tell us anything else you think we should know.

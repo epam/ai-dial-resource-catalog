@@ -1,0 +1,20 @@
+# CI: the minimal `base` image, nothing published, no host mounts.
+# Optional: to run Claude Code in this container, export DIAL_CORE_URL, DIAL_CORE_KEY and
+# DIAL_MODEL_OPUS / _SONNET / _HAIKU (exact DIAL deployment IDs) before starting it; Claude Code then
+# reaches DIAL through its /anthropic endpoint (DIAL Core 0.46+):
+# https://docs.dialx.ai/connecting-to-dial/agentic-tools/claude-code
+# Every variable may be unset (the workflow sets none): the container still starts and the
+# catalog checks run; only Claude Code is unconfigured. Local containers use the Claude
+# subscription and must not see these variables.
+services:
+  workspace:
+    build:
+      target: base
+    environment:
+      ANTHROPIC_BASE_URL: ${DIAL_CORE_URL:+${DIAL_CORE_URL}/anthropic}
+      ANTHROPIC_API_KEY: ${DIAL_CORE_KEY:-}
+      # Must stay empty: a token adds an Authorization header that DIAL reads instead of the key.
+      ANTHROPIC_AUTH_TOKEN: ""
+      ANTHROPIC_DEFAULT_OPUS_MODEL: ${DIAL_MODEL_OPUS:-}
+      ANTHROPIC_DEFAULT_SONNET_MODEL: ${DIAL_MODEL_SONNET:-}
+      ANTHROPIC_DEFAULT_HAIKU_MODEL: ${DIAL_MODEL_HAIKU:-}

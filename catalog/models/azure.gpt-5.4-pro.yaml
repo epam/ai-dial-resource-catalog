@@ -1,0 +1,62 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: azure.gpt-5.4-pro
+labels:
+  adapter: openai
+  capability: coding
+  modality: text-image
+  status: ga
+metadata:
+  path: azure.gpt-5.4-pro
+spec:
+  type: chat
+  displayName: GPT-5.4 Pro
+  displayVersion: "2026-03-05"
+  author: OpenAI
+  provider: azure
+  endOfService: "2027-09-07"
+  updatedAt: 1754006400000
+  iconUrl: gpt3.svg
+  description: "GPT-5.4 Pro is the highest-compute variant of GPT-5.4, designed for the hardest reasoning, analysis and coding problems. It is available in the Responses API, accepts text and image input, and supports reasoning, functions and tools over a 1M-token context window."
+  descriptionKeywords:
+    - Text Generation
+    - Image Recognition
+    - OCR Extraction
+  inputAttachmentTypes:
+    - application/pdf
+    - image/*
+  features:
+    temperature_supported: false
+    tools_supported: true
+  limits:
+    maxPromptTokens: 922000
+    maxCompletionTokens: 128000
+  pricing:
+    unit: token
+    prompt:
+      test:
+        field: promptTokens
+        operator: ">"
+        value: 272000
+      ifTrue: "0.00006"
+      ifFalse: "0.00003"
+    completion:
+      test:
+        field: promptTokens
+        operator: ">"
+        value: 272000
+      ifTrue: "0.00027"
+      ifFalse: "0.00018"
+
+  baseUrl: http://dial-model-provider/compat/openai # placeholder, set per environment
+  overrideName: gpt-5.4-pro
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+    openaiResponses:
+      mode: passthrough
+  upstreams: []
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []
