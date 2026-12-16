@@ -41,7 +41,7 @@ Actions are pinned by commit SHA.
 
 ## Releasing
 
-1. Validate and regenerate `examples/`, as above; merge to `main`.
+1. Validate and regenerate `examples/`, as above; merge to `development`.
 2. Tag: `git tag -a vX.Y.Z -m "Release vX.Y.Z"`.
-3. Push: `git push origin main --tags`.
+3. Push: `git push origin development --tags`.
 4. Consumers bump `catalog.ref` (see the [README](../README.md#consumer-integration)).
