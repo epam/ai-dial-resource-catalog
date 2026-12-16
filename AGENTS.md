@@ -6,7 +6,7 @@ Guidance for AI coding agents working in this repository. Humans: see [README.md
 
 Source-of-truth catalog of DIAL resource definitions (YAML): models, applications, toolsets and application type schemas. It deploys nothing.
 Consumer repos point `ai-dial-catalog-resolver` (0.1+) at it by git ref (`catalog.location`, `ref`, `path: catalog/`) and layer their own
-overrides on top. Output is Terraform or DIAL Core JSON. Default branch: `main`.
+overrides on top. Output is Terraform or DIAL Core JSON. Default branch: `development`.
 
 ## Documentation
 

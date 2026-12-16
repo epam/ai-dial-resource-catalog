@@ -18,7 +18,7 @@ Without it you need Python 3.14+ and the resolver on `PATH` (`pip install "git+h
 
 ## Making a change
 
-1. Branch from `main`.
+1. Branch from `development`.
 2. Add or edit files under `catalog/`. Start from the closest sibling file and keep its key order and quoting. The conventions (naming, labels, `spec` order, interfaces, pricing, upstreams) are in [docs/model-format.md](docs/model-format.md); the other kinds are in [docs/resource-kinds.md](docs/resource-kinds.md).
 3. Validate:
    ```bash
