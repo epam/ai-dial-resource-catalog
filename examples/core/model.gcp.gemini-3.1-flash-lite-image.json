@@ -1,0 +1,50 @@
+{
+  "type": "chat",
+  "displayName": "Gemini 3.1 Flash-Lite Image (Nano Banana 2 Lite)",
+  "author": "Google",
+  "provider": "gcp",
+  "iconUrl": "Gemini.svg",
+  "description": "Gemini 3.1 Flash-Lite Image (Nano Banana 2 Lite) is our fastest image generation model enabling rapid creation and iteration.",
+  "descriptionKeywords": [
+    "Text Generation",
+    "Image Generation",
+    "Image Editing"
+  ],
+  "inputAttachmentTypes": [
+    "image/png",
+    "image/jpeg",
+    "image/webp",
+    "image/heic",
+    "image/heif"
+  ],
+  "features": {
+    "auto_caching_supported": true
+  },
+  "limits": {
+    "maxPromptTokens": 65536,
+    "maxCompletionTokens": 4096
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.00000025",
+    "completion": "0.00003",
+    "cacheRead": "0.000000025"
+  },
+  "baseUrl": "http://dial-model-provider/compat/vertexai",
+  "overrideName": "gemini-3.1-flash-lite-image",
+  "interfaces": {
+    "openaiChatCompletions": {
+      "mode": "passthrough"
+    }
+  },
+  "upstreams": [
+    {
+      "extraData": {
+        "region": "global",
+        "compatible_model_id": "gemini-3.1-flash-image-preview"
+      }
+    }
+  ],
+  "defaultHeaders": {},
+  "interceptors": []
+}
