@@ -58,6 +58,7 @@ resource "aidial_model" "gcp_claude_opus_4_6_default" {
   }
   upstreams = [
     {
+      id = "gcp.claude-opus-4-6@default"
       extra_data = {
         region = "global"
       }

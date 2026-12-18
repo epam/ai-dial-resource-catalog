@@ -58,6 +58,7 @@
   },
   "upstreams": [
     {
+      "id": "gcp.claude-sonnet-5@default",
       "extraData": {
         "region": "global"
       }

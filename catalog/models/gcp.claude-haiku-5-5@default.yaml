@@ -86,7 +86,8 @@ spec:
     anthropicMessages:
       mode: passthrough
   upstreams:
-    - extraData:
+    - id: gcp.claude-haiku-5-5@default
+      extraData:
         region: global
   # userRoles: []
   defaultHeaders: {}
