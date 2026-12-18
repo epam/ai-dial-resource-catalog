@@ -42,6 +42,8 @@ Every `gcp.*` model carries its endpoint location and adapter compatibility in `
         compatible_model_id: gemini-3.5-flash   # only when the adapter does not list the model natively
 ```
 
+Every `gcp.claude-*` model (any model with `interfaces.anthropicMessages`) also sets `id: <model name>` as the first key of the upstream (`- id: gcp.claude-opus-5@default`). Core refuses `/anthropic/v1/messages` (and Responses) with `503 Upstream is missing required id` when the chosen upstream has no non-blank `id`. The value is a free-form label used in analytics (`upstream_id`); the catalog convention is the model's `name`.
+
 Do not set `endpoint` inside the upstream. Edit only this block when fixing a 404 or an endpoint-location error.
 
 1. Take the upstream ID from `spec.overrideName`.

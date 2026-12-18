@@ -64,6 +64,7 @@ resource "aidial_model" "gcp_claude_fable_5_1_default" {
   }
   upstreams = [
     {
+      id = "gcp.claude-fable-5-1@default"
       extra_data = {
         region              = "global"
         compatible_model_id = "claude-opus-5-5@default"

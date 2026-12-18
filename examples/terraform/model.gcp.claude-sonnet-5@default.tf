@@ -66,6 +66,7 @@ resource "aidial_model" "gcp_claude_sonnet_5_default" {
   }
   upstreams = [
     {
+      id = "gcp.claude-sonnet-5@default"
       extra_data = {
         region = "global"
       }
