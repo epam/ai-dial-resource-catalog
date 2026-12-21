@@ -98,6 +98,7 @@ resource "aidial_model" "gcp_claude_haiku_5_5_default" {
   }
   upstreams = [
     {
+      id = "gcp.claude-haiku-5-5@default"
       extra_data = {
         region = "global"
       }

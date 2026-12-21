@@ -56,6 +56,7 @@
   },
   "upstreams": [
     {
+      "id": "gcp.claude-opus-5-5@default",
       "extraData": {
         "region": "global"
       }
