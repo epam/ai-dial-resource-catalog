@@ -58,7 +58,8 @@ spec:
     anthropicMessages:
       mode: passthrough
   upstreams:
-    - extraData:
+    - id: gcp.claude-sonnet-5@default
+      extraData:
         region: global
   # userRoles: []
   defaultHeaders: {}
