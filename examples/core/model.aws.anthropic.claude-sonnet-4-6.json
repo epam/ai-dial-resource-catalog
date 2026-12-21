@@ -51,6 +51,9 @@
   "interfaces": {
     "openaiChatCompletions": {
       "mode": "passthrough"
+    },
+    "anthropicMessages": {
+      "mode": "passthrough"
     }
   },
   "upstreams": [],
