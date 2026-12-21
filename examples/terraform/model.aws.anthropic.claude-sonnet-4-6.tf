@@ -60,6 +60,9 @@ resource "aidial_model" "aws_anthropic_claude_sonnet_4_6" {
     openaiChatCompletions = {
       mode = "passthrough"
     }
+    anthropicMessages = {
+      mode = "passthrough"
+    }
   }
   upstreams       = []
   default_headers = {}
