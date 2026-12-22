@@ -1,0 +1,43 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: gcp.gemini-decision-2
+labels:
+  adapter: vertex
+  capability: text
+  modality: text-image
+  status: ga
+metadata:
+  path: gcp.gemini-decision-2
+spec:
+  type: chat
+  displayName: Gemini Decision 2
+  displayVersion: Preview
+  author: Google
+  provider: gcp
+  iconUrl: Gemini.svg
+  description: "A specialized Gemini model available through the Decisions API. It evaluates 1 to 1,000 yes-or-no, multiple-choice, and rubric-scored questions against shared input (text, image, audio, video, or PDF) in a single prefill pass, and returns calibrated probabilities with zero generated output tokens."
+  descriptionKeywords:
+    - Image Recognition
+    - Video Recognition
+    - Audio Recognition
+  inputAttachmentTypes:
+    - "*/*"
+  limits:
+    maxPromptTokens: 262144
+  pricing:
+    unit: token
+    prompt: "0.0000001"
+    completion: "0"
+
+  overrideName: gemini-decision-2
+  interfaces:
+    geminiDecisions:
+      baseUrl: dial-plugin://model-provider-vertexai
+  upstreams:
+    - id: gcp.gemini-decision-2
+      extraData:
+        region: global
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []

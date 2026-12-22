@@ -33,7 +33,7 @@ None. `upstreams: []`.
 
 ## Interfaces
 
-Only `openaiChatCompletions` (`{mode: passthrough}`), for every `dial.*` model. Do not copy `openaiResponses` or `anthropicMessages` from the matching `azure.*` file: the DIAL gateway twin supports Chat Completions only (`dial.gpt-5.5-*` omit it). This is the one place where a `dial.*` file differs from its azure twin beyond `name`, `metadata.path` and `labels.adapter`. Revisit only with official evidence that the gateway serves Responses.
+Only `openaiChatCompletions` (`{mode: passthrough}`), for every `dial.*` model. Do not copy `openaiResponses`, `anthropicMessages` or a plugin interface (`openaiDecisions`, from `azure.gpt-6-luna`) from the matching `azure.*` file: the DIAL gateway twin supports Chat Completions only (`dial.gpt-5.5-*` omit it). This is the one place where a `dial.*` file differs from its azure twin beyond `name`, `metadata.path` and `labels.adapter`. Revisit only with official evidence that the gateway serves Responses.
 
 ## Variants
 

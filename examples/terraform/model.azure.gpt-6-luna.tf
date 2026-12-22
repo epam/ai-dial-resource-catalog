@@ -79,6 +79,12 @@ resource "aidial_model" "azure_gpt_6_luna" {
     openaiResponses = {
       mode = "passthrough"
     }
+    openaiDecisions = {
+      base_url = "dial-plugin://model-provider-openai"
+      features = {
+        autoCachingSupported = true
+      }
+    }
   }
   upstreams       = []
   default_headers = {}

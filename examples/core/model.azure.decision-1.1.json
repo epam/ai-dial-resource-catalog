@@ -1,0 +1,30 @@
+{
+  "type": "chat",
+  "displayName": "Microsoft-Decision-1.1",
+  "author": "Microsoft",
+  "provider": "azure",
+  "description": "Microsoft-Decision-1.1 is a decision model for classification, routing, ranking, grading, and binary decisions. Unlike a generative LLM, it doesn't generate a free-form response or written rationale: it makes a focused judgment about text, JSON, or images and returns a typed, numerical decision (a probability, a selected option, or an ordered score).",
+  "descriptionKeywords": [
+    "Image Recognition"
+  ],
+  "inputAttachmentTypes": [
+    "image/*"
+  ],
+  "limits": {
+    "maxPromptTokens": 32000
+  },
+  "pricing": {
+    "unit": "token",
+    "prompt": "0.000000042",
+    "completion": "0"
+  },
+  "overrideName": "decision-1.1",
+  "interfaces": {
+    "typesafeSystemOne": {
+      "baseUrl": "dial-plugin://model-provider-openai"
+    }
+  },
+  "upstreams": [],
+  "defaultHeaders": {},
+  "interceptors": []
+}

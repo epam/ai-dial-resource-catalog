@@ -46,7 +46,7 @@ role documents. Role names are tenant-specific, so role data does not belong in 
 ## Placeholders
 
 Every model carries a placeholder `baseUrl` (`http://dial-model-provider/compat/<adapter>` of the `ai-dial-model-provider` service, with `<adapter>` = `bedrock`, `openai`, `vertexai` or `dial` for `dial.*`), `interfaces` with `mode: passthrough` entries, `userRoles: []`,
-`defaultHeaders: {}`, `interceptors: []` and, for non-GCP models, mostly `upstreams: []`. Consumers
+`defaultHeaders: {}`, `interceptors: []` (a decision model served by the model-provider plugin has plugin interfaces instead and no `baseUrl`; see [model-format.md](model-format.md#plugin-interfaces)) and, for non-GCP models, mostly `upstreams: []`. Consumers
 replace `baseUrl` and fill the rest in per environment; `endpoint` and `responsesEndpoint` are not used. GCP models set `spec.upstreams[].extraData` (`region`; `compatible_model_id` only while the adapter does not list the model, mirrored by `labels.compatible_model_id`);
 see the Upstreams section of `.agents/skills/_providers/gcp.md`.
 
