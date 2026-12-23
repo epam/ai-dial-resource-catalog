@@ -1,0 +1,66 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.anthropic.claude-sonnet-5-6
+labels:
+  adapter: bedrock
+  capability: coding
+  modality: text-image
+  status: ga
+  compatible_model_id: "anthropic.claude-sonnet-5-5"
+metadata:
+  path: aws.anthropic.claude-sonnet-5-6
+spec:
+  type: chat
+  displayName: Claude Sonnet 5.6
+  displayVersion: v1
+  author: Anthropic
+  provider: aws
+  updatedAt: 1790812800000
+  iconUrl: anthropic.svg
+  description: "Claude Sonnet 5.6 is built for well-scoped coding, agent, and enterprise workloads. Typical uses include bug fixes, targeted code generation, data analysis, content creation, visual understanding, and agentic tool use. Adaptive thinking is always on, and you control its depth with effort."
+  descriptionKeywords:
+    - Text Generation
+    - Image Recognition
+    - Functions
+  inputAttachmentTypes:
+    - image/*
+    - text/plain
+    - text/markdown
+    - application/pdf
+  features:
+    cache_supported: true
+    temperature_supported: false
+    tools_supported: true
+    auto_caching_supported: true
+  defaults:
+    max_tokens: 32000
+  limits:
+    maxPromptTokens: 1000000
+    maxCompletionTokens: 128000
+  pricing:
+    unit: token
+    prompt: "0.000002"
+    completion: "0.00001"
+    cacheRead: "0.0000001"
+    cacheWrite:
+      test:
+        field: ttl
+        operator: ==
+        value: 1h
+      ifTrue: "0.000004"
+      ifFalse: "0.0000025"
+
+  baseUrl: http://dial-model-provider/compat/bedrock # placeholder, set per environment
+  overrideName: global.anthropic.claude-sonnet-5-6
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+    anthropicMessages:
+      mode: passthrough
+  upstreams:
+    - extraData:
+        compatible_model_id: anthropic.claude-sonnet-5-5
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []
