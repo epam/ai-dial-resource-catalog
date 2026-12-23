@@ -32,6 +32,15 @@ REQUIRED_SPEC = ("type", "displayName", "author", "provider", "overrideName")
 BASE_URL_COMMENT = "# placeholder, set per environment"
 KINDS_WITHOUT_SCHEMA = ("ApplicationTypeSchema",)
 
+# Interfaces served by the model-provider plugin (epam/ai-dial-model-provider-plugin) instead of an adapter
+# behind `baseUrl`: interface -> the `labels.adapter` whose plugin entry serves it. Such an interface is
+# `{baseUrl: dial-plugin://model-provider-<adapter>[, features: {...}]}` (camelCase like every catalog key; Core reads
+# `baseUrl` and `base_url` alike), never `mode`; `<adapter>` is the
+# last segment of the provider file's `baseUrl` (`openai`, `vertexai`), the entry name the plugin README uses.
+PLUGIN_INTERFACES = {"openaiDecisions": "openai", "typesafeSystemOne": "openai", "geminiDecisions": "vertex"}
+PLUGIN_URL_PREFIX = "dial-plugin://model-provider-"
+PLUGIN_FEATURES = {"openaiDecisions": ("autoCachingSupported",)}  # interface -> allowed boolean `features` keys
+
 
 # Document kind -> the resolver's `--print-schema` name. Kinds not listed have no public schema.
 SCHEMA_KINDS = {
@@ -152,13 +161,15 @@ def check_conventions(doc: dict, text: str, stem: str, provider: dict | None) ->
         if key in spec:
             out.append((key, f"spec.{key} is not used in the catalog; use baseUrl and interfaces"))
     interfaces = spec.get("interfaces") or {}
+    plugin = {name: cfg for name, cfg in interfaces.items() if name in PLUGIN_INTERFACES}
+    plugin_only = bool(interfaces) and len(plugin) == len(interfaces)  # e.g. a Decisions-only model: no chat completions
     wanted = "openaiEmbeddings" if spec.get("type") == "embedding" else "openaiChatCompletions"
-    if wanted not in interfaces:
-        out.append(("interfaces.required", f"interfaces must contain {wanted}"))
+    if wanted not in interfaces and not plugin_only:
+        out.append(("interfaces.required", f"interfaces must contain {wanted} (unless every interface is one of {', '.join(PLUGIN_INTERFACES)})"))
     if spec.get("type") == "embedding" and set(interfaces) - {"openaiEmbeddings"}:
         out.append(("interfaces.embedding", "embedding models take only openaiEmbeddings"))
     for name, cfg in interfaces.items():
-        if cfg != {"mode": "passthrough"}:
+        if name not in plugin and cfg != {"mode": "passthrough"}:
             out.append(("interfaces.mode", f"interfaces.{name} must be exactly {{mode: passthrough}}"))
     if provider is None:
         return out
@@ -168,10 +179,28 @@ def check_conventions(doc: dict, text: str, stem: str, provider: dict | None) ->
     adapter = allowed_urls.get(spec.get("baseUrl"), provider["adapter"])
     if (spec.get("provider"), labels.get("adapter")) != (provider["platform"], adapter):
         out.append(("pairing", f"spec.provider/labels.adapter should be {provider['platform']}/{adapter}"))
-    if spec.get("baseUrl") not in allowed_urls:
+    if plugin_only:
+        # every interface carries its own plugin `baseUrl`, so a model-level baseUrl has nothing to serve
+        if "baseUrl" in spec:
+            out.append(("baseUrl", "a model with only plugin interfaces has no baseUrl (each interface has its own baseUrl)"))
+    elif spec.get("baseUrl") not in allowed_urls:
         out.append(("baseUrl", f"baseUrl should be one of {list(allowed_urls)} (a placeholder)"))
     elif f"  baseUrl: {spec['baseUrl']} {BASE_URL_COMMENT}\n" not in text:
         out.append(("baseUrl.comment", f"baseUrl line must end with '{BASE_URL_COMMENT}'"))
+    plugin_url = PLUGIN_URL_PREFIX + provider["baseUrl"].rsplit("/", 1)[1]
+    for name, cfg in plugin.items():
+        cfg = cfg if isinstance(cfg, dict) else {}
+        if adapter != PLUGIN_INTERFACES[name]:
+            out.append(("interfaces.plugin.adapter", f"interfaces.{name} is served for labels.adapter {PLUGIN_INTERFACES[name]}, not {adapter}"))
+        if cfg.get("baseUrl") != plugin_url:
+            out.append(("interfaces.plugin.baseUrl", f"interfaces.{name}.baseUrl must be {plugin_url}"))
+        features = cfg.get("features")
+        if set(cfg) - {"baseUrl", "features"} or (features is not None and (
+            not isinstance(features, dict)
+            or set(features) - set(PLUGIN_FEATURES.get(name, ()))
+            or not all(isinstance(v, bool) for v in features.values())
+        )):
+            out.append(("interfaces.plugin.keys", f"interfaces.{name} takes only baseUrl and features ({', '.join(PLUGIN_FEATURES.get(name, ())) or 'none'}: booleans)"))
     upstreams = spec.get("upstreams") or []
     rule = provider["upstreams"]
     compat_label = labels.get("compatible_model_id")

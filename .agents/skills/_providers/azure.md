@@ -39,6 +39,8 @@ None. `upstreams: []`. The upstream endpoint is consumer-owned. The adapter has 
 `openaiChatCompletions` always (every entry is `{mode: passthrough}`). `openaiEmbeddings` replaces it for embeddings.
 - `openaiResponses`: the model is on Microsoft's Responses API list (https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses#supported-models, as of 2026-11-03: GPT-4.1 family, gpt-4o 2024-11-20, GPT-5 to 5.6 families, GPT-6.1, gpt-chat-latest, o1, o3-mini, o3-pro). The `-reasoning` variants need it too, because `custom_fields.configuration.reasoning` only works through a Responses upstream. Not on the list: transcribe, TTS, whisper, Sora, embeddings, `gpt-audio`; image models and `o3-deep-research` are unverified.
 - `anthropicMessages`: Claude on Foundry (`azure.claude-*`), served by the OpenAI adapter's Anthropic Messages support (README "Anthropic Messages API"). Claude files: `name` = `azure.<overrideName>`, `overrideName` = the Foundry deployment/model name (`claude-opus-5-5`), `author: Anthropic`, no `displayVersion` (Foundry's "2" is the hosting version), `defaults.max_tokens` set (adapter README recommends it), `upstreams: []`. Limits and lifecycle: `https://learn.microsoft.com/azure/foundry/foundry-models/concepts/claude-models`; `endOfService` from `az cognitiveservices model list -l <region>` (`model.deprecation.inference`, Azure-hosted version 2). Pricing is Anthropic's rate card (https://platform.claude.com/docs/en/about-claude/pricing; Azure bills it as CCU). Haiku 5.5 is the only Claude model with a long-context rate, so `azure.claude-haiku-5-5` is conditional on `promptTokens > 100000` (short / long from the card); the other Claude files stay flat.
+- `openaiDecisions`: **the rule for Azure OpenAI Decisions API.** Add it to the existing file of every model that the Azure catalog (the *Capabilities* column of https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure) lists with "Decisions API". Do not create a variant file: the API bills the model's own input price and reports no completion tokens, so `limits`, `pricing`, `status` and the dates stay the file's own. The entry is `openaiDecisions: {baseUrl: dial-plugin://model-provider-openai, features: {autoCachingSupported: true}}` (no `mode`; the Decisions API has prompt caching, see https://developers.openai.com/api/docs/guides/decisions); the file keeps `openaiChatCompletions` and its `baseUrl`. `dial.*` twins never get it. As of 2026-12-22 only `gpt-6-luna` is listed (the OpenAI guide calls it "the only currently supported model"); re-check the catalog column when adding a GPT-6 model.
+- `typesafeSystemOne`: the Microsoft decision models on Foundry (`azure.decision-1.1`, deployment `Microsoft-Decision-1.1`, endpoint `<resource>/providers/microsoft/v1/systemone`). They are plugin-only models (see *Decision models*) and carry `typesafeSystemOne: {baseUrl: dial-plugin://model-provider-openai}`.
 - Every model keeps `openaiChatCompletions`, including the Responses-only ones (GPT-5.x codex, `o3-pro`): this is a catalog rule, decided by the maintainer, even though Microsoft lists no Chat Completions for them.
 
 ## Variants
@@ -49,6 +51,15 @@ None. `upstreams: []`. The upstream endpoint is consumer-owned. The adapter has 
 | GPT web search | `-with-web-search` | `tools: [{type: static_function, static_function: {name: web_search}}]` | unchanged | `<date> (with web search)` |
 
 Variants keep the base `displayName`, `overrideName`, `limits`, `pricing` and `status`.
+
+## Decision models
+
+`azure.decision-1.1` (Microsoft-Decision-1.1, TypeSafe System One API) is the template; the shape is in [docs/model-format.md](../../../docs/model-format.md#plugin-interfaces).
+- Identity: `name` = `azure.<overrideName>`; `overrideName` is the deployment name the plugin sends as `model` (the Learn page: the request's `model` is the deployment name; the default deployment name used here is `decision-1.1`). `author: Microsoft`, no `displayVersion` (Foundry's "1" is the hosting version), no `iconUrl` (chat-themes has no Microsoft icon), `labels.adapter: openai`, `upstreams: []`.
+- Only plugin interfaces, so no `baseUrl` and no `openaiChatCompletions`. `type: chat`.
+- Sources: model page https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision (description, inputs: text, JSON, images, GA) and the catalog page above (inputs "up to 32K tokens" gives `limits.maxPromptTokens: 32000`; the model generates no output, so no `maxCompletionTokens`).
+- Pricing: the retail API, `productName eq 'Microsoft Decision Models'`, meter `Decision 1.1 Gl 1M Tokens` (Global Standard; `DZ` is Data Zone) gives `prompt`; output tokens are not charged, so `completion: "0"`. No cache prices.
+- No training cutoff and no lifecycle dates are published (2026-12-22): omit `updatedAt` and the dates.
 
 ## Adapter facts
 

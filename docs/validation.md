@@ -17,7 +17,7 @@ The public schemas ignore unknown properties, so the script adds:
   has none, so only its envelope is checked);
 - unknown top-level and `spec` keys are rejected;
 - `name` and `metadata.path` against the file name, and `(kind, name)` uniqueness;
-- for models: labels, the `spec.provider` / `labels.adapter` pairing, `baseUrl`, `interfaces`, `upstreams`, pricing shape, dates, status, variant groups and
+- for models: labels, the `spec.provider` / `labels.adapter` pairing, `baseUrl`, `interfaces`, `upstreams`, plugin interfaces (`dial-plugin://` URL, keys, adapter, no `baseUrl` on a plugin-only model; see [model-format.md](model-format.md#plugin-interfaces)), pricing shape, dates, status, variant groups and
   DIAL twins that disagree on shared fields, and leftover `# TODO` markers from `scripts/audit.py scaffold`.
 
 The provider rules (pairing, `baseUrl` placeholder, upstream rule) are read from the frontmatter of `.agents/skills/_providers/*.md`,

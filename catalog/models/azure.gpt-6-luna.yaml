@@ -74,6 +74,10 @@ spec:
       mode: passthrough
     openaiResponses:
       mode: passthrough
+    openaiDecisions:
+      baseUrl: dial-plugin://model-provider-openai
+      features:
+        autoCachingSupported: true
   upstreams: []
   # userRoles: []
   defaultHeaders: {}

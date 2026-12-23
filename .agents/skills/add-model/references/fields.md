@@ -36,11 +36,13 @@ Rule: use a value that already exists in the catalog, ordered like the closest s
   - Write `128K` as `128000`, `1M` as `1000000`; use exact figures when the page gives them (`1048576`).
   - Values are the provider's official figures, not a catalog cap and not a pricing-tier threshold (such as the 272K price tier for GPT). When the cloud page and the vendor page disagree, use the cloud page and report the difference.
 - **`pricing`**: per-token USD strings with `unit: token`; rules and sources in `update-model-pricing`. Chat models need `completion`. Add `cacheRead` / `cacheWrite` only when the provider lists them. If the provider lists a different long-context rate (Haiku 5.5, Gemini Pro, GPT-5.4+), each price is a conditional `{test: {field: promptTokens, operator: ">", value: <threshold>}, ifTrue: <long>, ifFalse: <short>}`; copy it from the sibling and see *Conditional (tiered) pricing* in `update-model-pricing`.
+- **Decision models** (Decisions, System One): plugin interfaces instead of `openaiChatCompletions`, no `baseUrl`, `maxPromptTokens` only, `completion: "0"`. Rules in [docs/model-format.md](../../../docs/model-format.md#plugin-interfaces) and the provider file's Interfaces section.
 - **`baseUrl`**: the placeholder from the provider file's frontmatter (`http://dial-model-provider/compat/<adapter>`: `bedrock`, `openai`, `vertexai`, `dial`), written exactly as `baseUrl: <url> # placeholder, set per environment`. Consumers replace it. Do not use `endpoint` or `responsesEndpoint`.
-- **`interfaces`**: every entry is exactly `{mode: passthrough}`.
+- **`interfaces`**: every entry is exactly `{mode: passthrough}`, except the plugin interfaces below.
   - `openaiChatCompletions`: always, for chat and media models.
   - `openaiEmbeddings`: instead of `openaiChatCompletions` for `type: embedding`.
   - `openaiResponses`: only if the model can be called through the Responses API; the provider file's Interfaces section says how to decide. Never for `aws.*` (Bedrock adapter) or `dial.*` models.
   - `anthropicMessages`: only if the model can be called through the Anthropic Messages API; same. Never for `dial.*`.
+  - `openaiDecisions`, `typesafeSystemOne`, `geminiDecisions`: not `{mode: passthrough}` but `{baseUrl: dial-plugin://model-provider-<adapter>}` (plugin interfaces, see above and the provider file). `openaiDecisions` adds `features: {autoCachingSupported: true}`.
 - **`userRoles`, `defaultHeaders`, `interceptors`**: always the empty values from the skeleton; consumer repos fill them.
 - Quote values YAML would read as numbers or dates.
