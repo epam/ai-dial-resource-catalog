@@ -1,0 +1,67 @@
+---
+apiVersion: catalog.dialx.ai/v1alpha1
+kind: Model
+name: aws.anthropic.claude-opus-5-6
+labels:
+  adapter: bedrock
+  capability: coding
+  modality: text-image
+  status: ga
+  data_retention: required  # Data Retention API mode aws_review (model card)
+  compatible_model_id: "anthropic.claude-opus-5-5"
+metadata:
+  path: aws.anthropic.claude-opus-5-6
+spec:
+  type: chat
+  displayName: Claude Opus 5.6
+  displayVersion: v1
+  author: Anthropic
+  provider: aws
+  updatedAt: 1790812800000
+  iconUrl: anthropic.svg
+  description: "Claude Opus 5.6 is built for long-running agentic coding and knowledge work, and it's the model to start with for most workloads. Typical uses include multihour autonomous coding agents, large-scale refactoring, complex systems engineering, vision-heavy workflows, and computer use. Adaptive thinking is always on, and you control its depth with effort."
+  descriptionKeywords:
+    - Text Generation
+    - Image Recognition
+    - Functions
+  inputAttachmentTypes:
+    - image/*
+    - text/plain
+    - text/markdown
+    - application/pdf
+  features:
+    cache_supported: true
+    temperature_supported: false
+    tools_supported: true
+    auto_caching_supported: true
+  defaults:
+    max_tokens: 32000
+  limits:
+    maxPromptTokens: 1000000
+    maxCompletionTokens: 128000
+  pricing:
+    unit: token
+    prompt: "0.000004"
+    completion: "0.00002"
+    cacheRead: "0.0000002"
+    cacheWrite:
+      test:
+        field: ttl
+        operator: ==
+        value: 1h
+      ifTrue: "0.000008"
+      ifFalse: "0.000005"
+
+  baseUrl: http://dial-model-provider/compat/bedrock # placeholder, set per environment
+  overrideName: global.anthropic.claude-opus-5-6
+  interfaces:
+    openaiChatCompletions:
+      mode: passthrough
+    anthropicMessages:
+      mode: passthrough
+  upstreams:
+    - extraData:
+        compatible_model_id: anthropic.claude-opus-5-5
+  # userRoles: []
+  defaultHeaders: {}
+  interceptors: []
