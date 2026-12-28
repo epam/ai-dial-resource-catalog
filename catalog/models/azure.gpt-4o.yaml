@@ -6,7 +6,7 @@ labels:
   adapter: openai
   capability: text
   modality: text-image
-  status: eos
+  status: ga
 metadata:
   path: azure.gpt-4o
 spec:

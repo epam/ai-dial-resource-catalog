@@ -14,12 +14,12 @@ Rule: use a value that already exists in the catalog, ordered like the closest s
 
 - `adapter`: from the provider file's frontmatter.
 - `capability`, `modality`: from the model's input/output modalities and purpose; copy the sibling of the same vendor and tier. `reasoning` is for the reasoning/thinking variants.
-- `status`: `ga` for a new model. `eos` / `eol` only when the provider page already says so (`update-model-status`).
+- `status`: `ga` for a new model. `eos` / `eol` only when the hosting provider's own lifecycle page or card already says so, not the vendor's (`update-model-status`: AWS Legacy is `eos`, Azure Deprecated is `eos`).
 
 ## Fields
 
 - **`provider`** (in `spec`, after `author`): the platform that serves the model, from the provider file's `platform` key: `aws`, `gcp`, `azure` or `dial`. Required.
-- **`deprecationDate`, `endOfService`** (in `spec`, after `provider`): optional, omitted for a new `ga` model. Add them only when the provider page already announces them (then `status` is `eos` or `eol`); format and rules are in `update-model-status`.
+- **`deprecationDate`, `endOfService`** (in `spec`, after `provider`): optional, omitted for a new model with no announced dates. `deprecationDate` goes with `eos` / `eol`; `endOfService` also goes on a `ga` model when the provider lists a fixed retirement date (Azure, Gemini). Minimums such as "no sooner than" are not dates. Format and rules are in `update-model-status`.
 - **`updatedAt`** (in `spec`, after `endOfService`): the provider's published training-data cutoff as an integer, epoch ms at UTC midnight (`2026-06-01` is `1780272000000`). Optional; omit it when the page gives no cutoff and report the model as unverified. Rules are in `update-model-status`.
 - **`description`**: the provider's own description, one paragraph, trimmed to purpose and use cases like the siblings. Quote with `"..."` when it contains `: ` or a quote. If the cloud page has only a capability list and no prose (typical for Azure), take the text from the vendor's own model page; if there is none either, keep one factual sentence built from that list and report the description as unverified. Never write marketing text from memory.
 - **`iconUrl`**: reuse the vendor's existing file name from a sibling. Icons are not stored in this repo, so never invent a name; for a new vendor look in `static/` of https://github.com/epam/ai-dial-chat-themes. Vendors without an icon omit the key.

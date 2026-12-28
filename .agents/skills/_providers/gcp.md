@@ -29,7 +29,27 @@ Read by `add-model` and the `update-model-*` skills. The frontmatter above is ma
 - **Limits** (`update-model-limits`): the per-model page, e.g. `https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini/<model-with-dashes>` ("Token limits": Context window, Maximum output tokens); Claude and others on their partner or Model Garden pages.
 - **Pricing** (`update-model-pricing`): `curl -sL https://cloud.google.com/vertex-ai/generative-ai/pricing`; strip `<script>`/`<style>` and tags in Python (raw HTML holds the full tables). Use the first "Standard" table, row `Global`. Columns `<= 200K` / `> 200K` (input and cached input) give the short and long rates; where they differ (Gemini Pro, e.g. 3.1 Pro Preview) the price is conditional on `promptTokens > 200000` (`ifFalse` = `<= 200K`, `ifTrue` = `> 200K`); where they are equal (Flash, Flash-Lite) it stays flat. Gemini Pro's `> 200K` output price differs too. Claude on Vertex: the global table (the "regional" table is +10%); Claude Haiku 5.5 is conditional on `promptTokens > 100000` with Anthropic's rate card (short / long). Gemini 3.x Flash is discounted through 2026-12-31; report the end date and keep the current price. Search / Maps grounding and Veo per-second prices are not per-token. `eol` models are skipped.
 - **Training cutoff** (`update-model-status`, `updatedAt`): the Vertex pages state none. Claude: Anthropic `platform.claude.com/docs/en/models/<id>/overview` (reliable knowledge cutoff). Gemini: the Gemini API model page `ai.google.dev/gemini-api/docs/models/<id>` (2.5 family) or the DeepMind model card `deepmind.google/models/model-cards/<id>/` (3.5, 3.8, 4; some cards are PDFs). Checked 2026-12-15: nothing readable for `gemini-3-flash-preview`, `gemini-3.1-flash-lite`, `gemini-3.1-pro-preview`, `gemini-3.5-flash`, the embedding models and Veo.
-- **Preview or GA** for the `Stable` / `Preview` displayVersion: the model page above. **Lifecycle** (`update-model-status`): https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions (read past offset 100000); for Gemini previews also https://ai.google.dev/gemini-api/docs/deprecations.
+- **Preview or GA** for the `Stable` / `Preview` displayVersion: the model page above. **Lifecycle** (`update-model-status`): see *Lifecycle* below.
+
+## Lifecycle (`update-model-status`)
+
+Only Google Cloud's own page for the model on Vertex counts, not the vendor's (Anthropic's deprecation of a Claude model does not make its Vertex entry `eos`). Vertex has three lifecycle sources, one per product line, with different vocabularies:
+
+| Product line (source) | Stage in the source | `labels.status` | Dates |
+| --- | --- | --- | --- |
+| **Gemini, Gemini image / Omni, Veo, embeddings** ([model-versions](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions)) | Preview (not in the tables; model page) or GA, with a future or no retirement date | `ga` | `endOfService` = "Retirement date" when it is a fixed date |
+| | Retirement date in the past, or the model is in the "Retired models" table | `eol` | `endOfService` = that date |
+| **Claude and other partner MaaS** (per-model page under `.../partner-models/claude/<model>`, and [Partner model deprecations](https://docs.cloud.google.com/gemini/platform/models/deprecations/partner-models)) | `Launch stage: Generally available` or Preview | `ga` | `endOfService` only for a fixed "Retirement Date" (Haiku 4.5: 2027-02-28) |
+| | `Launch stage: Deprecated`, "deprecated as of D and will be shut down on S", "available to existing customers only" | `eos` | `deprecationDate` = D, `endOfService` = S |
+| | "was deprecated as of D and shut down on S" (S passed), "no longer available" | `eol` | same |
+| **Open models MaaS** (DeepSeek, GLM, gpt-oss, Llama, Qwen, Kimi, MiniMax; [Open model deprecations](https://docs.cloud.google.com/gemini/platform/models/deprecations/open-models)) | not listed | `ga` | none |
+| | listed, deprecation date reached ("endpoint stays functional, no new features, new use may be restricted") | `eos` | `deprecationDate` = "Deprecation date", `endOfService` = "Retirement date" |
+| | retirement date reached ("endpoint permanently deactivated") | `eol` | same |
+
+- **Gemini has no deprecated stage.** A GA model with a scheduled future retirement (`gemini-2.5-flash-image`: 2027-03-15; `text-embedding-005`: 2027-04-01) stays `ga` and carries `endOfService`; it becomes `eol` on that date. Do not make it `eos` because a replacement is named.
+- **Not dates, never written to `endOfService`**: "October 13, 2027 or later", "Not sooner than ...", "No sooner than May 20, 2028", "No retirement date announced". They are minimum-availability commitments. A passed "not sooner than" date does not mean `eol` (`claude-sonnet-5` says "Not sooner than December 24, 2026" and is still Generally available on 2026-12-28).
+- **A passed retirement date in a GA table means `eol`** even when the table has not moved the row to "Retired models" yet (`gemini-2.5-pro` / `-flash` / `-flash-lite`, 2026-10-20). Open-model preview "minimum availability of 45 days" is not a schedule.
+- Gemini previews: the model page's launch stage, and https://ai.google.dev/gemini-api/docs/deprecations for a preview shutdown date ("No shutdown date announced" = no date, `ga`). That page is the Gemini *Developer API*, not Vertex: for a model on the Vertex versions table the Vertex date wins (`gemini-2.5-pro`: Vertex 2026-10-20, Developer API 2026-12-01). The model-versions page is long: read it past offset 100000, or download it and parse the tables.
 
 ## Upstreams
 

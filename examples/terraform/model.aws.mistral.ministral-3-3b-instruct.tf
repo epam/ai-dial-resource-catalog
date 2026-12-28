@@ -1,13 +1,15 @@
 resource "aidial_model" "aws_mistral_ministral_3_3b_instruct" {
-  bucket          = "platform"
-  path            = "aws.mistral.ministral-3-3b-instruct"
-  type            = "CHAT"
-  display_name    = "Ministral 3B"
-  display_version = "v1"
-  author          = "Mistral AI"
-  provider_name   = "aws"
-  icon_url        = "mistral.svg"
-  description     = "Ministral 3B is Mistral AI's ultra-compact 3-billion parameter model for on-device tasks requiring minimal compute."
+  bucket           = "platform"
+  path             = "aws.mistral.ministral-3-3b-instruct"
+  type             = "CHAT"
+  display_name     = "Ministral 3B"
+  display_version  = "v1"
+  author           = "Mistral AI"
+  provider_name    = "aws"
+  deprecation_date = "2026-10-25"
+  end_of_service   = "2027-04-25"
+  icon_url         = "mistral.svg"
+  description      = "Ministral 3B is Mistral AI's ultra-compact 3-billion parameter model for on-device tasks requiring minimal compute."
   description_keywords = [
     "Text Generation",
     "Image Recognition",

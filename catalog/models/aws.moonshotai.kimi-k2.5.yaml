@@ -6,7 +6,7 @@ labels:
   adapter: bedrock
   capability: text
   modality: text-image
-  status: ga
+  status: eos
 metadata:
   path: aws.moonshotai.kimi-k2.5
 spec:
@@ -15,6 +15,8 @@ spec:
   displayVersion: v1
   author: Moonshot AI
   provider: aws
+  deprecationDate: "2026-10-25"
+  endOfService: "2027-04-25"
   iconUrl: kimi.svg
   description: Kimi K2.5 brings together strong vision, language, and code capabilities in a single natively multimodal architecture. It handles complex tasks that mix images and text—such as generating code from UI mockups or analyzing visual documents—with high accuracy. The model’s “thinking” mode enables deep, deliberate reasoning, while “instant” mode provides fast responses for interactive use. Its built-in support for tool use and agent orchestration makes it highly effective for building sophisticated multimodal assistants.
   descriptionKeywords:

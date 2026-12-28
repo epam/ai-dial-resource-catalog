@@ -4,6 +4,8 @@
   "displayVersion": "v1",
   "author": "Mistral AI",
   "provider": "aws",
+  "deprecationDate": "2026-10-25",
+  "endOfService": "2027-04-25",
   "iconUrl": "mistral.svg",
   "description": "Ministral 3 8B is Mistral AI's 8-billion parameter compact model for edge and mobile deployment with efficient inference.",
   "descriptionKeywords": [

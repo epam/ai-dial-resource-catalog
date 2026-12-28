@@ -1,13 +1,15 @@
 resource "aidial_model" "aws_mistral_ministral_3_14b_instruct" {
-  bucket          = "platform"
-  path            = "aws.mistral.ministral-3-14b-instruct"
-  type            = "CHAT"
-  display_name    = "Ministral 14B 3.0"
-  display_version = "v1"
-  author          = "Mistral AI"
-  provider_name   = "aws"
-  icon_url        = "mistral.svg"
-  description     = "Ministral 14B 3.0 is Mistral AI's 14-billion parameter edge model optimized for on-device deployment with strong performance on knowledge and reasoning tasks."
+  bucket           = "platform"
+  path             = "aws.mistral.ministral-3-14b-instruct"
+  type             = "CHAT"
+  display_name     = "Ministral 14B 3.0"
+  display_version  = "v1"
+  author           = "Mistral AI"
+  provider_name    = "aws"
+  deprecation_date = "2026-10-25"
+  end_of_service   = "2027-04-25"
+  icon_url         = "mistral.svg"
+  description      = "Ministral 14B 3.0 is Mistral AI's 14-billion parameter edge model optimized for on-device deployment with strong performance on knowledge and reasoning tasks."
   description_keywords = [
     "Text Generation",
     "Image Recognition",

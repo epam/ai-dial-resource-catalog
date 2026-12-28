@@ -6,7 +6,7 @@ labels:
   adapter: openai
   capability: tts
   modality: text-audio
-  status: eol
+  status: ga
 metadata:
   path: azure.gpt-4o-mini-tts
 spec:
@@ -15,7 +15,7 @@ spec:
   displayVersion: "2025-03-20"
   author: OpenAI
   provider: azure
-  endOfService: "2026-10-15"
+  endOfService: "2027-01-20"
   iconUrl: gpt3.svg
   description: "GPT-4o mini TTS is a text-to-speech model built on GPT-4o mini, a fast and powerful language model. Use it to convert text to natural sounding spoken text. The maximum number of input tokens is 2000."
   descriptionKeywords:

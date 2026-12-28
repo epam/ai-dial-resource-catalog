@@ -6,7 +6,7 @@ resource "aidial_model" "azure_gpt_4o_mini_transcribe" {
   display_version = "2025-03-20"
   author          = "OpenAI"
   provider_name   = "azure"
-  end_of_service  = "2026-10-15"
+  end_of_service  = "2027-01-20"
   updated_at      = 1717200000000
   icon_url        = "gpt3.svg"
   description     = "GPT-4o mini Transcribe is a speech-to-text model that uses GPT-4o mini to transcribe audio. It offers improvements to word error rate and better language recognition and accuracy compared to original Whisper models. Use it for more accurate transcripts."

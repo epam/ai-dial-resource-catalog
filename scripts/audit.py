@@ -11,7 +11,8 @@ read for sources. `apply` takes a JSON list of
 and edits only those lines, in every member of the variant group and the DIAL twin (see
 .agents/skills/_shared/audit-loop.md). Paths: spec.limits.{maxPromptTokens,maxCompletionTokens,maxTotalTokens}
 (int); spec.pricing.{prompt,completion,cacheRead,cacheWrite} (USD per 1M tokens, or {test, ifTrue, ifFalse}
-with per-1M branches; written as per-token strings); labels.status (forward only); spec.deprecationDate,
+with per-1M branches; written as per-token strings); labels.status (forward only; an entry with
+"revert": true and a "source" may move it back when the provider itself reverted or extended its lifecycle); spec.deprecationDate,
 spec.endOfService ("YYYY-MM-DD"); spec.updatedAt ("YYYY-MM-DD" or epoch ms); spec.displayName (group);
 spec.displayVersion (target is a file name; its DIAL twin follows). null deletes a date or displayVersion.
 Group-wide paths reach every file sharing the overrideName and the DIAL twin. A dry run by default: --write applies, then runs
@@ -125,7 +126,7 @@ def scoped_models(models, twins, target: str, path: str) -> list[L.Model]:
     return [by_name[n] for n in sorted(names)]
 
 
-def edit_one(m: L.Model, path: str, value) -> None:
+def edit_one(m: L.Model, path: str, value, revert: bool = False) -> None:
     parts = path.split(".")
     if path.startswith("spec.pricing."):
         field_name = parts[2]
@@ -155,8 +156,9 @@ def edit_one(m: L.Model, path: str, value) -> None:
         if value not in L.STATUS_ORDER:
             raise L.Unsupported(f"status must be one of {L.STATUS_ORDER}")
         old = m.status
-        if old in L.STATUS_ORDER and L.STATUS_ORDER.index(value) < L.STATUS_ORDER.index(old):
-            raise L.Unsupported(f"{m.name}: status only moves forward ({old} -> {value} refused)")
+        if old in L.STATUS_ORDER and L.STATUS_ORDER.index(value) < L.STATUS_ORDER.index(old) and not revert:
+            raise L.Unsupported(f"{m.name}: status only moves forward ({old} -> {value} refused; "
+                                'a provider that reverted its notice needs "revert": true and a "source" in the entry)')
         rendered = value
     elif path in ("spec.deprecationDate", "spec.endOfService"):
         date.fromisoformat(str(value))
@@ -196,7 +198,9 @@ def cmd_apply(args) -> int:
         for e in patch:
             for m in scoped_models(models, twins, e["target"], e["path"]):
                 before = list(m.lines)
-                edit_one(m, e["path"], e["value"])
+                if e.get("revert") and not e.get("source"):
+                    raise L.Unsupported(f'{m.name}: "revert": true needs a "source" (the provider page that reverted the status)')
+                edit_one(m, e["path"], e["value"], revert=bool(e.get("revert")))
                 m.reload()  # later entries see this edit; a bad edit fails here, before anything is written
                 if before != m.lines:
                     report.append((m.name, e["path"], e["value"], e.get("source", "")))
