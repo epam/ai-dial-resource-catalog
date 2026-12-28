@@ -4,6 +4,8 @@
   "displayVersion": "v1",
   "author": "Moonshot AI",
   "provider": "aws",
+  "deprecationDate": "2026-12-16",
+  "endOfService": "2027-01-30",
   "iconUrl": "kimi.svg",
   "description": "Kimi K3 is Moonshot AI's most capable open-weight model, combining native vision with a 1-million-token context window for long-running coding and knowledge workflows that sustain context across large repositories, documents, and images.",
   "descriptionKeywords": [

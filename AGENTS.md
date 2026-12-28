@@ -38,7 +38,7 @@ Read these instead of re-deriving them; they are not repeated here.
 - **Never fill model data from memory.** Names and versions may postdate your knowledge; use the provider's official pages. Audit tasks: report items you could not verify instead of guessing.
 - Start from the closest sibling file; keep its key order and quoting.
 - Role data is consumer-owned: do not add roles, groups, credentials or real environment hostnames to the catalog.
-- `labels.status` only moves forward (`ga` to `eos` to `eol`), and only with official evidence.
+- `labels.status` is the hosting provider's own lifecycle stage (AWS card, Azure schedule, Vertex page), never the model vendor's. It only moves forward (`ga` to `eos` to `eol`), and only with official evidence; the one exception is a provider that extended or reverted its own lifecycle (`update-model-status`).
 - Issues about adapter support go to `epam/ai-dial-model-provider` (`issueRepo` in the provider files); the adapter READMEs are the source of the *Supported models* tables (`adapterRepo`).
 - Do not commit or push unless asked. Commit style: conventional prefixes (`feat:`, `fix:`, `chore:`, `docs:`).
 - Run `python scripts/validate.py` before reporting a catalog change as done.

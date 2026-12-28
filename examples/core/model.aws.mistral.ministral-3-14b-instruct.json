@@ -4,6 +4,8 @@
   "displayVersion": "v1",
   "author": "Mistral AI",
   "provider": "aws",
+  "deprecationDate": "2026-10-25",
+  "endOfService": "2027-04-25",
   "iconUrl": "mistral.svg",
   "description": "Ministral 14B 3.0 is Mistral AI's 14-billion parameter edge model optimized for on-device deployment with strong performance on knowledge and reasoning tasks.",
   "descriptionKeywords": [

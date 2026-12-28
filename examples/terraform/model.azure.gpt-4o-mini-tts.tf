@@ -6,7 +6,7 @@ resource "aidial_model" "azure_gpt_4o_mini_tts" {
   display_version = "2025-03-20"
   author          = "OpenAI"
   provider_name   = "azure"
-  end_of_service  = "2026-10-15"
+  end_of_service  = "2027-01-20"
   icon_url        = "gpt3.svg"
   description     = "GPT-4o mini TTS is a text-to-speech model built on GPT-4o mini, a fast and powerful language model. Use it to convert text to natural sounding spoken text. The maximum number of input tokens is 2000."
   description_keywords = [

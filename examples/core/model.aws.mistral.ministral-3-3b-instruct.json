@@ -4,6 +4,8 @@
   "displayVersion": "v1",
   "author": "Mistral AI",
   "provider": "aws",
+  "deprecationDate": "2026-10-25",
+  "endOfService": "2027-04-25",
   "iconUrl": "mistral.svg",
   "description": "Ministral 3B is Mistral AI's ultra-compact 3-billion parameter model for on-device tasks requiring minimal compute.",
   "descriptionKeywords": [

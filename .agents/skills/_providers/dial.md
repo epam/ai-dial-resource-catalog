@@ -25,7 +25,7 @@ Create a twin only when asked. A later change to the azure file must be repeated
 
 ## Sources
 
-Same as `azure.md`: for naming, pricing and lifecycle, check the underlying model on the Azure pages. A twin with no azure counterpart is `unverified`.
+Same as `azure.md`: for naming, pricing and lifecycle, check the underlying model on the Azure pages (stage mapping and dates: *Lifecycle* in `azure.md`). A twin with no azure counterpart is `unverified`.
 
 ## Upstreams
 

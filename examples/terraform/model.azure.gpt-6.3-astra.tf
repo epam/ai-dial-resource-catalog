@@ -6,6 +6,7 @@ resource "aidial_model" "azure_gpt_6_3_astra" {
   display_version = "2026-12-11"
   author          = "OpenAI"
   provider_name   = "azure"
+  end_of_service  = "2027-12-11"
   updated_at      = 1777593600000
   icon_url        = "gpt3.svg"
   description     = "GPT-6.3 Astra is a reasoning model from OpenAI for complex coding, visual design, and research. It supports configurable reasoning effort and verbosity, text and image input, structured outputs, function and tool calling including computer use, and a 1M-token context window."
