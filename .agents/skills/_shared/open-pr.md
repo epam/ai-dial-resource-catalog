@@ -61,5 +61,5 @@ Merge, enable auto-merge, approve, force-push, push to `PR_BASE`, close or edit 
 
 - **A fork runs no CI until Actions is enabled on it** (fork Settings, Actions; GitHub disables workflows on a new fork). Until then every PR there reports no checks, and `pr.py wait` exits 4. A fine-grained PAT cannot read `actions/permissions`, so a robot cannot tell why; the local checks of `pr.py` (`validate.py`, `examples.py --check`, title, secrets) are then the only gate.
 
-- A fork has no `ACTIONS_BOT_TOKEN`, so the PR-title check fails there; `pr.py` validates the same rule locally.
+- A fork has no `ACTIONS_BOT_TOKEN`, so `Validate PR title` ends in `startup_failure` there (no check run, so `pr.py wait` does not list it); `pr.py` validates the same rule locally.
 - Issues are disabled on a fork, so the `compat-issue.md` flow cannot be run end to end there.

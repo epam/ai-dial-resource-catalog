@@ -26,7 +26,7 @@ After the fixes below, the PR tooling was run again from a single checkout for t
 | 3 | review | Nobody owned "edit an existing model" (only connection data was covered). | New skill `edit-model` with a field-ownership table; rule: fix only what was asked, report other errors. |
 | 4 | build | `pr.py` lost the first character of a path from `git status`; `check` crashed on `--title`. | Fixed (`-z` parsing, `getattr`). |
 | 5 | edit, add, status, compat | The PR body had no place for the harness attribution line. | `--body-footer`. |
-| 6 | all four | On the fork no check ever appeared, and `gh pr checks --watch` waits forever. | `pr.py wait`: exit 0 pass, 1 fail, 4 none reported; the doc says what a robot reports. |
+| 6 | all four | On the fork no check ever appeared (workflows were disabled; enabling Actions fixed it), and `gh pr checks --watch` waits forever. | `pr.py wait`: exit 0 pass, 1 fail, 4 none reported; the doc says what a robot reports. |
 | 7 | status | `pr.py` takes the whole tree, so an audit over three providers needs a loop; the tree stayed on the PR branch afterwards. | `open` returns the tree to the base tip (detached); loop written into `update-model-status`. |
 | 8 | status | The AWS lifecycle needs all ~150 model cards; with WebFetch per model that is unrealistic, and the lifecycle page omits models. | `status.py cards`: downloads the cards (10 s), matches on `overrideName`, prints MISMATCH / REVIEW / NO-CARD, writes a patch. 0 false positives on the clean catalog; found the seeded drift. |
 | 9 | edit | The card URL pattern in `_providers/aws.md` is wrong when the model ID starts with the vendor; a wrong URL fails silently. | Take the link from the card index. |
@@ -38,7 +38,7 @@ After the fixes below, the PR tooling was run again from a single checkout for t
 
 ## Known limitations
 
-- **CI of the PR is unverified.** No workflow ran on any bench PR (`actions/runs` total 0). GitHub disables workflows on a new fork until they are enabled in its settings (Actions tab); the fine-grained token cannot read the Actions settings, so a robot cannot tell. The local gate of `pr.py` (validate, examples, title, secrets) ran and passed on every PR. Acceptance of "CI green" needs Actions enabled on the fork, or a run against the upstream repository.
+- **CI on the bench.** Verified after Actions was enabled on the fork (2026-12-29): `CI` ran on all seven bench PRs and `validate` and `examples` passed on each, matching the local gate of `pr.py`. `Validate PR title` fails there with `startup_failure`: it calls a reusable workflow of `epam/ai-dial-ci` that requires the secret `ACTIONS_BOT_TOKEN`, which a fork does not have. That is a property of the fork, not of the PRs; `pr.py` checks the same title rule locally. A `startup_failure` creates no check run, so `pr.py wait` cannot see it and reports only the checks that exist.
 - **Issues are disabled on the fork**, so the compat-issue step of `add-model` (preview, approval, `gh issue create`) was not run end to end. By design a robot never creates it: the PR carries the draft.
 - **Not run in this round:** `update-model-pricing`, `-limits`, `-naming` (same audit loop and PR path, no seeded scenario), `apply-to-core` (needs the devcontainer's Core), `release-catalog` (interactive only).
 - **Environment.** The runs used a host checkout with `gh` outside the image, not the devcontainer (Docker was not running). `pr.py` reads only `GH_TOKEN`, so it should behave the same in the image; that is not demonstrated.
