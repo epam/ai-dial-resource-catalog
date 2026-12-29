@@ -18,6 +18,7 @@ python scripts/examples.py [--check]             # regenerate examples/terraform
 python scripts/audit.py list --field limits|pricing|status|naming|compat [--skip-eol] [--prefix P]
 python scripts/audit.py apply patch.json [--write]       # JSON patch -> minimal line edits in every variant/twin, then validate
 python scripts/audit.py scaffold --from <sibling> --name <new> [--override ID]   # new model from a sibling, TODO markers until filled
+python scripts/pr.py check|open --type feat|fix|docs|test|ci|chore --slug S --title T --summary-file F [--dry-run]   # branch, commit, push, PR (PR_REPO, PR_BASE, GH_TOKEN)
 
 # Resolver dry run (from ci/; OUT_DIR is required)
 OUT_DIR=../.out/tf   ai-dial-catalog-resolver -c resolve.yaml --format tf

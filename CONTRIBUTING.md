@@ -35,7 +35,7 @@ Helpers: `python scripts/audit.py scaffold --from <sibling> --name <new>` create
 
 ### AI agents
 
-The `.agents/skills/` directory holds skills (`add-model`, `update-model-pricing`, `update-model-limits`, `update-model-naming`, `update-model-status`, `update-model-compat`) that automate the steps above for AI coding agents; they are optional. Contributions written with an agent follow the same rules, and you are responsible for checking the result against the official pages.
+The `.agents/skills/` directory holds skills (`add-model`, `edit-model`, `update-model-pricing`, `update-model-limits`, `update-model-naming`, `update-model-status`, `update-model-compat`) that automate the steps above for AI coding agents; they are optional. Contributions written with an agent follow the same rules, and you are responsible for checking the result against the official pages.
 
 ## Models the adapter does not list
 

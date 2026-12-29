@@ -11,6 +11,12 @@ Provider knowledge lives in `.agents/skills/_providers/<provider>.md` (one file 
 
 Related skills own shared fields: `update-model-naming` (`displayName`, `displayVersion`), `update-model-pricing` (`pricing`), `update-model-status` (`labels.status`, `spec.deprecationDate`, `spec.endOfService`, `spec.updatedAt`), `update-model-compat` (removes `labels.compatible_model_id` and the `extraData` mapping once the adapter lists the model).
 
+## Contract
+
+- **Input**: provider, upstream ID (or model name and provider) and which variants / DIAL twin to create. Missing and not derivable from `ls catalog/models`: interactive asks, unattended stops and reports the missing input.
+- **Output**: `catalog/models/<name>.yaml` (and variants / twin when asked), regenerated `examples/`, a report with the source page per field. PR per `_shared/open-pr.md`: type `feat`, title `feat: add <Display Name> on <AWS|Azure|GCP>`, branch `add-<model-id>`.
+- **Unattended**: never ask. No official page for a field: leave it out as the sibling does and list it. A model the adapter does not list natively gets the `compatible_model_id` label **without** `# tracked:`, and the PR summary carries the issue draft (title and table of `references/compat-issue.md`) under *needs a decision*; an issue is created only after explicit approval, so never by a robot.
+
 ## Skeleton
 
 `---` first line, then keys in exactly this order. Blank line before `baseUrl`. Omit optional blocks the sibling omits; never reorder.
@@ -51,7 +57,7 @@ spec:
 8. Validate: `python scripts/validate.py`. Fix every problem it reports for your files.
 9. Compare to the sibling: `diff catalog/models/<sibling>.yaml catalog/models/<new>.yaml`. Every changed line should be a model-specific fact; any unchanged model-specific value (description, limits, price) is a leftover to fix.
 10. Regenerate the examples: `python scripts/examples.py`, and include `examples/` in the commit/PR (CI fails when it is stale).
-11. Report: the files created; for each field its source page; anything unverified or copied from the sibling without confirmation; open questions. Do not commit unless asked.
+11. Report: the files created; for each field its source page; anything unverified or copied from the sibling without confirmation; open questions. Open the PR only as `_shared/open-pr.md` says (interactive: when asked).
 
 ## Variants
 

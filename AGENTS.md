@@ -25,11 +25,11 @@ Read these instead of re-deriving them; they are not repeated here.
 | Path | What |
 | --- | --- |
 | `catalog/` | Resource root; the only folder the resolver reads. Every non-hidden yaml/yml under it is a resource, so keep tooling YAML outside it. `models/` (`aws.*`, `azure.*`, `gcp.*`, `dial.*`), `application/`, `toolsets/`, `applicationtypeschemas/`. |
-| `scripts/` | `validate.py` (checks), `examples.py` (generate/check `examples/`), `audit.py` (`list` / `apply` / `scaffold`, used by the skills), `_lib.py` (shared loader and line editor). |
+| `scripts/` | `validate.py` (checks), `examples.py` (generate/check `examples/`), `audit.py` (`list` / `apply` / `scaffold`, used by the skills), `pr.py` (`check` / `open`: branch, commit, push, PR), `_lib.py` (shared loader and line editor). |
 | `ci/` | Resolver configs: `resolve.yaml` (output dir from `$OUT_DIR`, format from `--format`) and `apply.yaml` (local Core). |
 | `examples/` | Generated resolver output (Terraform, Core JSON), **committed** with the catalog change. Never edit by hand. |
 | `.devcontainer/` | Dev environment: workspace, disposable DIAL Core, Valkey; `podman/` and `ci/` variants. |
-| `.agents/skills/` | Project skills (`.claude/skills` is a symlink to it). `_providers/<prefix>.md` holds all provider knowledge (also read by `validate.py`); `_shared/` the audit loop. |
+| `.agents/skills/` | Project skills (`.claude/skills` is a symlink to it). `_providers/<prefix>.md` holds all provider knowledge (also read by `validate.py`); `_shared/` the audit loop and the PR procedure (`open-pr.md`). |
 | `.out/` | Scratch resolver output (git-ignored). |
 
 ## Working rules
@@ -40,7 +40,7 @@ Read these instead of re-deriving them; they are not repeated here.
 - Role data is consumer-owned: do not add roles, groups, credentials or real environment hostnames to the catalog.
 - `labels.status` is the hosting provider's own lifecycle stage (AWS card, Azure schedule, Vertex page), never the model vendor's. It only moves forward (`ga` to `eos` to `eol`), and only with official evidence; the one exception is a provider that extended or reverted its own lifecycle (`update-model-status`).
 - Issues about adapter support go to `epam/ai-dial-model-provider` (`issueRepo` in the provider files); the adapter READMEs are the source of the *Supported models* tables (`adapterRepo`).
-- Do not commit or push unless asked. Commit style: conventional prefixes (`feat:`, `fix:`, `chore:`, `docs:`).
+- Do not commit or push unless asked, except in an unattended run (robot), whose only way out is `python scripts/pr.py` (`_shared/open-pr.md`): one PR per scenario and provider, never merged, never force-pushed. Commit and PR titles use the conventional types `feat|fix|docs|test|ci|chore`.
 - Run `python scripts/validate.py` before reporting a catalog change as done.
 
 ## Skills (`.agents/skills/`)
@@ -50,6 +50,7 @@ The mechanical steps of the audit skills are scripts; the agent reads the offici
 | Skill | Use for |
 | --- | --- |
 | `add-model` | Create a new model or variant (thinking, google-search, DIAL twin), or fix a model's `overrideName` / `upstreams`. For a model the adapter does not list: label, GitHub issue in `epam/ai-dial-model-provider` (preview and approval first). |
+| `edit-model` | Change an existing model's description, features, defaults, interfaces, labels, or add a variant / twin. Never rename or delete a file. |
 | `update-model-compat` | Remove `labels.compatible_model_id` and the `extraData` mapping once the adapter lists the model. |
 | `update-model-naming` | Audit `displayName` / `displayVersion`. |
 | `update-model-pricing` | Audit `spec.pricing`, including conditional (context-tier) prices. |

@@ -7,6 +7,12 @@ description: Audit and update the `labels.status` (ga / eos / eol), the `spec.de
 
 Sets `labels.status` to the **hosting provider's** current lifecycle state of the model on that platform, records the provider's lifecycle dates in `spec.deprecationDate` and `spec.endOfService`, and records the provider's training-data cutoff in `spec.updatedAt`. Follow `_shared/audit-loop.md`; each provider's stages, wording, sources and traps are in the *Lifecycle* section of `_providers/<prefix>.md`, which is the authority for the mapping below.
 
+## Contract
+
+- **Input**: optional provider scope (`--prefix aws|azure|gcp`); default is every provider, one PR each.
+- **Output**: edits to `labels.status`, `spec.deprecationDate`, `spec.endOfService`, `spec.updatedAt`, regenerated `examples/`, and a report (old to new, provider source, date read). PR per `_shared/open-pr.md`: type `fix`, title `fix: update status of <n> <provider> models`, branch `status-<provider>-<YYYY-MM-DD>`.
+- **Unattended**: two official sources disagreeing (Azure schedule page against the Models API, a Gemini Developer API date against Vertex) is a *needs a decision* item: keep the catalog value. A backward move needs `"revert": true` and the provider's own page as `source`. Never write `updatedAt` from a guess.
+
 ## Which lifecycle counts
 
 The status of `aws.*`, `azure.*` and `gcp.*` is the state **AWS Bedrock, Azure Foundry or Google Vertex AI** gives the model, never the model vendor's. Anthropic, OpenAI, Meta or Mistral deprecating a model says nothing about its status on a cloud, and the cloud's dates may differ from the vendor's by months. The same Claude model can be Legacy on Bedrock, GA on Azure and shut down on Vertex at the same time. Vendor pages are never a source for `status`, `deprecationDate` or `endOfService`. `dial.*` twins copy the matching `azure.*` file.

@@ -7,6 +7,12 @@ description: Audit models labelled `compatible_model_id` in catalog/models/*.yam
 
 A model the adapter does not list natively carries two things: `spec.upstreams[].extraData.compatible_model_id` (what the adapter reads) and the mirror `labels.compatible_model_id: "<same value>"` (the filterable marker), usually with a `# tracked: <issue URL>` comment. When the adapter starts listing the model, both go. Follow `_shared/audit-loop.md`; the adapter repo of each provider is `adapterRepo` in the frontmatter of `_providers/<prefix>.md`. `dial.*` is out of scope (no label, no issue).
 
+## Contract
+
+- **Input**: none. It reads every file with `labels.compatible_model_id` and the adapter READMEs at their latest release tags.
+- **Modes**: *report* (`compat.py audit`, dry run, no PR): the compatibility check, prints native / still-compat / broken mappings and tracking issues; this is what a scheduled check runs. *apply* (`--write`): removes labels of native models, then PR per `_shared/open-pr.md`: type `chore`, title `chore: drop compatible_model_id for <n> models`, branch `compat-<YYYY-MM-DD>`.
+- **Unattended**: the "ask before writing" step is replaced by the script's own rules (released tag only, exact table cell). Models listed only on the adapter's `development`, broken mappings and moved issues go to the report, never to an edit. Issues are never closed or commented on.
+
 ## Script first
 
 `python .agents/skills/update-model-compat/scripts/compat.py audit` does the whole audit: it reads every `compatible_model_id` file, fetches each `adapterRepo` README at its **latest release tag**, parses only the *Supported models* tables, and prints native / still-compat / broken-mapping groups plus the tracking-issue URLs. Dry run by default; show the plan to the user, then `--write` removes the label, comment and `extraData` mapping per group, runs `validate.py` and restores the files if it fails. Exit 2 (README unreachable or its shape changed): follow the manual procedure below. The script only handles `aws.*` / `gcp.*` shapes; anything it leaves is reported.
@@ -32,9 +38,9 @@ A model the adapter does not list natively carries two things: `spec.upstreams[]
 1. Run the audit loop: `python scripts/audit.py list --field compat` lists every file with `labels.compatible_model_id` (name, `overrideName`, status, value, `# tracked:` link) and the `adapterRepo` per prefix.
 2. Group by prefix, read `adapterRepo`, fetch the README of each repo into the scratchpad, and parse only the *Supported models* tables.
 3. Classify each `overrideName` group: native / not native / unverified (README or table unreadable).
-4. Show the planned removals as a diff summary and **ask before writing**.
+4. Show the planned removals as a diff summary and **ask before writing** (unattended: the plan is the report; write only the `native` group).
 5. Apply, then `python scripts/validate.py`.
-6. Report: removed models (with the table row as the source), still-compat models, unverified models, and the tracking-issue URLs of the removed ones for the user to close or comment on. Do not commit unless asked.
+6. Report: removed models (with the table row as the source), still-compat models, unverified models, and the tracking-issue URLs of the removed ones for the user to close or comment on. Open the PR per `_shared/open-pr.md` (interactive: when asked); report mode opens none.
 
 ## Gotchas
 
