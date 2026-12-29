@@ -7,6 +7,12 @@ description: Audit models labelled `compatible_model_id` in catalog/models/*.yam
 
 A model the adapter does not list natively carries two things: `spec.upstreams[].extraData.compatible_model_id` (what the adapter reads) and the mirror `labels.compatible_model_id: "<same value>"` (the filterable marker), usually with a `# tracked: <issue URL>` comment. When the adapter starts listing the model, both go. Follow `_shared/audit-loop.md`; the adapter repo of each provider is `adapterRepo` in the frontmatter of `_providers/<prefix>.md`. `dial.*` is out of scope (no label, no issue).
 
+## Contract
+
+- **Input**: none. It reads every file with `labels.compatible_model_id` and the adapter READMEs at their latest release tags.
+- **Modes**: *report* (`compat.py audit`, dry run, no PR): the compatibility check, prints one summary line (`native`, `still compat`, `broken`, `next release` counts), then each group and the tracking issues; this is what a scheduled check runs. `--prefix aws|gcp` limits it to one provider. *apply* (`--write`): removes labels of native models, then PR per `_shared/open-pr.md`: type `chore`, title `chore: drop compatible_model_id for <n> model(s)` (`1 model`, `N models`) (`<n>` = changed model files, as `compat.py` prints), branch `compat-<YYYY-MM-DD>`.
+- **Unattended**: the "ask before writing" step is replaced by the script's own rules (released tag only, exact table cell). Models listed only on the adapter's `development`, broken mappings and moved issues go to the report, never to an edit. Issues are never closed or commented on.
+
 ## Script first
 
 `python .agents/skills/update-model-compat/scripts/compat.py audit` does the whole audit: it reads every `compatible_model_id` file, fetches each `adapterRepo` README at its **latest release tag**, parses only the *Supported models* tables, and prints native / still-compat / broken-mapping groups plus the tracking-issue URLs. Dry run by default; show the plan to the user, then `--write` removes the label, comment and `extraData` mapping per group, runs `validate.py` and restores the files if it fails. Exit 2 (README unreachable or its shape changed): follow the manual procedure below. The script only handles `aws.*` / `gcp.*` shapes; anything it leaves is reported.
@@ -27,16 +33,18 @@ A model the adapter does not list natively carries two things: `spec.upstreams[]
 3. If an `extraData` is then empty, delete that upstream. If `upstreams` is then empty, write `upstreams: []`. GCP keeps `region` in `extraData`; so a GCP upstream stays, with only `region`.
 4. Edit nothing else.
 
-## Procedure
+## Procedure (manual fallback: only when `compat.py` exits 2)
 
 1. Run the audit loop: `python scripts/audit.py list --field compat` lists every file with `labels.compatible_model_id` (name, `overrideName`, status, value, `# tracked:` link) and the `adapterRepo` per prefix.
 2. Group by prefix, read `adapterRepo`, fetch the README of each repo into the scratchpad, and parse only the *Supported models* tables.
 3. Classify each `overrideName` group: native / not native / unverified (README or table unreadable).
-4. Show the planned removals as a diff summary and **ask before writing**.
+4. Show the planned removals as a diff summary and **ask before writing** (unattended: the plan is the report; write only the `native` group).
 5. Apply, then `python scripts/validate.py`.
-6. Report: removed models (with the table row as the source), still-compat models, unverified models, and the tracking-issue URLs of the removed ones for the user to close or comment on. Do not commit unless asked.
+6. Report: removed models (with the table row as the source), still-compat models, unverified models, and the tracking-issue URLs of the removed ones for the user to close or comment on. Open the PR per `_shared/open-pr.md` (interactive: when asked); report mode opens none.
 
 ## Gotchas
+
+- **Open ruling:** the AWS adapter table has `mantle` and `legacy` support columns (a row can be mantle-only or partly legacy, 🟡). The script and the skill count any row in the *Supported models* table as native; whether a mantle-only row is native for a file whose upstream uses the legacy Bedrock runtime is not decided. Report such a row under *needs a decision* when you see it.
 
 - The README tables change between adapter releases; record the fetch date and the release tag in the report.
 - A native model may need a different `overrideName` form than the file has (for example a mantle name versus a CRIS ID). If only a different form is listed, report it as unverified instead of removing the mapping.

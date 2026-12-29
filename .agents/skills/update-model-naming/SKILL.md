@@ -7,6 +7,12 @@ description: Audit and update `spec.displayName` and `spec.displayVersion` of mo
 
 Sets `spec.displayName` and `spec.displayVersion` so they match how the provider's official catalog presents the model. Follow `_shared/audit-loop.md`; the catalog URLs and the per-provider `displayVersion` rules are in the *Sources* (Naming) and *Identity* sections of `_providers/<prefix>.md`.
 
+## Contract
+
+- **Input**: optional provider scope (`--prefix`); default is every provider, one PR each.
+- **Output**: edits only to the audited fields, regenerated `examples/`, a report (file, old, new, source). PR per `_shared/open-pr.md`: type `fix`, title `fix: update names of <n> <Provider> model(s)`, branch `naming-<provider>-<YYYY-MM-DD>`.
+- **Unattended**: no question is asked; anything not verified stays unchanged and is listed. GCP non-Anthropic, non-Gemini models (embeddings, `multimodalembedding`, Veo) are listed, not changed, in unattended mode.
+
 ## Rules
 
 - `displayName` is the model name as the provider's catalog shows it. Never put the version, the variant or an `@date` suffix in it (`Claude Haiku 4.5`, not `Claude Haiku 4.5 20251001`).

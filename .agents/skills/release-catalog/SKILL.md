@@ -7,6 +7,10 @@ description: Prepare and publish a catalog release (validate, check examples, ta
 
 Consumers pin a git ref (`catalog.ref`) of this repository, so a release is an annotated tag on `development`. Tagging and pushing are outward-facing: confirm the version and the target with the user before the push.
 
+## Contract
+
+- **Interactive only.** A release is a tag and a push to the shared repository; a robot never runs it, and `_shared/open-pr.md` does not apply.
+
 ## Procedure
 
 1. Be on an up-to-date `development` with a clean tree (`git status`, `git pull --ff-only`).

@@ -33,7 +33,7 @@ spec:
   baseUrl: http://dial-model-provider/compat/bedrock # placeholder, set per environment
   interfaces: {openaiChatCompletions: {mode: passthrough}}
   upstreams: []
-  userRoles: []
+  # userRoles: []
   # ... (full spec)
 ```
 
@@ -70,7 +70,7 @@ spec:
 - `upstreams`: `[]` for azure/dial/most aws. GCP uses `[{extraData: {region}}]`, and a `gcp.claude-*` model (it has `anthropicMessages`) also gets `id: <name>` as the first key of its upstream: Core answers `503 Upstream is missing required id` on `/anthropic/v1/messages` without it; aws adds `extraData.region` only for a model with no In-Region support in the adapter's default region (see `_providers/aws.md`). `extraData.compatible_model_id` only for a model the adapter does not list (with the label above). Wrong values fail at runtime (404), not in validation.
 - `baseUrl` is a placeholder for the model-provider (`ai-dial-model-provider`): `http://dial-model-provider/compat/<adapter>` with `<adapter>` = `bedrock`, `openai`, `vertexai` or `dial` (the provider files say which) and the comment `# placeholder, set per environment`. `endpoint` and `responsesEndpoint` are not used, except `upstreams[].endpoint` on `aws.*` models served by `/compat/openai`: `aws.openai.gpt-*` and the Mantle-only models (see `_providers/aws.md`).
 - `interfaces`: `openaiChatCompletions: {mode: passthrough}` always (`openaiEmbeddings` for embeddings); `openaiResponses` / `anthropicMessages` (same value) only when the model supports that API. Never `openaiResponses` on `aws.*` (the Bedrock adapter has no Responses support, including `aws.openai.*`), and `dial.*` has `openaiChatCompletions` only.
-- Consumer placeholders stay empty: `userRoles: []`, `defaultHeaders: {}`, `interceptors: []`.
+- Consumer placeholders stay empty: `# userRoles: []` (kept as a comment, as in every model file), `defaultHeaders: {}`, `interceptors: []`.
 - Quote values YAML would read as numbers/dates.
 - Files sharing one `overrideName` (variants) must keep identical limits, pricing, status and `displayName`.
 - Resolver merge semantics: maps merge recursively, arrays are replaced, `null` deletes a key.

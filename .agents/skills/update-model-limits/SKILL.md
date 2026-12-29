@@ -7,6 +7,12 @@ description: Audit and update `spec.limits` (maxPromptTokens, maxCompletionToken
 
 Sets `spec.limits` to the provider's official figures. Follow `_shared/audit-loop.md`; the pages to read are in the *Sources* (Limits) section of `_providers/<prefix>.md`.
 
+## Contract
+
+- **Input**: optional provider scope (`--prefix`); default is every provider, one PR each.
+- **Output**: edits only to the audited fields, regenerated `examples/`, a report (file, old, new, source). PR per `_shared/open-pr.md`: type `fix`, title `fix: update limits of <n> <Provider> model(s)`, branch `limits-<provider>-<YYYY-MM-DD>`.
+- **Unattended**: no question is asked; anything not verified stays unchanged and is listed. A cloud page that contradicts the vendor page is reported, never averaged.
+
 ## Rules
 
 - Values are the **official figures**: not a catalog cap, not a pricing-tier threshold (such as the 272K price tier for GPT). If the cloud page and the vendor page disagree, use the cloud page and report the difference.
@@ -22,7 +28,7 @@ Sets `spec.limits` to the provider's official figures. Follow `_shared/audit-loo
 2. Read the provider file's Limits source; extract the context window and max output tokens per model, matched on `overrideName`.
 3. Compare. Change a value only when the page supports it; otherwise list the model as *unverified*. Never use the sibling's value as a substitute.
 4. Write the patch and `python scripts/audit.py apply patch.json --write` (audit loop steps 6-7).
-5. Report a table: file, old, new, source. Then the unverified models, key-shape mismatches, and cloud-versus-vendor disagreements. Do not commit unless asked.
+5. Report a table: file, old, new, source. Then the unverified models, key-shape mismatches, and cloud-versus-vendor disagreements. Open the PR per `_shared/open-pr.md` (interactive: when asked).
 
 ## Gotchas
 

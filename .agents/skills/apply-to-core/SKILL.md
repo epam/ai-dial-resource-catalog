@@ -7,6 +7,10 @@ description: Apply the catalog to the local disposable DIAL Core of the devconta
 
 The devcontainer runs a disposable DIAL Core (`$CORE_URL`, default `http://core:8080`) with a demo admin key (`$CORE_API_KEY`). Core starts empty on every run, so apply the catalog again after a restart. Never point `ci/apply.yaml` at any other Core: it is for local testing only. Details: `.devcontainer/dial-core/README.md`.
 
+## Contract
+
+- **Input**: none (the catalog as it is). **Output**: a report; nothing is committed and no PR is opened. Devcontainer only: it needs the disposable Core. Not part of the robot flow; a PR check cannot replace it.
+
 ## Procedure
 
 1. `python scripts/validate.py`. Stop and fix problems first.
