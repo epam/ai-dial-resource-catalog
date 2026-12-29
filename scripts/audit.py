@@ -106,6 +106,11 @@ def scoped_models(models, twins, target: str, path: str) -> list[L.Model]:
         seed = [by_name[target]]
     else:
         seed = [m for m in models if m.override == target]
+        if not seed:  # the first column of `list` shows file names without the provider prefix
+            short = [m for m in models if m.name.split(".", 1)[-1] == target]
+            if len(short) > 1:
+                raise L.Unsupported(f"target {target!r} is ambiguous ({', '.join(sorted(m.name for m in short))}); use the full file name")
+            seed = short
     if not seed:
         raise L.Unsupported(f"target {target!r} matches no file name or overrideName")
     if path == "spec.displayVersion":

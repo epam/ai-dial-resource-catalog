@@ -10,7 +10,7 @@ Sets `labels.status` to the **hosting provider's** current lifecycle state of th
 ## Contract
 
 - **Input**: optional provider scope (`--prefix aws|azure|gcp`); default is every provider, one PR each.
-- **Output**: edits to `labels.status`, `spec.deprecationDate`, `spec.endOfService`, `spec.updatedAt`, regenerated `examples/`, and a report (old to new, provider source, date read). PR per `_shared/open-pr.md`: type `fix`, title `fix: update status of <n> <provider> models`, branch `status-<provider>-<YYYY-MM-DD>`.
+- **Output**: edits to `labels.status`, `spec.deprecationDate`, `spec.endOfService`, `spec.updatedAt`, regenerated `examples/`, and a report (old to new, provider source, date read). PR per `_shared/open-pr.md`: type `fix`, title `fix: update status of <n> <Provider> model(s)`, branch `status-<provider>-<YYYY-MM-DD>`.
 - **Unattended**: two official sources disagreeing (Azure schedule page against the Models API, a Gemini Developer API date against Vertex) is a *needs a decision* item: keep the catalog value. A backward move needs `"revert": true` and the provider's own page as `source`. Never write `updatedAt` from a guess.
 
 ## Which lifecycle counts
@@ -52,13 +52,17 @@ Status moves forward only: `ga` to `eos` to `eol`. The exception is a provider t
 
 ## Procedure
 
-0. `python .agents/skills/update-model-status/scripts/status.py due` lists, from the catalog alone: `eos` with a past `endOfService` (candidates for `eol`), `ga` with a past `endOfService`, `eos` / `eol` without dates, internally inconsistent entries (`ga` with a `deprecationDate`, `eos` whose `deprecationDate` is still ahead, `eol` whose `endOfService` is still ahead), and models with no `updatedAt`. Start from it; it needs no network. `status.py date-ms YYYY-MM-DD` prints the epoch ms.
-1. Run the audit loop for `labels.status`: `python scripts/audit.py list --field status`. Models with no `status` label are anomalies; report them and ask before adding.
+0. **AWS first: `python .agents/skills/update-model-status/scripts/status.py cards [--out patch.json]`.** It downloads all Bedrock model cards (about 150, ten seconds), matches every `aws.*` file on its `overrideName` and prints `MISMATCH` (status or dates differ from the card), `REVIEW` (a backward move, never patched), `NO-CARD` and `AMBIGUOUS` lines; `--out` writes the `audit.py apply` patch. Do not fetch cards one by one with WebFetch, and do not trust the lifecycle page alone: it omits models. Read by hand only what the script lists as `NO-CARD` / `AMBIGUOUS` / `UNKNOWN`. Then `python .agents/skills/update-model-status/scripts/status.py due` lists, from the catalog alone: `eos` with a past `endOfService` (candidates for `eol`), `ga` with a past `endOfService`, `eos` / `eol` without dates, internally inconsistent entries (`ga` with a `deprecationDate`, `eos` whose `deprecationDate` is still ahead, `eol` whose `endOfService` is still ahead), and models with no `updatedAt`. Start from it; it needs no network. `status.py date-ms YYYY-MM-DD` prints the epoch ms.
+1. Run the audit loop for `labels.status`: `python scripts/audit.py list --field status`. Models with no `status` label are anomalies; report them and ask before adding (unattended: list them under *needs a decision*, add nothing).
 2. Do not use `--skip-eol` for status: re-check `eol` models too against the provider's current table, because a provider can extend or revert (see above). Compare every date against today.
 3. Read the **provider's own** source for each model (the *Lifecycle* section of its provider file: the Bedrock model card, the Azure retirement schedule, the Vertex versions / partner / open-model page), never the vendor's page. Decide from its stage with the tables above; match the exact version row (Azure) or model ID (AWS card, GCP page). Variants sharing one `overrideName` get the same status. A model you cannot find on the provider's page is `unverified`, not `ga`.
 4. Read the provider's dates and set or correct `spec.deprecationDate` / `spec.endOfService` (see above), for `eos` and `eol` models and for `ga` models with a fixed retirement date.
 5. For every model without a `spec.updatedAt`, read the training-data cutoff from the provider's model page. Set it when the page states a month or a day; otherwise report the model as unverified.
 6. Patch only `labels.status` (refused if it would move backward; add `"revert": true` and a `source` to the entry only when the provider itself extended or reverted), `spec.deprecationDate`, `spec.endOfService` (`"YYYY-MM-DD"`) and `spec.updatedAt` (give `"YYYY-MM-DD"`; the script writes epoch ms and inserts a missing key in the documented order). `null` deletes a date. Audit loop steps 6-7.
+
+## One provider at a time
+
+`pr.py` takes the whole working tree, so an audit that touches several providers is a loop, each round from a clean base tip (`_shared/open-pr.md`): fetch and `git switch --detach FETCH_HEAD`; audit one provider (`audit.py list --field status --prefix aws`); patch; `python scripts/examples.py`; `pr.py open` (it returns the tree to the base tip); next provider. A provider with no change opens no PR.
 
 ## Gotchas
 

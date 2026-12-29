@@ -10,7 +10,7 @@ Sets `spec.limits` to the provider's official figures. Follow `_shared/audit-loo
 ## Contract
 
 - **Input**: optional provider scope (`--prefix`); default is every provider, one PR each.
-- **Output**: edits only to the audited fields, regenerated `examples/`, a report (file, old, new, source). PR per `_shared/open-pr.md`: type `fix`, title `fix: update limits of <n> <provider> models`, branch `limits-<provider>-<YYYY-MM-DD>`.
+- **Output**: edits only to the audited fields, regenerated `examples/`, a report (file, old, new, source). PR per `_shared/open-pr.md`: type `fix`, title `fix: update limits of <n> <Provider> model(s)`, branch `limits-<provider>-<YYYY-MM-DD>`.
 - **Unattended**: no question is asked; anything not verified stays unchanged and is listed. A cloud page that contradicts the vendor page is reported, never averaged.
 
 ## Rules

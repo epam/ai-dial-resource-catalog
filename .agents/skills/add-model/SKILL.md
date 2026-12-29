@@ -38,7 +38,7 @@ spec:
   overrideName: ...
   interfaces: {...}              # see references/fields.md
   upstreams: ...                 # per provider file
-  userRoles: []
+  # userRoles: []                 # commented out, as in every model file
   defaultHeaders: {}
   interceptors: []
 ```
@@ -50,12 +50,12 @@ spec:
 1. Confirm provider, upstream ID and variants with the user if the request leaves them open ("add Claude Opus 5.5": AWS, GCP, or both?). Run `ls catalog/models | grep -i <family>`. If the model exists, you are editing, not adding.
 2. Read `_providers/<provider>.md`.
 3. Pick the sibling: same prefix, same vendor, closest generation and tier. Read it in full, then `python scripts/audit.py scaffold --from <sibling> --name <new> [--override ID] [--display-name N] [--display-version V]` copies it with the new name, path and optional names, drops dates and `updatedAt`, and marks description, limits and pricing with `# TODO`; `validate.py` fails until every marker is replaced with the model's own official value.
-4. Fetch the official pages listed under the provider's Sources and collect: model ID, description, context and output limits, modalities, tool and caching support, lifecycle, price.
+4. Fetch the official pages listed under the provider's Sources and collect: model ID, description, context and output limits, modalities, tool and caching support, lifecycle, price (AWS: `python .agents/skills/update-model-pricing/scripts/price.py aws --model <overrideName>` prints the standard rows of a model that is not in the catalog yet).
 5. Write the file by editing the copy; keep the skeleton order and the sibling's quoting. Quote values YAML would read as numbers or dates (`"2026-09-29"`, `"001"`, `"1.0"`).
 6. Apply the shared rules: names, price and status via the related skills; upstreams via the provider file's Upstreams section. If the adapter does not list the model natively (`aws.*`, `gcp.*`), also read `references/compat-issue.md`: add the `labels.compatible_model_id` mirror label and offer a GitHub issue in the provider file's `issueRepo` (`epam/ai-dial-model-provider`; preview and explicit approval first).
 7. Create variant files and DIAL twins only when asked. Variants are described in the provider file; twins in `_providers/dial.md`.
 8. Validate: `python scripts/validate.py`. Fix every problem it reports for your files.
-9. Compare to the sibling: `diff catalog/models/<sibling>.yaml catalog/models/<new>.yaml`. Every changed line should be a model-specific fact; any unchanged model-specific value (description, limits, price) is a leftover to fix.
+9. Compare to the sibling: `diff catalog/models/<sibling>.yaml catalog/models/<new>.yaml`. Every changed line should be a model-specific fact; any unchanged model-specific value (description, limits, price) is a leftover to fix. The scaffold also keeps the sibling's `capability`, `modality`, `features`, `inputAttachmentTypes`, `iconUrl` and `defaults` without a marker: check each against the card, and report the ones you could not confirm.
 10. Regenerate the examples: `python scripts/examples.py`, and include `examples/` in the commit/PR (CI fails when it is stale).
 11. Report: the files created; for each field its source page; anything unverified or copied from the sibling without confirmation; open questions. Open the PR only as `_shared/open-pr.md` says (interactive: when asked).
 

@@ -13,7 +13,7 @@ Rule: use a value that already exists in the catalog, ordered like the closest s
 ## Labels
 
 - `adapter`: from the provider file's frontmatter.
-- `capability`, `modality`: from the model's input/output modalities and purpose; copy the sibling of the same vendor and tier. `reasoning` is for the reasoning/thinking variants.
+- `capability`, `modality`: from the model's input/output modalities and purpose; copy the sibling of the same vendor and tier. The label values cannot express every combination (`text-image` only, while a card may list audio and video input too): keep the sibling's value and list the extra input modalities in the report. `reasoning` is for the reasoning/thinking variants.
 - `status`: `ga` for a new model. `eos` / `eol` only when the hosting provider's own lifecycle page or card already says so, not the vendor's (`update-model-status`: AWS Legacy is `eos`, Azure Deprecated is `eos`).
 
 ## Fields
@@ -29,7 +29,7 @@ Rule: use a value that already exists in the catalog, ordered like the closest s
   - `tools_supported`: tool/function calling listed on the page.
   - `temperature_supported: false` for models that reject a temperature (copy the sibling).
   - `cache_supported` and `auto_caching_supported`: copy the sibling; set only when the page lists prompt caching.
-- **`defaults`**: passed through verbatim. `max_tokens` for aws chat models and gcp Claude models (the sibling's value, never above the model's max output), except the `aws.openai.gpt-*` files served by `/compat/openai` that reject it (they use `max_completion_tokens` instead, see `_providers/aws.md`); gcp Gemini files do not set it. Variants add `custom_fields` / `tools` (see the provider file).
+- **`defaults`**: passed through verbatim. `max_tokens` for aws chat models and gcp Claude models (the sibling's value, never above the model's max output), except the `aws.openai.gpt-*` files served by `/compat/openai` that reject it (they use `max_completion_tokens` instead, see `_providers/aws.md`); gcp Gemini files do not set it. When the page publishes no max output, keep the sibling's value and report it as unverified. Variants add `custom_fields` / `tools` (see the provider file).
 - **`limits`**: the keys the sibling uses.
   - `maxPromptTokens` + `maxCompletionTokens` when the page gives separate input and output limits.
   - `maxTotalTokens` when it gives one context window (optionally with `maxCompletionTokens`).
@@ -42,5 +42,5 @@ Rule: use a value that already exists in the catalog, ordered like the closest s
   - `openaiEmbeddings`: instead of `openaiChatCompletions` for `type: embedding`.
   - `openaiResponses`: only if the model can be called through the Responses API; the provider file's Interfaces section says how to decide. Never for `aws.*` (Bedrock adapter) or `dial.*` models.
   - `anthropicMessages`: only if the model can be called through the Anthropic Messages API; same. Never for `dial.*`.
-- **`userRoles`, `defaultHeaders`, `interceptors`**: always the empty values from the skeleton; consumer repos fill them.
+- **`userRoles`, `defaultHeaders`, `interceptors`**: always the values from the skeleton (`# userRoles: []` stays a comment); consumer repos fill them.
 - Quote values YAML would read as numbers or dates.

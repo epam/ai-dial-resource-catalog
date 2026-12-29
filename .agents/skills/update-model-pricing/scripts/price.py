@@ -143,6 +143,15 @@ def cmd_aws(args) -> int:
     try:
         for name in OFFERS:
             extract(load_offer(name, directory), by_id, by_name)
+        if args.model:  # a model that is not in the catalog yet (add-model): print its standard rows
+            hit = by_id.get(norm_id(args.model)) or next((v for k, v in by_name.items() if norm(args.model) == k), None)
+            if hit is None:
+                print(f"no standard us-east-1 row for {args.model!r} in the price lists; read the model card Pricing section")
+                return 2
+            print(f"{hit['model']}  (USD per 1M tokens, us-east-1, standard tier; kind / short|long / route class)")
+            for (kind, tier, cls), price in sorted(hit["rows"].items()):
+                print(f"  {kind:<12} {tier:<5} {cls:<8} {price.normalize():f}")
+            return 0
     except Exception as err:
         print(f"cannot read the AWS price lists: {err}", file=sys.stderr)
         return 2
@@ -219,6 +228,7 @@ def main() -> int:
         p.set_defaults(fn=lambda a, n=name: print(L.per1m_to_token(a.value) if n == "token" else L.token_to_per1m(a.value)) or 0)
     p = sub.add_parser("aws")
     p.add_argument("--out")
+    p.add_argument("--model", help="print the standard rows of one upstream ID (a model not in the catalog yet) and exit")
     p.add_argument("--dir", default="/tmp/aws-pricing", help="download cache (outside the repo)")
     p.set_defaults(fn=cmd_aws)
     args = ap.parse_args()

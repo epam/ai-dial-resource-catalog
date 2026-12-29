@@ -7,6 +7,7 @@ the branch name shape, validates the title, runs the checks and ticks the checkl
 results, pushes without a token in any URL and never merges, force-pushes or touches `development`.
 
   python scripts/pr.py check [--type T --slug S] [--allow-path P ...]
+  python scripts/pr.py wait <number> [--timeout 420]       # exit 0 checks passed, 1 failed, 4 none reported
   python scripts/pr.py open --type feat|fix|docs|test|ci|chore --slug add-claude-5-6 \\
         --title "feat: add Claude 5.6" --summary-file summary.md [--issue N] [--draft] [--dry-run]
 
@@ -20,7 +21,7 @@ Prerequisites: `gh`, the working tree edited but uncommitted, HEAD at the tip of
 
 Exit codes: 0 done (or --dry-run ok), 1 a check failed (nothing pushed), 2 environment or input
 problem (no token, clean tree, HEAD not at base, files outside the allowed paths, bad title),
-3 the branch or an open PR for it already exists (nothing pushed).
+3 the branch or an open PR for it already exists (nothing pushed), 4 `wait` saw no checks at all.
 On success `open` prints one JSON object (url, number, branch, base, repo, checks, overlaps) last.
 """
 import argparse
@@ -34,7 +35,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TYPES = ("feat", "fix", "docs", "test", "ci", "chore")  # the PR title check (epam/ai-dial-ci) accepts these
 TITLE_RE = re.compile(rf"^({'|'.join(TYPES)})(\([a-z0-9._-]+\))?!?: \S.*$")
-SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{1,60}$")
+SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,60}$")
 DEFAULT_PATHS = ("catalog/", "examples/")
 SECRET_RE = re.compile(
     r"github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}|"
@@ -163,7 +164,7 @@ def secrets_in_diff() -> list[str]:
     return hits
 
 
-def build_body(summary: str, issue: str | None, results: dict) -> str:
+def build_body(summary: str, issue: str | None, results: dict, footer: str = "") -> str:
     box = lambda ok: "x" if ok else " "  # noqa: E731
     issues = f"- fixes #{issue}" if issue else "- none (no tracking issue)"
     return (
@@ -174,14 +175,14 @@ def build_body(summary: str, issue: str | None, results: dict) -> str:
         f"- [{box(results['examples']['ok'])}] `python scripts/examples.py` was run and `examples/` is committed\n"
         f"- [{box(results['secrets_ok'])}] No credentials, tokens or environment-specific hostnames were added\n\n"
         f"{APACHE}\n"
-    )
+    ) + (f"\n{footer.strip()}\n" if footer else "")
 
 
 def validate_inputs(args) -> tuple[str, str]:
     if args.type not in TYPES:
         raise Stop(2, f"--type must be one of {', '.join(TYPES)}")
     if not SLUG_RE.match(args.slug):
-        raise Stop(2, f"--slug {args.slug!r}: lower-case letters, digits, . _ - (2-61 chars)")
+        raise Stop(2, f"--slug {args.slug!r}: lower-case letters, digits and - only (2-61 chars)")
     branch = f"{args.type}/{args.slug}"
     title = getattr(args, "title", None) or ""
     if title:
@@ -227,6 +228,7 @@ def cmd_open(args) -> int:
         raise Stop(2, "the summary still holds a template comment or TODO")
     allow = DEFAULT_PATHS + tuple(args.allow_path or ())
     files = preflight(repo, base, allow)
+    tip = git("rev-parse", "HEAD")  # preflight proved this is the base tip
     if branch_exists(repo, branch):
         open_prs = gh_json("pr", "list", "--repo", repo, "--head", branch, "--state", "open", "--json", "url") or []
         raise Stop(3, f"branch {branch} already exists in {repo}" + (f" with the open PR {open_prs[0]['url']}" if open_prs else "")
@@ -247,7 +249,7 @@ def cmd_open(args) -> int:
     summary_full = summary.strip()
     if ov:
         summary_full += "\n\n> Overlaps open PRs: " + ", ".join(f"#{o['number']}" for o in ov) + " (same files); merge order matters."
-    body = build_body(summary_full, args.issue, res)
+    body = build_body(summary_full, args.issue, res, args.body_footer or "")
     result = {"repo": repo, "base": base, "branch": branch, "title": title, "files": len(files),
               "checks": {k: res[k]["ok"] for k in ("validate", "examples")} | {"secrets": res["secrets_ok"]},
               "overlaps": ov}
@@ -272,8 +274,33 @@ def cmd_open(args) -> int:
         cmd.append("--draft")
     url = run(cmd).splitlines()[-1]
     result |= {"url": url, "number": int(url.rstrip("/").split("/")[-1])}
+    # leave the tree clean at the base tip (detached), ready for the next PR of the same run
+    git("switch", "--detach", tip, check=False)
     print(json.dumps(result))
     return 0
+
+
+def cmd_wait(args) -> int:
+    """Poll the PR's checks. Exit 0 all passed, 1 one failed, 4 none ever appeared (Actions off, wrong token scope)."""
+    import time
+    repo, _ = settings()
+    deadline, seen = time.time() + args.timeout, False
+    while True:
+        p = subprocess.run(["gh", "pr", "checks", str(args.number), "--repo", repo, "--json", "name,bucket"],
+                           cwd=ROOT, capture_output=True, text=True)
+        rows = json.loads(p.stdout) if p.stdout.strip().startswith("[") else []
+        if rows:
+            seen = True
+            buckets = {r["bucket"] for r in rows}
+            if buckets - {"pending"}  == buckets:  # nothing pending
+                bad = [r["name"] for r in rows if r["bucket"] in ("fail", "cancel")]
+                print(json.dumps({"checks": {r["name"]: r["bucket"] for r in rows}, "ok": not bad}))
+                return 1 if bad else 0
+        if time.time() > deadline:
+            print(json.dumps({"checks": {r["name"]: r["bucket"] for r in rows}, "ok": None,
+                              "note": "checks still pending" if seen else "no checks were reported; Actions may be disabled on " + repo}))
+            return 1 if seen else 4
+        time.sleep(15)
 
 
 def main() -> int:
@@ -290,10 +317,14 @@ def main() -> int:
     op.add_argument("--issue", help="issue number for 'fixes #N'; omit when there is none")
     op.add_argument("--draft", action="store_true")
     op.add_argument("--dry-run", action="store_true", help="run every check and print the PR; push nothing")
+    op.add_argument("--body-footer", help="last line of the PR body, e.g. the harness attribution line")
     op.add_argument("--trailer", action="append", help="commit trailer line, e.g. 'Co-Authored-By: Name <mail>'")
+    wp = sub.add_parser("wait", help="wait for the checks of a PR (exit 0 pass, 1 fail, 4 none reported)")
+    wp.add_argument("number", type=int)
+    wp.add_argument("--timeout", type=int, default=420, help="seconds (default 420)")
     args = ap.parse_args()
     try:
-        return {"check": cmd_check, "open": cmd_open}[args.cmd](args)
+        return {"check": cmd_check, "open": cmd_open, "wait": cmd_wait}[args.cmd](args)
     except Stop as e:
         print(f"error: {e}", file=sys.stderr)
         return e.code

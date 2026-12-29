@@ -10,14 +10,14 @@ Syncs `spec.pricing` with the providers' current list prices. Follow `_shared/au
 ## Contract
 
 - **Input**: optional provider scope (`--prefix`); default is every provider, one PR each.
-- **Output**: edits only to the audited fields, regenerated `examples/`, a report (file, old, new, source). PR per `_shared/open-pr.md`: type `fix`, title `fix: update pricing of <n> <provider> models`, branch `pricing-<provider>-<YYYY-MM-DD>`.
+- **Output**: edits only to the audited fields, regenerated `examples/`, a report (file, old, new, source). PR per `_shared/open-pr.md`: type `fix`, title `fix: update pricing of <n> <Provider> model(s)`, branch `pricing-<provider>-<YYYY-MM-DD>`.
 - **Unattended**: no question is asked; anything not verified stays unchanged and is listed. A `DIFF` from `price.py` is a lead: confirm it on the model card, and when card and list disagree keep the catalog value and list it.
 
 ## Script first (AWS)
 
 `python .agents/skills/update-model-pricing/scripts/price.py aws [--out patch.json]` compares every `aws.*` price with the two public AWS price lists, in USD per 1M. It matches by model ID first (the `overrideName`), then by vendor + `displayName`, and compares against the row the file's route needs: **global** (`global.` ID), **geo** (`us.`/`eu.`/`apac.`; a regional row is accepted, since CRIS bills the in-Region price), **regional** (bare ID; a Mantle row is accepted when there is no other) or **mantle** (a `bedrock-mantle` upstream). Output lines: `DIFF` (flat or tier prices that differ; `--out` writes a patch for `audit.py apply`, tier tests are copied from the file), `SCOPE` (the list has no row for the file's endpoint, only others: not compared), `TIER` (a tier appears in the list but the file is flat, or a nested conditional: you decide) and `UNMATCHED` (no ID or name match: read the card). Ultrafast, priority, flex, batch, 1h-TTL, reserved and provisioned rows are skipped.
 
-Treat a `DIFF` as a lead, not a verdict: check it against the model card's Pricing section first. Found 2026-12-15: Haiku 4.5 on Bedrock was priced with the regional +10% rows although its ID is `global.` (fixed); `aws.openai.gpt-5.6-sol` differs, but the card says Global CRIS 4 / 8 and 20 / 30 (cache read 0.4 / 0.8, 30-minute write 5 / 10), which is what the catalog has, so the list rows are the odd ones and nothing was changed. Azure and GCP have no reliable machine mapping yet: use the sources in the provider files. `price.py token|per1m` converts units.
+Treat a `DIFF` as a lead, not a verdict: check it against the model card's Pricing section first. Found 2026-12-15: Haiku 4.5 on Bedrock was priced with the regional +10% rows although its ID is `global.` (fixed); `aws.openai.gpt-5.6-sol` differs, but the card says Global CRIS 4 / 8 and 20 / 30 (cache read 0.4 / 0.8, 30-minute write 5 / 10), which is what the catalog has, so the list rows are the odd ones and nothing was changed. `price.py aws --model <overrideName>` prints the standard rows of one upstream ID, for a model that is not in the catalog yet (`add-model`). Azure and GCP have no reliable machine mapping yet: use the sources in the provider files. `price.py token|per1m` converts units.
 
 ## Conventions
 
