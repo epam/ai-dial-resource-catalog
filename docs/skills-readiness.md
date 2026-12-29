@@ -1,6 +1,6 @@
 # Model skills: readiness for automation
 
-State of the model skills (`add-model`, `edit-model`, `update-model-*`) after the end-to-end runs of 2026-12-29: what was tested, what broke, what was fixed, what is still open. The PR procedure itself is in `.agents/skills/_shared/open-pr.md`; each skill's *Contract* section says what it takes, what it produces and how it behaves unattended.
+State of the model skills (`add-model`, `edit-model`, `update-model-*`) after the end-to-end runs of 2026-12-29: what was tested, what broke, what was fixed, what is still open. How to try everything yourself: [skills-local-guide.md](skills-local-guide.md). The PR procedure itself is in `.agents/skills/_shared/open-pr.md`; each skill's *Contract* section says what it takes, what it produces and how it behaves unattended.
 
 ## How it was tested
 
