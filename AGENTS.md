@@ -19,6 +19,7 @@ Read these instead of re-deriving them; they are not repeated here.
 | [docs/architecture.md](docs/architecture.md) | How the resolver reads the catalog, layering, ownership |
 | [docs/validation.md](docs/validation.md) | What `scripts/validate.py` and CI check |
 | [docs/development.md](docs/development.md) | Dev container, commands, examples, CI, releasing |
+| [docs/skills-readiness.md](docs/skills-readiness.md) | What the model skills were tested on, what broke, known limits of unattended runs |
 
 ## Layout
 
